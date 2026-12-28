@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "demoId": "find-anything",
+ "sampleId": "kitchen",
+ "title": {
+  "ja": "キッチン",
+  "en": "Kitchen"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-image",
+  "description": "Home kitchen after renovation (Wikimedia Commons: Kitchen renovation project mostly finished tools still on counter.JPG), photo by Tomwsulcer",
+  "url": "https://commons.wikimedia.org/wiki/File:Kitchen_renovation_project_mostly_finished_tools_still_on_counter.JPG",
+  "author": "Tomwsulcer",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "models": [
+  {
+   "name": "facebook/sam2.1-hiera-large",
+   "role": "class-agnostic region proposals (automatic mask generation)",
+   "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/sam2.1-hiera-large"
+  },
+  {
+   "name": "google/siglip2-so400m-patch16-384",
+   "revision": "dd658faac399427308559e2c3ac1e99cbe43845d",
+   "role": "multilingual image-text embeddings (region crops and query words)",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/google/siglip2-so400m-patch16-384"
+  }
+ ],
+ "generation": {
+  "pipeline": "find-anything",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T16:07:24+00:00",
+  "configHash": "2d684463df15d93c",
+  "dataKind": "model-output",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 2.54,
+  "peakVramMb": 2279.4
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 1024,
+  "imageHeight": 768,
+  "notes": {
+   "bbox": "[x, y, width, height] in image pixels",
+   "polys": "list of outer contours per candidate, each a flat [x0, y0, x1, y1, ...] in image pixels",
+   "overlaps": "pairs [i, j] of candidate indices where one mask covers >= 60% of the other",
+   "area": "mask area in pixels",
+   "score": "SAM predicted IoU of the region (not a search score)",
+   "regionEmbeddings": "row-major [numCandidates, dim] float16 little-endian, L2-normalised; regionStrategy 'masked' = embedding of the crop with everything outside the mask replaced by neutral grey",
+   "queryEmbeddings": "row-major [2, numQueries, dim] float16 little-endian, L2-normalised; index 0 = Japanese text, 1 = English text; textStrategy 'bare' = the word itself, no prompt template",
+   "baselines": "row-major [2, numCandidates] float32 little-endian; index 0 = Japanese, 1 = English; baseline = log(sum over generic prompts g of exp(scale * dot(region, g)))",
+   "calibration": "p = sigmoid(scale * dot(region, query) - baseline[language][region]) = softmax of the query against the generic prompts; scale = exp(logit_scale) of SigLIP 2. Thresholded directly on p",
+   "map": "2-D PCA of the region embeddings, scaled to [-1, 1]; query points are text embeddings shifted by (mean region - mean query) before projection, clipped to [-1.15, 1.15] — for display only",
+   "group": "'present' / 'absent' is a manual label of the curated query list (is the thing visible in the photo?), not model output"
+  }
+ },
+ "assets": {
+  "image": {
+   "path": "image.webp",
+   "kind": "image",
+   "bytes": 53158
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 7846
+  },
+  "candidates": {
+   "path": "candidates.json",
+   "kind": "json",
+   "bytes": 35339
+  },
+  "regionEmbeddings": {
+   "path": "regions.f16",
+   "kind": "binary",
+   "dtype": "float16",
+   "shape": [
+    68,
+    1152
+   ],
+   "description": "one L2-normalised image embedding per candidate region, same order as candidates.json",
+   "bytes": 156672
+  },
+  "queries": {
+   "path": "queries.json",
+   "kind": "json",
+   "bytes": 2345
+  },
+  "queryEmbeddings": {
+   "path": "queries.f16",
+   "kind": "binary",
+   "dtype": "float16",
+   "shape": [
+    2,
+    18,
+    1152
+   ],
+   "description": "[language (0 = ja, 1 = en), query, dim] L2-normalised text embeddings, same order as queries.json",
+   "bytes": 82944
+  },
+  "baselines": {
+   "path": "baselines.f32",
+   "kind": "binary",
+   "dtype": "float32",
+   "shape": [
+    2,
+    68
+   ],
+   "description": "[language (0 = ja, 1 = en), candidate] per-region baseline logit against the generic prompts",
+   "bytes": 544
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 (image as published by its author; derived masks, embeddings and query lists dedicated to the public domain)",
+  "notes": "Derived masks, embeddings and query lists are dedicated to the public domain (CC0 1.0)."
+ },
+ "data": {
+  "numCandidates": 68,
+  "numQueries": 18,
+  "dim": 1152,
+  "languages": [
+   "ja",
+   "en"
+  ],
+  "calibration": {
+   "kind": "generic-baseline",
+   "scale": 109.861313,
+   "defaultThreshold": 0.8,
+   "genericPrompts": {
+    "en": [
+     "an object",
+     "a thing",
+     "something",
+     "a photo",
+     "background"
+    ],
+    "ja": [
+     "物",
+     "もの",
+     "何か",
+     "写真",
+     "背景"
+    ]
+   }
+  },
+  "regionStrategy": "masked",
+  "textStrategy": "bare",
+  "textEncoder": {
+   "imageSize": 384,
+   "dim": 1152,
+   "vocab": 256000,
+   "textParams": 707782896,
+   "textEmbeddingTableParams": 294912000,
+   "visionParams": 428256704
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "demoId": "find-anything",
+ "samples": [
+  {
+   "id": "work-desk",
+   "title": {
+    "ja": "作業机",
+    "en": "Work desk"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "tool-wall",
+   "title": {
+    "ja": "工具の壁",
+    "en": "Tool wall"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "kitchen",
+   "title": {
+    "ja": "キッチン",
+    "en": "Kitchen"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "office",
+   "title": {
+    "ja": "オフィス",
+    "en": "Office"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

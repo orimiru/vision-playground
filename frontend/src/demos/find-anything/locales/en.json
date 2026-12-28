@@ -1,0 +1,65 @@
+{
+  "title": "Find Anything",
+  "tagline": "Pick a word. The places in the photo that match it light up.",
+  "howToUse": [
+    "Choose what to look for from the word list. Typing in the box narrows the list (Japanese, kana or English).",
+    "Matching places light up on the photo and are listed best match first. Tap a row to see that place outlined with a dashed line.",
+    "Too many or too few? Move the “match threshold”. The heat map shows the match score of every region as a colour.",
+    "Pick a word under “Not in this photo” to see what an honest “nothing found” looks like.",
+    "Tap anywhere on the photo and the AI tells you which words fit that place best."
+  ],
+  "howItWorks": [
+    { "title": "Cut out candidate objects", "body": "Segment Anything (SAM 2.1) cuts out every region of the photo that looks like an object, whatever it is." },
+    { "title": "Put pictures and words on one scale", "body": "SigLIP 2 turns both images and text into the same kind of numbers (vectors). Every region and every Japanese and English word is converted ahead of time." },
+    { "title": "Look for nearby numbers", "body": "Your device instantly finds the regions whose numbers are close to the chosen word. Nothing has to be trained per object — there is no “teach it what an apple is” step." }
+  ],
+  "useCases": [
+    { "industry": "Warehouse & inventory", "body": "Find “hand truck”, “fire extinguisher” or “cardboard box” in photos of shelves and sites to check locations and support stock-taking." },
+    { "industry": "E-commerce listing", "body": "Match what is visible in product photos against words to automate tagging and categorisation." },
+    { "industry": "Product search", "body": "Go from a phrase such as “red mug” to the matching item in catalogue or shop-floor photos." },
+    { "industry": "Image search & archives", "body": "Dig specific equipment or tools out of large collections of site photos and past records." }
+  ],
+  "tech": [
+    "Proposals: SAM 2.1 (Hiera-L) automatic mask generation, de-duplicated by area and mask IoU.",
+    "Region features: a square crop of each region with the background replaced by grey goes through SigLIP 2 (So400m/16, 384 px); the embedding is L2-normalised.",
+    "Text features: the Japanese and the English word each go through the SigLIP 2 text encoder as they are (prompt templates such as “a photo of a …” lowered accuracy for Japanese and are not used). Precomputed and shipped as a binary file.",
+    "Match score: for each region the chosen word competes with five generic phrases (“an object”, “something”, “background”, …); the score is the softmax probability that the chosen word fits better. Formula: p = sigmoid(scale × cosine similarity − per-region baseline), with the scale SigLIP 2 learned in training. Nothing is tuned per word, so a word that is not in the photo stays low everywhere.",
+    "Overlapping candidates (an object and its part) are reduced to the better-scoring one.",
+    "Semantic map: region embeddings reduced to 2-D with PCA. Word markers are approximate — the offset between image and text embeddings (the modality gap) is removed with the mean before projecting."
+  ],
+  "limits": [
+    "Only the listed words can be searched. Free text is not understood on the spot: the model that turns words into numbers is too large to run in a phone browser.",
+    "Only regions the AI cut out in advance can be found. Very small or heavily occluded objects may be missing.",
+    "Scores are a guide. Look-alikes (a notebook and a book) can be confused, and sometimes only a part of an object is selected.",
+    "Japanese and English can give slightly different results.",
+    "The images are fixed samples. Your own photos cannot be analysed on the spot (that needs GPU precomputation)."
+  ],
+  "ui": {
+    "stageLabel": "Sample image. Pick a word to highlight the places that match",
+    "pickHint": "Pick a word to look for",
+    "searchLabel": "Look for",
+    "searchPlaceholder": "Narrow the list (e.g. cup)",
+    "listOnly": "Only the {{n}} words below, computed by the AI in advance, can be searched. The box filters the list; it does not run a model.",
+    "noSuchQuery": "That word is not available. Clear the box and pick from the list.",
+    "absentGroup": "Words for things not in this photo (to see “nothing found”)",
+    "found": "Places found",
+    "foundFor": "Places matching “{{q}}”",
+    "unit": "",
+    "empty": "Nothing in this photo matches.",
+    "emptyBest": "(The closest region scores only {{score}}; the threshold is {{thr}}.)",
+    "noQueryYet": "Pick a word and the best matches are listed here.",
+    "more": "{{n}} more",
+    "threshold": "Match threshold",
+    "view": "View",
+    "mask": "Mask",
+    "bbox": "Box",
+    "heat": "Heat map",
+    "reverseTitle": "Words closest to the place you tapped",
+    "reverseNote": "The three listed words with the highest match score for this region.",
+    "clearFocus": "Clear",
+    "mapTitle": "Semantic map",
+    "mapLabel": "Semantic map of the regions. Tap a point to see its region on the photo",
+    "mapNote": "Each point is a region cut out of the photo. Regions the AI considers alike sit close together. Tap a point to see where it is in the photo. The yellow diamond is the approximate position of the chosen word.",
+    "note": "The AI cut out {{n}} regions of this image in advance. Matching runs on this device."
+  }
+}

@@ -1,0 +1,518 @@
+{
+ "_note": "Curated search words per sample. 'group' is a manual label (is the thing visible in the photo?) written by looking at the photo; it is shown in the UI as such and is not model output. 'yomi' is the hiragana reading used only by the search-box filter.",
+ "work-desk": {
+  "queries": [
+   {
+    "id": "monitor",
+    "ja": "モニター",
+    "en": "monitor",
+    "group": "present"
+   },
+   {
+    "id": "keyboard",
+    "ja": "キーボード",
+    "en": "keyboard",
+    "group": "present"
+   },
+   {
+    "id": "mouse",
+    "ja": "マウス",
+    "en": "computer mouse",
+    "group": "present"
+   },
+   {
+    "id": "headphones",
+    "ja": "ヘッドホン",
+    "en": "headphones",
+    "group": "present"
+   },
+   {
+    "id": "clock",
+    "ja": "時計",
+    "en": "clock",
+    "group": "present",
+    "yomi": "とけい"
+   },
+   {
+    "id": "desk-lamp",
+    "ja": "電気スタンド",
+    "en": "desk lamp",
+    "group": "present",
+    "yomi": "でんきすたんど"
+   },
+   {
+    "id": "glass",
+    "ja": "コップ",
+    "en": "drinking glass",
+    "group": "present"
+   },
+   {
+    "id": "spray-bottle",
+    "ja": "スプレーボトル",
+    "en": "spray bottle",
+    "group": "present"
+   },
+   {
+    "id": "folder",
+    "ja": "ファイル",
+    "en": "folder",
+    "group": "present"
+   },
+   {
+    "id": "green-notebook",
+    "ja": "緑のノート",
+    "en": "green notebook",
+    "group": "present",
+    "yomi": "みどりののーと"
+   },
+   {
+    "id": "chair",
+    "ja": "椅子",
+    "en": "chair",
+    "group": "present",
+    "yomi": "いす"
+   },
+   {
+    "id": "sandal",
+    "ja": "サンダル",
+    "en": "sandal",
+    "group": "present"
+   },
+   {
+    "id": "laptop",
+    "ja": "ノートパソコン",
+    "en": "laptop",
+    "group": "absent"
+   },
+   {
+    "id": "printer",
+    "ja": "プリンター",
+    "en": "printer",
+    "group": "absent"
+   },
+   {
+    "id": "plant",
+    "ja": "観葉植物",
+    "en": "potted plant",
+    "group": "absent",
+    "yomi": "かんようしょくぶつ"
+   },
+   {
+    "id": "scissors",
+    "ja": "はさみ",
+    "en": "scissors",
+    "group": "absent"
+   },
+   {
+    "id": "cat",
+    "ja": "猫",
+    "en": "cat",
+    "group": "absent",
+    "yomi": "ねこ"
+   },
+   {
+    "id": "bicycle",
+    "ja": "自転車",
+    "en": "bicycle",
+    "group": "absent",
+    "yomi": "じてんしゃ"
+   },
+   {
+    "id": "banana",
+    "ja": "バナナ",
+    "en": "banana",
+    "group": "absent"
+   }
+  ]
+ },
+ "tool-wall": {
+  "queries": [
+   {
+    "id": "hammer",
+    "ja": "ハンマー",
+    "en": "hammer",
+    "group": "present"
+   },
+   {
+    "id": "saw",
+    "ja": "のこぎり",
+    "en": "saw",
+    "group": "present"
+   },
+   {
+    "id": "pliers",
+    "ja": "ペンチ",
+    "en": "pliers",
+    "group": "present"
+   },
+   {
+    "id": "screwdriver",
+    "ja": "ドライバー",
+    "en": "screwdriver",
+    "group": "present"
+   },
+   {
+    "id": "fire-extinguisher",
+    "ja": "消火器",
+    "en": "fire extinguisher",
+    "group": "present",
+    "yomi": "しょうかき"
+   },
+   {
+    "id": "ear-muffs",
+    "ja": "イヤーマフ",
+    "en": "ear defenders",
+    "group": "present"
+   },
+   {
+    "id": "spirit-level",
+    "ja": "水準器",
+    "en": "spirit level",
+    "group": "present",
+    "yomi": "すいじゅんき"
+   },
+   {
+    "id": "paint-can",
+    "ja": "ペンキ缶",
+    "en": "paint can",
+    "group": "present",
+    "yomi": "ぺんきかん"
+   },
+   {
+    "id": "stuffed-toy",
+    "ja": "ぬいぐるみ",
+    "en": "stuffed animal",
+    "group": "present"
+   },
+   {
+    "id": "basket",
+    "ja": "かご",
+    "en": "basket",
+    "group": "present"
+   },
+   {
+    "id": "storage-box",
+    "ja": "収納ケース",
+    "en": "plastic storage box",
+    "group": "present",
+    "yomi": "しゅうのうけーす"
+   },
+   {
+    "id": "first-aid-kit",
+    "ja": "救急箱",
+    "en": "first aid kit",
+    "group": "present",
+    "yomi": "きゅうきゅうばこ"
+   },
+   {
+    "id": "thermometer",
+    "ja": "温度計",
+    "en": "thermometer",
+    "group": "present",
+    "yomi": "おんどけい"
+   },
+   {
+    "id": "lantern",
+    "ja": "ランタン",
+    "en": "lantern",
+    "group": "present"
+   },
+   {
+    "id": "clamp",
+    "ja": "クランプ",
+    "en": "clamp",
+    "group": "present"
+   },
+   {
+    "id": "power-drill",
+    "ja": "電動ドリル",
+    "en": "power drill",
+    "group": "absent",
+    "yomi": "でんどうどりる"
+   },
+   {
+    "id": "helmet",
+    "ja": "ヘルメット",
+    "en": "helmet",
+    "group": "absent"
+   },
+   {
+    "id": "ladder",
+    "ja": "はしご",
+    "en": "ladder",
+    "group": "absent"
+   },
+   {
+    "id": "broom",
+    "ja": "ほうき",
+    "en": "broom",
+    "group": "absent"
+   },
+   {
+    "id": "umbrella",
+    "ja": "傘",
+    "en": "umbrella",
+    "group": "absent",
+    "yomi": "かさ"
+   },
+   {
+    "id": "bicycle",
+    "ja": "自転車",
+    "en": "bicycle",
+    "group": "absent",
+    "yomi": "じてんしゃ"
+   },
+   {
+    "id": "cat",
+    "ja": "猫",
+    "en": "cat",
+    "group": "absent",
+    "yomi": "ねこ"
+   }
+  ]
+ },
+ "kitchen": {
+  "queries": [
+   {
+    "id": "refrigerator",
+    "ja": "冷蔵庫",
+    "en": "refrigerator",
+    "group": "present",
+    "yomi": "れいぞうこ"
+   },
+   {
+    "id": "stove",
+    "ja": "ガスコンロ",
+    "en": "gas stove",
+    "group": "present"
+   },
+   {
+    "id": "microwave",
+    "ja": "電子レンジ",
+    "en": "microwave oven",
+    "group": "present",
+    "yomi": "でんしれんじ"
+   },
+   {
+    "id": "dishwasher",
+    "ja": "食器洗い機",
+    "en": "dishwasher",
+    "group": "present",
+    "yomi": "しょっきあらいき"
+   },
+   {
+    "id": "sink",
+    "ja": "流し台",
+    "en": "kitchen sink",
+    "group": "present",
+    "yomi": "ながしだい"
+   },
+   {
+    "id": "cabinet",
+    "ja": "戸棚",
+    "en": "kitchen cabinet",
+    "group": "present",
+    "yomi": "とだな"
+   },
+   {
+    "id": "boombox",
+    "ja": "ラジカセ",
+    "en": "boombox",
+    "group": "present"
+   },
+   {
+    "id": "outlet",
+    "ja": "コンセント",
+    "en": "power outlet",
+    "group": "present"
+   },
+   {
+    "id": "floor",
+    "ja": "床",
+    "en": "wooden floor",
+    "group": "present",
+    "yomi": "ゆか"
+   },
+   {
+    "id": "countertop",
+    "ja": "調理台",
+    "en": "countertop",
+    "group": "present",
+    "yomi": "ちょうりだい"
+   },
+   {
+    "id": "drawer",
+    "ja": "引き出し",
+    "en": "drawer",
+    "group": "present",
+    "yomi": "ひきだし"
+   },
+   {
+    "id": "kettle",
+    "ja": "やかん",
+    "en": "kettle",
+    "group": "absent"
+   },
+   {
+    "id": "toaster",
+    "ja": "トースター",
+    "en": "toaster",
+    "group": "absent"
+   },
+   {
+    "id": "pot",
+    "ja": "鍋",
+    "en": "cooking pot",
+    "group": "absent",
+    "yomi": "なべ"
+   },
+   {
+    "id": "chair",
+    "ja": "椅子",
+    "en": "chair",
+    "group": "absent",
+    "yomi": "いす"
+   },
+   {
+    "id": "television",
+    "ja": "テレビ",
+    "en": "television",
+    "group": "absent"
+   },
+   {
+    "id": "banana",
+    "ja": "バナナ",
+    "en": "banana",
+    "group": "absent"
+   },
+   {
+    "id": "dog",
+    "ja": "犬",
+    "en": "dog",
+    "group": "absent",
+    "yomi": "いぬ"
+   }
+  ]
+ },
+ "office": {
+  "queries": [
+   {
+    "id": "monitor",
+    "ja": "モニター",
+    "en": "computer monitor",
+    "group": "present"
+   },
+   {
+    "id": "laptop",
+    "ja": "ノートパソコン",
+    "en": "laptop",
+    "group": "present"
+   },
+   {
+    "id": "mouse",
+    "ja": "マウス",
+    "en": "computer mouse",
+    "group": "present"
+   },
+   {
+    "id": "bookshelf",
+    "ja": "本棚",
+    "en": "bookshelf",
+    "group": "present",
+    "yomi": "ほんだな"
+   },
+   {
+    "id": "book",
+    "ja": "本",
+    "en": "book",
+    "group": "present",
+    "yomi": "ほん"
+   },
+   {
+    "id": "mug",
+    "ja": "マグカップ",
+    "en": "mug",
+    "group": "present"
+   },
+   {
+    "id": "bottle",
+    "ja": "瓶",
+    "en": "bottle",
+    "group": "present",
+    "yomi": "びん"
+   },
+   {
+    "id": "picture-frame",
+    "ja": "写真立て",
+    "en": "picture frame",
+    "group": "present",
+    "yomi": "しゃしんたて"
+   },
+   {
+    "id": "pen",
+    "ja": "ペン",
+    "en": "pen",
+    "group": "present"
+   },
+   {
+    "id": "graph",
+    "ja": "グラフ",
+    "en": "line graph",
+    "group": "present"
+   },
+   {
+    "id": "floor-lamp",
+    "ja": "フロアランプ",
+    "en": "floor lamp",
+    "group": "present"
+   },
+   {
+    "id": "printer",
+    "ja": "プリンター",
+    "en": "printer",
+    "group": "absent"
+   },
+   {
+    "id": "umbrella",
+    "ja": "傘",
+    "en": "umbrella",
+    "group": "absent",
+    "yomi": "かさ"
+   },
+   {
+    "id": "plant",
+    "ja": "観葉植物",
+    "en": "potted plant",
+    "group": "absent",
+    "yomi": "かんようしょくぶつ"
+   },
+   {
+    "id": "coffee-maker",
+    "ja": "コーヒーメーカー",
+    "en": "coffee maker",
+    "group": "absent"
+   },
+   {
+    "id": "chair",
+    "ja": "椅子",
+    "en": "chair",
+    "group": "absent",
+    "yomi": "いす"
+   },
+   {
+    "id": "bicycle",
+    "ja": "自転車",
+    "en": "bicycle",
+    "group": "absent",
+    "yomi": "じてんしゃ"
+   },
+   {
+    "id": "cat",
+    "ja": "猫",
+    "en": "cat",
+    "group": "absent",
+    "yomi": "ねこ"
+   }
+  ]
+ }
+}

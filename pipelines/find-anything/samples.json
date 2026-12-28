@@ -1,0 +1,62 @@
+[
+  {
+    "id": "work-desk",
+    "title": {"ja": "作業机", "en": "Work desk"},
+    "file": "work-desk.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/B%C3%A0n_h%E1%BB%8Dc_c%E1%BB%A7a_em_Hi%E1%BB%81n_t%E1%BA%A1i_H%C3%B3c_M%C3%B4n_n%C4%83m_2016_%281%29.jpg/1280px-B%C3%A0n_h%E1%BB%8Dc_c%E1%BB%A7a_em_Hi%E1%BB%81n_t%E1%BA%A1i_H%C3%B3c_M%C3%B4n_n%C4%83m_2016_%281%29.jpg",
+    "assetLicense": "Public domain (photo released by its author); derived masks, embeddings and query lists: CC0 1.0",
+    "source": {
+      "origin": "public-image",
+      "description": "Study desk with a computer (Wikimedia Commons: Bàn học của em Hiền tại Hóc Môn năm 2016 (1).jpg), photo by Phương Huy",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%A0n_h%E1%BB%8Dc_c%E1%BB%A7a_em_Hi%E1%BB%81n_t%E1%BA%A1i_H%C3%B3c_M%C3%B4n_n%C4%83m_2016_(1).jpg",
+      "author": "Phương Huy",
+      "license": "Public domain (PD-self)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self"
+    }
+  },
+  {
+    "id": "tool-wall",
+    "title": {"ja": "工具の壁", "en": "Tool wall"},
+    "file": "tool-wall.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Garage_Workbench_-_%281%29.jpg/1280px-Garage_Workbench_-_%281%29.jpg",
+    "assetLicense": "CC BY 2.0 (photo by btwashburn, resized); derived masks, embeddings and query lists: CC0 1.0",
+    "source": {
+      "origin": "public-image",
+      "description": "Garage workbench with a pegboard of tools (Wikimedia Commons: Garage Workbench - (1).jpg, from Flickr “Ready for the next Project.”), photo by btwashburn, resized",
+      "url": "https://commons.wikimedia.org/wiki/File:Garage_Workbench_-_(1).jpg",
+      "author": "btwashburn",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "id": "kitchen",
+    "title": {"ja": "キッチン", "en": "Kitchen"},
+    "file": "kitchen.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Kitchen_renovation_project_mostly_finished_tools_still_on_counter.JPG/1280px-Kitchen_renovation_project_mostly_finished_tools_still_on_counter.JPG",
+    "assetLicense": "CC0 1.0 (image as published by its author; derived masks, embeddings and query lists dedicated to the public domain)",
+    "source": {
+      "origin": "public-image",
+      "description": "Home kitchen after renovation (Wikimedia Commons: Kitchen renovation project mostly finished tools still on counter.JPG), photo by Tomwsulcer",
+      "url": "https://commons.wikimedia.org/wiki/File:Kitchen_renovation_project_mostly_finished_tools_still_on_counter.JPG",
+      "author": "Tomwsulcer",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "office",
+    "title": {"ja": "オフィス", "en": "Office"},
+    "file": "office.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/412_DSP_WesternEcology_047_-_DPLA_-_ae0c74a0ffe975fb697cbad119852865.jpg/1280px-412_DSP_WesternEcology_047_-_DPLA_-_ae0c74a0ffe975fb697cbad119852865.jpg",
+    "assetLicense": "Public domain (work of the U.S. federal government); derived masks, embeddings and query lists: CC0 1.0",
+    "source": {
+      "origin": "public-image",
+      "description": "Office desk with several monitors, U.S. Environmental Protection Agency photo by Eric Vance, 2009 (National Archives 5999488, via Wikimedia Commons: 412_DSP_WesternEcology_047)",
+      "url": "https://commons.wikimedia.org/wiki/File:412_DSP_WesternEcology_047_-_DPLA_-_ae0c74a0ffe975fb697cbad119852865.jpg",
+      "author": "Eric Vance, U.S. Environmental Protection Agency",
+      "license": "Public domain (PD-USGov-EPA)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-EPA"
+    }
+  }
+]
