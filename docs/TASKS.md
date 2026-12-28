@@ -1,0 +1,43 @@
+# Tasks
+
+Open work only. Completed items move to `CHANGELOG.md`. IDs are stable.
+
+## P0 — blocks publishing
+
+| ID | Task | Done when | Depends on |
+|---|---|---|---|
+| P0-03 | Optional: reboot to clear the NVIDIA driver/library mismatch (project works without it) | `nvidia-smi` works without the override | owner (other logins are affected) |
+
+## P1 — main features
+
+| ID | Task | Done when | Depends on |
+|---|---|---|---|
+| P1-02 | Better Count Anything samples (screws/tools flat-lay, product shelf without brands), ideally own photos | ≥ 3 samples where tapping one object selects its kind at the default threshold | photos |
+| P1-06 | Real iPhone Safari pass over every demo | notes per demo in STATUS "Mobile" column | deployed preview or LAN dev server |
+| P1-08 | Replace find-anything `work-desk` (private person's desk) and add a brand-free product shelf sample | own photos in place, pipeline re-run | photos |
+| P1-09 | Empty Room: replace the `office` sample with a less cluttered room (only 3 removable pieces now); detect the bedroom sofa separately | "remove all" empties every sample | photos |
+| P1-10 | Weak samples: count-anything `push-pins`, video-manual `slicing-steak` | replaced with own footage/photos | photos |
+| P1-07 | Contact channel in `frontend/src/config/site.ts` | owner-provided address/form set | owner |
+
+## P2 — quality
+
+| ID | Task | Done when | Depends on |
+|---|---|---|---|
+| P2-01 | Hand-counted ground truth and counting error for Count Anything | numbers in `docs/demos/count-anything.md` | P1-02 |
+| P2-02 | Dependency licence report (npm + PyPI) | summary in LICENSE_AUDIT | — |
+| P2-03 | Choose the repository's code licence | LICENSE file | owner |
+| P2-04 | Open Graph image (card thumbnails are done) | link previews show a real result | — |
+| P2-05 | Lighthouse/mobile performance pass; bundle-size budget in CI | numbers recorded | demos landed |
+| P2-06 | Visual review at 430×932 and 768×1024 for the remaining demos (home, playground, count-anything, empty-room, find-anything, product-studio captured 2026-12-29; home, playground and empty-room looked at) | screenshots reviewed | — |
+| P2-07 | Split the 584 kB main bundle and the 601 kB three.js chunk; drop the 9.4 MB "full" pose model if lite is enough | build has no chunk-size warning | — |
+| P2-08 | `make report` should include child-process VRAM for empty-room (stored under `data.diffusionWorker`) | one number per demo | — |
+
+## P3 — later
+
+| ID | Task |
+|---|---|
+| P3-04 | Free-text search for Find Anything: in-browser text encoder (onnxruntime-web, Base-size SigLIP text tower with pruned vocabulary, JS tokenizer) with matching image embeddings |
+| P3-05 | Shared SAM 2.1 adapter in `pipelines/common` and shared polygon/hit-test helpers in `src/lib` (currently duplicated by count-anything and find-anything) |
+| P3-01 | Service worker for offline use at venues |
+| P3-02 | Burst Super Resolution demo backing the hero animation with a real result |
+| P3-03 | Remaining future demos in ROADMAP |

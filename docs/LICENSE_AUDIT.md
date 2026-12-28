@@ -1,0 +1,66 @@
+# Licence audit
+
+What is published, under which terms, and what was actually verified. "Verified" means
+the licence statement was read at the source named in the registry on the date given.
+
+## Summary
+
+| Item | Kind | Licence | Commercial use | Redistribution of what we publish | Verified |
+|---|---|---|---|---|---|
+| SAM 2.1 Hiera-L | model (outputs published) | Apache-2.0 | allowed | masks/polygons derived from it: allowed | 2026-12-28, HF model card metadata |
+| DINOv2 ViT-B/14 | model (outputs published) | Apache-2.0 | allowed | feature vectors derived from it: allowed | 2026-12-28, HF model card metadata |
+| count-anything images (3) | photos | Public Domain Mark / CC0 | allowed | allowed | 2026-12-28, via Openverse licence metadata + landing page URL recorded |
+| MediaPipe Pose Landmarker lite/full + tasks-vision wasm | model + runtime **shipped to visitors** | Apache-2.0 | allowed | allowed with licence text (`wasm/LICENSE.txt` shipped) | 2026-12-28, model card PDF + npm package |
+| CDC exercise clips (2) | video | Public domain (US federal work) | allowed | allowed | 2026-12-28, Commons API metadata of the exact files |
+| TUM RGB-D frames (2) | dataset frames | CC BY 4.0 | allowed with attribution | allowed with attribution + changes indicated (in manifests) | 2026-12-28, official dataset page |
+| Synthetic planar scenes, fictional documents | self-made | own work / CC0 | allowed | allowed | n/a |
+| PP-OCRv5 det/rec, PP-DocLayout_plus-L | models (outputs published) | Apache-2.0 | allowed | OCR text derived from them: allowed | 2026-12-28, HF model cards |
+| Noto Sans JP, Zen Kurenaido | fonts used to render samples (not shipped) | SIL OFL 1.1 | allowed | rendered images unrestricted | 2026-12-28, google/fonts |
+| change-detection source photos (4) | photos, then script-edited | CC0 | allowed | allowed | 2026-12-28, Commons API per exact file |
+| TRELLIS-image-large, DINOv2-reg-L, BiRefNet | models (outputs published) | MIT / Apache-2.0 / MIT | allowed | generated meshes: allowed (published as CC0) | 2026-12-29, HF model cards |
+| Cleveland Museum of Art images (4) | photos | CC0 1.0 | allowed | allowed | 2026-12-29, museum Open Access API |
+| Qwen3-VL-8B-Instruct | model (generated text published) | Apache-2.0 | allowed | allowed | 2026-12-29, HF model card |
+| video-manual clips (3) | videos, re-encoded/trimmed, audio removed | CC BY 3.0 ×2, CC0 ×1 | allowed with attribution | allowed with attribution + changes noted (shown under the video and in exports) | 2026-12-29, Commons API per exact file |
+| BiRefNet_HR | model (mattes published) | MIT | allowed | allowed | 2026-12-29, HF model card |
+| product-studio photos (4) | photos | CC0 1.0 | allowed | allowed | 2026-12-29, StockSnap photo pages |
+| SigLIP 2 So400m | model (embeddings published) | Apache-2.0 | allowed | allowed | 2026-12-29, HF model card metadata |
+| find-anything photos (4) | photos | PD ×2, CC0 ×1, CC BY 2.0 ×1 | allowed (attribution for the CC BY one) | allowed | 2026-12-28, Commons file pages |
+| Grounding DINO base, LaMa big-lama | models (outputs published) | Apache-2.0 | allowed | allowed | 2026-12-29, HF model card; LICENSE files of advimman/lama and Sanster/IOPaint |
+| SDXL 1.0 inpainting 0.1 | model (inpainted pixels published) | CreativeML Open RAIL++-M | allowed within Attachment A use restrictions | outputs: licensor claims no rights; weights not redistributed | 2026-12-29, licence text read in full (developer's reading, not legal advice) |
+| empty-room photos (3) | photos, partly AI-inpainted | CC0 1.0 | allowed | allowed (inpainted regions labelled as AI-generated) | 2026-12-28, Commons API per exact file |
+
+Remaining demos: added as they land.
+
+## Open points for the owner
+
+- **rawpixel CC0 images**: licence metadata comes from Openverse and the landing pages
+  are titled "public domain / CC0"; the landing pages themselves were not opened in a
+  browser during this audit. Re-check before publishing, or replace with own photos.
+- **Public Domain Mark** (USDA photo) is a statement that a work is free of known
+  copyright, not a licence grant; US federal government works are public domain in the
+  US. Low risk, but own photos remove the question.
+- **Trademarks in photos**: shelf/product photos with visible brands were avoided on
+  purpose. Keep avoiding them for a commercial portfolio.
+- **Identifiable person in the Motion Coach clips** (a CDC presenter). Public-domain footage, with a no-endorsement note in the manifests; the owner may prefer to film their own clip.
+- **`rgbd-office` sample** (TUM frame) shows a wall poster with a company logo, book spines and a plush toy in the background. Dataset licence is CC BY 4.0, but incidental trademarks are the owner's call; `rgbd-cabinet` has none.
+- **MediaPipe `NOTICE`** (third-party notices, 1.4 MB) is not shipped alongside the wasm; decide whether to add it.
+- **tasks-vision usage metrics**: the runtime tries to POST usage logs to Google. Blocked twice: a fetch guard in the demo and the site-wide Content-Security-Policy (`connect-src 'self'`). Keep both when upgrading the package.
+- **Trademarks / third-party artwork inside CC0 photos** (CC0 covers the photographer's rights only): `tools` (two tool-brand logos; used by change-detection and count-anything), change-detection `desk` (phone and camera brand marks), `room` (wall posters, a framed photo). Probably incidental; options are to blur them in the pipelines or use own photos.
+- **Commons licence metadata is uploader-asserted**; several CC0 photos arrived via stock-photo sites.
+- **image-to-3d**: offline tools include `easydict` (LGPL-3.0, not shipped). The `shoe` sample is a hardstone miniature (museum object), not a wearable shoe — a plain CC0 shoe photo would suit the e-commerce story better. The toy truck is a found CC0 museum object catalogued under a maker's name; no logo or character is visible.
+- **video-manual**: the coffee clip's title names a product brand (kept only in the attribution string). The steak clip shows raw meat and gives the weakest results — the owner's own packing/assembly footage would be a better fit. ffmpeg (GPL build via `imageio-ffmpeg`) is used offline as an encoder only and is not redistributed.
+- **product-studio**: the fetch script submits StockSnap's own download form (low volume, but scraping-like and fragile). The sneaker silhouette resembles a well-known style even without a logo. BiRefNet loads with `trust_remote_code` at a pinned revision.
+- **find-anything `work-desk`**: licence is fine (PD-self) but the photo shows a private individual's home desk and the Commons title names them. Recommended: replace with the owner's own desk photo before publishing (TASKS P1-08). Small product logos are visible in the other samples.
+- **empty-room**: SDXL's Open RAIL++-M licence carries use restrictions that follow the model; labelled empty-room estimates were judged to be outside them, but this is not legal advice. The `office` photo shows printed crate labels and a wall sign; the `bedroom` CC0 status rests on the Commons record (the Flickr page was not opened).
+- **Repository code licence**: not chosen yet.
+- **Third-party npm/PyPI packages**: permissive licences expected (MIT/Apache/BSD); a
+  full dependency licence report has not been generated yet (TASKS).
+
+## Process
+
+1. Before using a model: read the licence of the *weights* (not just the code repo);
+   record name, revision, URL, licence, commercial-use and redistribution terms in
+   `MODEL_REGISTRY.md`.
+2. Before using data: record source URL, author, licence in `DATA_REGISTRY.md` and in the
+   sample's manifest (`source`).
+3. Unknown or unverifiable → do not publish; find an alternative and keep working.

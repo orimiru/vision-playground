@@ -1,0 +1,55 @@
+# Model registry
+
+Every model used to produce published assets or shipped to the browser. Revisions are
+pinned in each pipeline's `MODELS` list and copied into every manifest. Weights are
+downloaded to `models/` (git-ignored) and are **not redistributed** unless the row says so.
+
+| Demo | Model | Role | Source / revision | Paper | Licence | Commercial use | Weights redistributed? | VRAM (peak) | Time / sample | Published assets |
+|---|---|---|---|---|---|---|---|---|---|---|
+| count-anything | SAM 2.1 Hiera-L | object proposals | [facebook/sam2.1-hiera-large](https://huggingface.co/facebook/sam2.1-hiera-large) @ `665f8e2a` | [arXiv:2408.00714](https://arxiv.org/abs/2408.00714) | Apache-2.0 | yes | no (outputs only) | ≈ 3.8 GB (both models, sequential) | 4–8 s | 0.68 MB / 3 samples |
+| count-anything | DINOv2 ViT-B/14 | region features | [facebook/dinov2-base](https://huggingface.co/facebook/dinov2-base) @ `f9e44c81` | [arXiv:2304.07193](https://arxiv.org/abs/2304.07193) | Apache-2.0 | yes | no (outputs only) | 〃 | 〃 | 〃 |
+| motion-coach | MediaPipe Pose Landmarker lite / full (BlazePose GHUM 3D), float16/1 | on-device pose estimation | `storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_{lite,full}/float16/1/` — sha256 `59929e1d…` (lite), `5134a3aa…` (full) | [model card](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf) | Apache-2.0 | yes | **yes** — self-hosted in `public/demos/motion-coach/models/` | n/a (visitor's device) | 6–12 fps in headless Chromium (not a phone measurement) | 30.4 MB incl. wasm runtime |
+| motion-coach | `@mediapipe/tasks-vision` 1.5.0 wasm runtime | runs the model in the browser | npm | — | Apache-2.0 | yes | **yes** — copied unmodified with `LICENSE.txt` | n/a | — | 〃 |
+| paper-to-excel | PP-OCRv5_server_det | text detection | [PaddlePaddle/PP-OCRv5_server_det](https://huggingface.co/PaddlePaddle/PP-OCRv5_server_det) @ `ca867c89` | PaddleOCR 3.0 report | Apache-2.0 | yes | no (outputs only) | 0 (CPU) | 23–38 s / sample on CPU | 0.52 MB / 3 samples |
+| paper-to-excel | PP-OCRv5_server_rec | text recognition | [PaddlePaddle/PP-OCRv5_server_rec](https://huggingface.co/PaddlePaddle/PP-OCRv5_server_rec) @ `b26c3587` | 〃 | Apache-2.0 | yes | no | 〃 | 〃 | 〃 |
+| paper-to-excel | PP-DocLayout_plus-L | table region | [PaddlePaddle/PP-DocLayout_plus-L](https://huggingface.co/PaddlePaddle/PP-DocLayout_plus-L) @ `aa52b852` | 〃 | Apache-2.0 | yes | no | 〃 | 〃 | 〃 |
+| change-detection | DINOv2 ViT-B/14 (fp16) | feature-difference map | facebook/dinov2-base @ `f9e44c81` | arXiv:2304.07193 | Apache-2.0 | yes | no (maps only) | ≈ 0.5 GB | 2–4 s | 1.07 MB / 4 samples |
+| change-detection | OpenCV SIFT + USAC_MAGSAC | registration (classical) | opencv-python-headless 5.1 | — | Apache-2.0 | yes | n/a | 0 | 〃 | 〃 |
+| image-to-3d | TRELLIS-image-large | image → 3D (structured latents) | [microsoft/TRELLIS-image-large](https://huggingface.co/microsoft/TRELLIS-image-large) @ `25e0d31f`; code microsoft/TRELLIS @ `193e0502` | [arXiv:2412.01506](https://arxiv.org/abs/2412.01506) | MIT | yes | no (GLB outputs only) | 8.7–10.8 GB device peak (child process) | 48–71 s | 5.5 MB / 4 samples |
+| image-to-3d | DINOv2 ViT-L/14 with registers | image conditioning | facebook/dinov2-with-registers-large @ `e4c89a4e` | arXiv:2309.16588 | Apache-2.0 | yes | no | 〃 | 〃 | 〃 |
+| image-to-3d | BiRefNet | background removal | ZhengPeng7/BiRefNet @ `ee8863f3` | arXiv:2401.03407 | MIT (training-data terms not audited) | yes | no | 〃 | 〃 | 〃 |
+| video-manual | Qwen3-VL-8B-Instruct (LM 4-bit NF4, vision BF16) | step titles + instructions (ja/en) | [Qwen/Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) @ `0c351dd0` | model card | Apache-2.0 | yes | no (generated text only) | 6.3 GB (child process) | 11–18 s generation; 37–62 s / sample total | 6.1 MB / 3 samples |
+| video-manual | DINOv2 ViT-B/14 (fp16) | frame features for step segmentation | facebook/dinov2-base @ `f9e44c81` | arXiv:2304.07193 | Apache-2.0 | yes | no | 0.36 GB | < 2 s | 〃 |
+| product-studio | BiRefNet_HR (2048 px, fp16) | product matte | [ZhengPeng7/BiRefNet_HR](https://huggingface.co/ZhengPeng7/BiRefNet_HR) @ `076862d2` | arXiv:2401.03407 | MIT | yes | no (mattes only) | 5.1 GB (child process) | 6–7 s | 0.6 MB / 4 samples |
+| find-anything | SAM 2.1 Hiera-L (fp32) | region proposals | facebook/sam2.1-hiera-large @ `665f8e2a` | arXiv:2408.00714 | Apache-2.0 | yes | no | 3.8 GB (both, sequential) | 7–10 s | 1.65 MB / 4 samples |
+| find-anything | SigLIP 2 So400m/16-384 (fp16) | image + text embeddings (ja/en) | [google/siglip2-so400m-patch16-384](https://huggingface.co/google/siglip2-so400m-patch16-384) @ `dd658faa` | [arXiv:2502.14786](https://arxiv.org/abs/2502.14786) | Apache-2.0 | yes | no (embeddings only) | 〃 | 〃 | 〃 |
+| empty-room | Grounding DINO base | furniture detection from text prompts | [IDEA-Research/grounding-dino-base](https://huggingface.co/IDEA-Research/grounding-dino-base) @ `12bdfa31` | [arXiv:2303.05499](https://arxiv.org/abs/2303.05499) | Apache-2.0 | yes | no (outputs only) | 3.3 GB (runner: detector + SAM) | 82–254 s (8–28 SDXL jobs) | 1.19 MB / 3 samples |
+| empty-room | SAM 2.1 Hiera-L | box → mask | facebook/sam2.1-hiera-large @ `665f8e2a` | arXiv:2408.00714 | Apache-2.0 | yes | no | 〃 | 〃 | 〃 |
+| empty-room | LaMa big-lama (TorchScript export) | inpainting of small regions; cleanup of invented objects | [advimman/lama](https://github.com/advimman/lama); file from the Sanster/models release `add_big_lama`, sha256 `344c77bb…` checked on load | [arXiv:2109.07161](https://arxiv.org/abs/2109.07161) | Apache-2.0 | yes | no | 〃 | 〃 | 〃 |
+| empty-room | SDXL 1.0 inpainting 0.1 (child process, diffusers 0.43.0) | inpainting of large regions | [diffusers/stable-diffusion-xl-1.0-inpainting-0.1](https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1) @ `115134f3` | [arXiv:2307.01952](https://arxiv.org/abs/2307.01952) | CreativeML Open RAIL++-M | yes, within the licence's use restrictions (Attachment A) | no | 9.3 GB allocated / 10.5 GB reserved (worker) | ≈ 5.6 s per job | 〃 |
+| measure-anything | — (no learned model; OpenCV ArUco, calibration, homography) | classical geometry | opencv-python-headless 5.1 | — | Apache-2.0 | yes | n/a | 0 (CPU) | seconds | 2.2 MB / 4 samples |
+
+Download: automatic on first `make infer` via `transformers` (`HF_HOME=models/huggingface`).
+
+Paper to Excel runs in its own uv environment (`pipelines/paper-to-excel/`, paddlepaddle 3.3.1 CPU, paddleocr 3.8.0); weights in `models/paddlex/pinned/`.
+
+Rows for the remaining demos are added when their pipelines land — see `docs/demos/<id>.md`.
+
+## Rejected / to avoid
+
+| Model | Reason |
+|---|---|
+| DINOv3 | custom licence with use restrictions and gated access — DINOv2 (Apache-2.0) used instead |
+| SuperPoint (original Magic Leap weights) | non-commercial licence |
+| EfficientLoFTR | upstream repo now carries a registration-required licence despite the HF card saying Apache-2.0 |
+| LightGlue + DISK/ALIKED | licences fine, but the HF checkpoint needs kornia + an older transformers — would need its own environment; not evaluated |
+| nvdiffrast / kaolin / diffoctreerast (TRELLIS's renderers) | NVIDIA non-commercial source licences — not installed; texture is baked from the predicted Gaussians' colours instead |
+| Hunyuan3D-2 family | community licence excludes EU/UK/South Korea, including outputs |
+| Stable Fast 3D / SPAR3D | Stability Community licence (registration, revenue cap) |
+| InstantMesh | depends on Zero123++ weights (CC BY-NC) and nvdiffrast |
+| TRELLIS.2-4B | MIT but needs ≥ 24 GB VRAM |
+| BRIA RMBG | non-commercial |
+| Qwen3-VL-4B (BF16) | tried for video-manual: broken katakana and repeated titles — 8B in 4-bit used instead |
+| ViTMatte (composition-1k) | compared for product-studio: no visible gain, 9 GB+, and trained on a restrictively licensed dataset — not used |
+| SigLIP 2 giant-opt, mSigLIP base | evaluated for find-anything: no better for Japanese than So400m |
+| PP-StructureV3 table recognition | evaluated for paper-to-excel; wrong colspans on totals rows — ruled-line grid used instead (licence was fine) |

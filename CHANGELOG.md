@@ -1,0 +1,26 @@
+# Changelog
+
+Completed changes, newest first. (State → `docs/STATUS.md`, open work → `docs/TASKS.md`.)
+
+## Unreleased
+
+### 2026-12-29 — All ten demos landed
+
+- Measure Anything (ArUco/homography + RGB-D samples), Paper to Excel (PP-OCRv5, xlsx/csv export), Motion Coach (MediaPipe pose in the browser, beta), Spot the Difference (SIFT alignment + DINOv2 feature diff)
+- Image to 3D (TRELLIS → GLB viewer), Video to Manual (DINOv2 segmentation + Qwen3-VL step text, beta), Product Studio (BiRefNet_HR matte + in-browser compositing), Find Anything (SAM 2.1 + SigLIP 2, ja/en word search)
+- Empty Room AI (Grounding DINO + SAM 2.1 + LaMa/SDXL inpainting, per-object patches composed in the browser)
+- Build-time Content-Security-Policy; GitHub-Pages-like static server for e2e; per-port e2e output; thumbnails on every demo card
+- oxlint no longer scans `public/` (vendored wasm) or build output
+- Whole repo: `make check` green (pytest 220 passed / 1 skipped, Vitest 356 passed), `make e2e` 324 passed / 156 skipped on four browser profiles
+
+### 2026-12-28 — Foundation and first vertical slice
+
+- Environment audit; project-local Node (`.tools/`), uv Python 3.12 env, PyTorch 2.14.1+cu130 verified on the RTX 5080 (sm_120)
+- No-root workarounds: matching NVIDIA user-space libraries (driver upgraded without reboot); WebKit codec libraries for Playwright
+- Frontend foundation: React 19 + TypeScript strict + Vite 8 + Tailwind 4; design tokens; logo and favicon; hero concept animation; Home / Playground / Projects / About / Contact; ja/en
+- Demo registry (folder-discovered, lazy chunks), generic demo page (samples, manifest validation, loading/error/retry, error boundary, fixed page order)
+- Shared components: ImageStage (pinch zoom, pan, tap), BeforeAfterSlider, controls, states, contact CTA
+- Pipeline foundation: machine-wide GPU flock (RTX-5080-only), content-addressed cache, runner with atomic publish and job log, AssetWriter, manifest schema v1 shared by Python (jsonschema) and TypeScript (Zod) with common fixtures
+- Makefile task runner, doctor script, demo scaffolding, CI and (manual) Pages deploy workflows
+- Count Anything: SAM 2.1 + DINOv2 pipeline, three samples, interactive similarity counting UI, unit + e2e tests
+- Documentation set under `docs/`, five ADRs

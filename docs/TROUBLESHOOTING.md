@@ -1,0 +1,85 @@
+# Troubleshooting
+
+## `nvidia-smi`: "Failed to initialize NVML: Driver/library version mismatch"; torch: "Error 804: forward compatibility was attempted on non supported HW"
+
+**Cause.** The distro upgraded the NVIDIA driver packages (user-space 580.196.07) while
+the old kernel module (580.178.04) is still loaded. Seen on 2026-12-28.
+
+**Proper fix.** Reboot (needs the machine owner; other logins on the machine are affected).
+
+**Workaround in place (no root, no system change).** `scripts/nvidia-userspace.sh`
+downloads NVIDIA's public driver package for the *loaded* module version and extracts
+`libcuda`, `libnvidia-ml`, `nvidia-smi` and friends into `.tools/nvidia/<version>/`.
+`orimiru_common.gpu.ensure_userspace()` re-executes the CLI with that directory on
+`LD_LIBRARY_PATH`, so `make infer` and `make gpu-status` work. After a reboot the
+versions match and the override switches itself off. For ad-hoc Python:
+`LD_LIBRARY_PATH=$PWD/.tools/nvidia/$(cat /sys/module/nvidia/version) uv run python …`
+(but GPU work belongs in `make infer`).
+
+## Playwright WebKit: "Host system is missing dependencies"
+
+`sudo npx playwright install-deps` is not used here. `scripts/setup-webkit-libs.sh`
+unpacks the needed `.deb`s into `.tools/webkit-libs/`; `frontend/playwright.config.ts`
+starts WebKit through `scripts/webkit-run.sh` when that folder exists. Run e2e through
+`make e2e` (it sets `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1`).
+
+## SAM 2 automatic mask generation misses the bottom of landscape images
+
+transformers 5.27 `pipeline("mask-generation")` places its point grid wrongly for
+non-square inputs. `pipelines/count-anything/adapter.py` pads to a square canvas and
+crops the masks back. Also: bf16/fp16 breaks that pipeline's box NMS → SAM runs in fp32.
+
+## Image-search APIs return HTTP 429 / empty results
+
+Wikimedia Commons and Openverse throttle anonymous clients quickly, especially when
+several agents search at once. Use a descriptive User-Agent, ≥ 1 s between requests, and
+do sample hunting from one agent at a time. Commons CC0/PD filter: `haslicense:unrestricted`.
+
+## e2e runs collide when several agents test at once
+
+Use a private port: `E2E_PORT=41xx make e2e ARGS="<spec>"` — the build then goes to
+`frontend/dist-e2e-41xx/` instead of the shared `dist/`.
+
+## `ffmpeg` is not installed
+
+`uv run --with imageio-ffmpeg python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`
+gives a static binary without touching the system.
+
+## A dependency tries to phone home (`@mediapipe/tasks-vision` usage metrics)
+
+tasks-vision 1.5.0 POSTs usage logs to `odml.pa.googleapis.com` (documented in its README,
+no opt-out). Two layers stop it: `frontend/src/demos/motion-coach/landmarker.ts` rejects
+cross-origin `fetch` while a landmarker exists, and the production build carries a
+Content-Security-Policy meta tag (`frontend/vite.config.ts`, `connect-src 'self'`).
+The CSP is build-only — the dev server is not covered. If a new library needs `eval`,
+a CDN, or an external request, it will fail in the build: self-host it or do without.
+
+## Console shows "Failed to load resource: 404" on a deep link
+
+Expected. GitHub Pages (and `scripts/serve-pages.mjs`, used by e2e) answers unknown
+paths with `404.html` and status 404; the SPA then renders the right page. e2e checks
+for console errors should ignore that one message.
+
+## Pipelines with generic module names
+
+Sibling modules (`adapter.py`, `postprocess.py`…) are imported by bare name. The runner
+forgets the previous pipeline's siblings before loading the next, so `make infer-all`
+is safe; pytest files should load pipeline modules by path under a unique name (see
+`tests/test_count_anything.py`).
+
+## transformers tries to download "hub kernels" at model load
+
+With the `kernels` package installed, transformers 5.27 fetches pre-compiled kernels from
+the HF Hub when loading some models. Workers set `USE_HUB_KERNELS=NO` (and
+`HF_HUB_OFFLINE=1` once weights are cached) — see `pipelines/video-manual/worker.py`.
+
+## A pipeline's own virtualenv
+
+Keep it out of the pipeline folder's hashed files: either rely on the cache digest
+skipping hidden folders (`.venv`), or point `UV_PROJECT_ENVIRONMENT` at
+`data/intermediate/<demo>/.venv-…` as `video-manual` does.
+
+## A sample re-runs although nothing changed
+
+Editing a pipeline file while its `make infer` is running stores the cache key of the
+old code, so the next run is not `cached`. Run it once more; the second run is.
