@@ -1,0 +1,405 @@
+{
+ "schemaVersion": 1,
+ "demoId": "measure-anything",
+ "sampleId": "planar-desk",
+ "title": {
+  "ja": "机の上（基準マーカー）",
+  "en": "Desk with reference markers"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Orimiru (procedurally rendered, pipelines/measure-anything/render.py)",
+  "description": "Rendered (synthetic) photo of a desk with a printed ArUco reference sheet and flat objects of known size; exact ground truth."
+ },
+ "models": [],
+ "generation": {
+  "pipeline": "measure-anything",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T14:50:01+00:00",
+  "configHash": "908410c8e79a0e1f",
+  "dataKind": "classical-cv",
+  "device": "cpu",
+  "durationSec": 0.74
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "notes": {
+   "scene": "Rendered (synthetic) photo with exact ground truth; not a real photograph.",
+   "coordinates": "Continuous image coordinates: origin top-left corner, x right, y down, pixel centres at +0.5.",
+   "homography": "data.homography is 3x3 row-major; [X, Y, W] = H·[x, y, 1], plane point = (X/W, Y/W) in millimetres on the reference plane (origin: top-left corner of the reference sheet, x along its top edge, y along its left edge).",
+   "distortion": "Lens distortion was estimated from chessboard photos and removed; image.webp is the undistorted photo, so no coefficients are needed in the browser.",
+   "planePolygon": "Image polygon inside which taps are accepted: on the reference plane (bounded planes: outline from the scene definition, not detected), inside the photographed area, and where one pixel covers at most data.resolutionLimitMmPerPx on the plane.",
+   "references": "data.references[].points are the exact image positions of known corners (from the scene's ground truth); trueValue/measuredValue are mm or mm² (kind 'area'); measuredValue uses the detected homography at those exact positions.",
+   "topView": "top.webp pixel (u, v) continuous = (plane_mm - originMm) * pxPerMm."
+  }
+ },
+ "assets": {
+  "image": {
+   "path": "image.webp",
+   "kind": "image",
+   "description": "Undistorted photo (published size)",
+   "bytes": 48742
+  },
+  "topView": {
+   "path": "top.webp",
+   "kind": "image",
+   "description": "Rectified top view of the reference plane (uniform mm scale)",
+   "bytes": 20908
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 4260
+  }
+ },
+ "license": {
+  "assets": "CC BY 4.0",
+  "notes": "Synthetic scene rendered by this project; ArUco markers are generated with OpenCV (DICT_4X4_50)."
+ },
+ "data": {
+  "mode": "planar",
+  "unit": "mm",
+  "homography": [
+   0.00163195333793,
+   0.00052946677067,
+   -0.517237838304,
+   0.000112562509124,
+   0.0021368195826,
+   -1.0,
+   4.6401001066e-08,
+   1.30484212857e-06,
+   0.000971181460087
+  ],
+  "planePolygon": [
+   [
+    0.5,
+    409.5
+   ],
+   [
+    0.5,
+    751.5
+   ],
+   [
+    1279.5,
+    807.5
+   ],
+   [
+    1279.5,
+    317.5
+   ],
+   [
+    1275.5,
+    316.5
+   ],
+   [
+    1240.5,
+    245.5
+   ],
+   [
+    115.5,
+    227.5
+   ],
+   [
+    4.5,
+    408.5
+   ]
+  ],
+  "resolutionLimitMmPerPx": 10.0,
+  "marker": {
+   "dictionary": "DICT_4X4_50",
+   "sizeMm": 45.0,
+   "detected": [
+    {
+     "id": 0,
+     "corners": [
+      [
+       177.02,
+       467.67
+      ],
+      [
+       221.22,
+       465.36
+      ],
+      [
+       211.43,
+       500.24
+      ],
+      [
+       166.11,
+       502.63
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "corners": [
+      [
+       402.36,
+       455.81
+      ],
+      [
+       446.23,
+       453.56
+      ],
+      [
+       442.91,
+       487.86
+      ],
+      [
+       397.71,
+       490.22
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "corners": [
+      [
+       386.73,
+       572.06
+      ],
+      [
+       434.93,
+       569.46
+      ],
+      [
+       430.98,
+       610.88
+      ],
+      [
+       381.2,
+       613.65
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "corners": [
+      [
+       139.92,
+       585.51
+      ],
+      [
+       188.41,
+       582.93
+      ],
+      [
+       176.69,
+       624.86
+      ],
+      [
+       126.71,
+       627.66
+      ]
+     ]
+    }
+   ]
+  },
+  "calibration": {
+   "method": "chessboard (Zhang), OpenCV calibrateCamera",
+   "views": 12,
+   "rmsPx": 0.0828
+  },
+  "distortion": "removed",
+  "topView": {
+   "pxPerMm": 0.724926,
+   "originMm": [
+    -199.002,
+    -393.337
+   ],
+   "width": 1024,
+   "height": 588
+  },
+  "references": [
+   {
+    "id": "card-long",
+    "kind": "length",
+    "label": {
+     "ja": "カードの長辺",
+     "en": "Card, long edge"
+    },
+    "points": [
+     [
+      918.15,
+      623.9
+     ],
+     [
+      1000.54,
+      591.92
+     ]
+    ],
+    "trueValue": 85.6,
+    "measuredValue": 85.54,
+    "errorPct": -0.066
+   },
+   {
+    "id": "card-short",
+    "kind": "length",
+    "label": {
+     "ja": "カードの短辺",
+     "en": "Card, short edge"
+    },
+    "points": [
+     [
+      1000.54,
+      591.92
+     ],
+     [
+      1036.73,
+      640.85
+     ]
+    ],
+    "trueValue": 54.0,
+    "measuredValue": 54.04,
+    "errorPct": 0.078
+   },
+   {
+    "id": "a4-long",
+    "kind": "length",
+    "label": {
+     "ja": "A4用紙の長辺",
+     "en": "A4 sheet, long edge"
+    },
+    "points": [
+     [
+      834.29,
+      356.85
+     ],
+     [
+      775.69,
+      576.98
+     ]
+    ],
+    "trueValue": 297.0,
+    "measuredValue": 297.05,
+    "errorPct": 0.017
+   },
+   {
+    "id": "a4-diagonal",
+    "kind": "length",
+    "label": {
+     "ja": "A4用紙の対角線",
+     "en": "A4 sheet, diagonal"
+    },
+    "points": [
+     [
+      650.6,
+      321.28
+     ],
+     [
+      775.69,
+      576.98
+     ]
+    ],
+    "trueValue": 363.7430411705494,
+    "measuredValue": 363.92,
+    "errorPct": 0.048
+   },
+   {
+    "id": "ruler-300",
+    "kind": "length",
+    "label": {
+     "ja": "定規の0〜30cm",
+     "en": "Ruler, 0–30 cm"
+    },
+    "points": [
+     [
+      319.67,
+      293.01
+     ],
+     [
+      570.34,
+      310.1
+     ]
+    ],
+    "trueValue": 300.0,
+    "measuredValue": 299.92,
+    "errorPct": -0.025
+   },
+   {
+    "id": "box-long",
+    "kind": "length",
+    "label": {
+     "ja": "箱の長辺",
+     "en": "Box, long edge"
+    },
+    "points": [
+     [
+      881.33,
+      312.71
+     ],
+     [
+      1156.1,
+      292.08
+     ]
+    ],
+    "trueValue": 320.0,
+    "measuredValue": 319.08,
+    "errorPct": -0.289
+   },
+   {
+    "id": "a4-area",
+    "kind": "area",
+    "label": {
+     "ja": "A4用紙の面積",
+     "en": "A4 sheet, area"
+    },
+    "points": [
+     [
+      650.6,
+      321.28
+     ],
+     [
+      834.29,
+      356.85
+     ],
+     [
+      775.69,
+      576.98
+     ],
+     [
+      560.59,
+      525.13
+     ]
+    ],
+    "trueValue": 62370.0,
+    "measuredValue": 62363.15,
+    "errorPct": -0.011
+   },
+   {
+    "id": "box-area",
+    "kind": "area",
+    "label": {
+     "ja": "箱の底面積",
+     "en": "Box footprint, area"
+    },
+    "points": [
+     [
+      881.33,
+      312.71
+     ],
+     [
+      1156.1,
+      292.08
+     ],
+     [
+      1249.09,
+      443.47
+     ],
+     [
+      935.63,
+      469.01
+     ]
+    ],
+    "trueValue": 73600.0,
+    "measuredValue": 73348.48,
+    "errorPct": -0.342
+   }
+  ]
+ }
+}

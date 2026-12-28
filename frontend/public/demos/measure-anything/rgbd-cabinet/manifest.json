@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "demoId": "measure-anything",
+ "sampleId": "rgbd-cabinet",
+ "title": {
+  "ja": "キャビネット（深度センサー）",
+  "en": "Cabinet (depth sensor)"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-dataset",
+  "url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+  "author": "J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers (TUM Computer Vision Group)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "description": "TUM RGB-D benchmark, sequence freiburg3_cabinet, one RGB frame with its measured depth frame."
+ },
+ "models": [],
+ "generation": {
+  "pipeline": "measure-anything",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T14:50:01+00:00",
+  "configHash": "f68a9ac2bd03caf7",
+  "dataKind": "sensor-measurement",
+  "device": "cpu",
+  "durationSec": 0.06
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 640,
+  "imageHeight": 480,
+  "notes": {
+   "depth": "depth.u16 is MEASURED depth from the dataset's RGB-D sensor (not a neural estimate): uint16 little-endian millimetres along the optical axis (z), row-major, same size as image.webp, 0 = no measurement. Converted from the dataset's 16-bit PNG (5000 units per metre) by rounding to the nearest millimetre; already registered to the colour image by the dataset.",
+   "coordinates": "Continuous image coordinates: origin top-left corner, x right, y down, pixel centres at +0.5.",
+   "intrinsics": "data.intrinsics (fx, fy, cx, cy in pixels of image.webp) use the continuous convention: the dataset's Freiburg 3 calibration (535.4, 539.2, 320.1, 247.6; integer pixel centres) with 0.5 added to cx, cy. X = (x - cx)·Z/fx, Y = (y - cy)·Z/fy.",
+   "camera": "Camera frame: x right, y down, z forward; points.f32 in metres.",
+   "depthLookup": "The browser takes the median of valid depths in a (2·windowRadius+1)² window around the tapped pixel and refuses taps whose own pixel is 0 or whose window has fewer than minValidFraction valid pixels. Holes are never interpolated.",
+   "dataKind": "No learned model: the sensor's depth is only unit-converted and back-projected.",
+   "groundTruth": "The dataset provides no object dimensions, so no accuracy figure is shown for this sample."
+  }
+ },
+ "assets": {
+  "image": {
+   "path": "image.webp",
+   "kind": "image",
+   "description": "Colour frame (original 640x480)",
+   "bytes": 10054
+  },
+  "depthPreview": {
+   "path": "depth.webp",
+   "kind": "image",
+   "description": "Colour-mapped measured depth; near-black = no measurement",
+   "bytes": 10692
+  },
+  "depth": {
+   "path": "depth.u16",
+   "kind": "binary",
+   "dtype": "uint16",
+   "shape": [
+    480,
+    640
+   ],
+   "description": "Measured sensor depth along the optical axis, uint16 millimetres, row-major [height, width], 0 = no measurement",
+   "bytes": 614400
+  },
+  "points": {
+   "path": "points.f32",
+   "kind": "binary",
+   "dtype": "float32",
+   "shape": [
+    29326,
+    3
+   ],
+   "description": "Point cloud positions, float32 metres, camera frame (x right, y down, z forward)",
+   "bytes": 351912
+  },
+  "pointColors": {
+   "path": "points.rgb",
+   "kind": "binary",
+   "dtype": "uint8",
+   "shape": [
+    29326,
+    3
+   ],
+   "description": "Point cloud colours, uint8 RGB, same order as points",
+   "bytes": 87978
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 2054
+  }
+ },
+ "license": {
+  "assets": "CC BY 4.0",
+  "notes": "Derived from the TUM RGB-D benchmark (CC BY 4.0): J. Sturm et al., 'A Benchmark for the Evaluation of RGB-D SLAM Systems', IROS 2012. Changes: colour frame re-encoded as WebP; depth converted to millimetres; point cloud subsampled."
+ },
+ "data": {
+  "mode": "rgbd",
+  "depthKind": "sensor",
+  "sensor": "Structured-light RGB-D camera (PrimeSense technology, as used in the TUM RGB-D benchmark)",
+  "intrinsics": {
+   "fx": 535.4,
+   "fy": 539.2,
+   "cx": 320.6,
+   "cy": 248.1
+  },
+  "depth": {
+   "width": 640,
+   "height": 480,
+   "unitsPerMetre": 1000,
+   "validFraction": 0.8582,
+   "nearMm": 1173,
+   "farMm": 4041,
+   "colorStops": [
+    "#7a0403",
+    "#d23105",
+    "#fb8122",
+    "#ecd13a",
+    "#a4fc3c",
+    "#32f298",
+    "#28bceb",
+    "#466be3",
+    "#30123b"
+   ],
+   "windowRadius": 2,
+   "minValidFraction": 0.5
+  },
+  "pointCloud": {
+   "count": 29326,
+   "stride": 3
+  },
+  "frame": {
+   "sequence": "rgbd_dataset_freiburg3_cabinet",
+   "rgbTimestamp": "1341841297.474593",
+   "depthTimestamp": "1341841297.474620"
+  },
+  "references": []
+ }
+}

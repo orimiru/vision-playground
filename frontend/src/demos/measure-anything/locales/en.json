@@ -1,0 +1,101 @@
+{
+  "title": "Measure Anything",
+  "tagline": "Tap two points on a photo and get the real-world length or area.",
+  "howToUse": [
+    "Tap both ends of what you want to measure. A magnifier appears next to your finger so you can place each point precisely.",
+    "“Path” adds up a multi-segment line; “Area” measures the region you outline. Switch units between mm, cm and m.",
+    "On the reference-marker samples, press a row under “Known sizes” to see the error against the true dimension.",
+    "On the depth-sensor samples, “Show depth” and “3D” reveal the measured depth and the point cloud."
+  ],
+  "howItWorks": [
+    { "title": "Method A: place a marker of known size", "body": "A square marker (ArUco) with a known side length lies on the surface you want to measure. From how the marker appears, we compute the transform (a homography) that tells where each image point sits on that surface, in millimetres." },
+    { "title": "Method B: use a camera that measures depth", "body": "A depth camera measures the distance to the scene at every pixel. Each tapped point is turned back into a 3-D position, and the straight-line distance between points is computed." },
+    { "title": "Lens distortion is removed", "body": "For Method A, lens distortion is estimated from photos of a chessboard, and measuring happens on the corrected image." },
+    { "title": "No guessing where there is no data", "body": "If you tap a pixel without a depth reading, or a spot off the reference surface, the demo says it cannot measure there. It never fills gaps from neighbouring values." },
+    { "title": "The maths runs on your device", "body": "Marker detection and depth preparation were done ahead of time; the distance and area calculations after each tap run in your browser." }
+  ],
+  "useCases": [
+    { "industry": "Logistics & warehousing", "body": "Get a parcel's length, width and height from a photo for size classes and load planning." },
+    { "industry": "Construction & renovation", "body": "Take opening sizes, wall dimensions and floor areas from site photos for quotes and records." },
+    { "industry": "Furniture & interiors", "body": "Measure the width and depth of a space to check that furniture or an appliance will fit." },
+    { "industry": "Manufacturing", "body": "Check part dimensions from a photo to cut the effort of sampling inspections and record keeping." },
+    { "industry": "Equipment inspection", "body": "Measure crack lengths or corroded areas from photos and track the change in numbers." }
+  ],
+  "tech": [
+    "Method A (planar): OpenCV ArUco detection (DICT_4X4_50); the image → plane (mm) homography is a least-squares fit to the 16 corners of the four markers on a reference sheet.",
+    "Calibration: intrinsics and distortion coefficients estimated from 12 chessboard images (Zhang's method). The published image is already undistorted.",
+    "Method B (RGB-D): measured sensor depth from the TUM RGB-D benchmark with its published intrinsics, back-projected as X=(x−cx)·Z/fx, Y=(y−cy)·Z/fy.",
+    "Depth lookup: median of the valid depths in a 5×5 window around the tap. If the tapped pixel is missing or fewer than half of the window is valid, the tap is refused (no interpolation).",
+    "Area: shoelace formula on the plane. For RGB-D, a 3-D polygon area is shown only when the vertices are close to coplanar.",
+    "The Method A samples are synthetic images rendered by this project so that the true dimensions are known exactly (they are not photographs). Marker detection and measurement really run on those images.",
+    "The 3-D view uses Three.js; the point cloud takes every third pixel of the depth image."
+  ],
+  "limits": [
+    "Method A only measures between points lying on the surface that carries the marker. It cannot measure the height of objects standing on it.",
+    "Method A gets less accurate away from the marker and at shallow viewing angles. With a single small marker the error grows quickly (several percent to over 10 % in our synthetic check).",
+    "The Method A error figures come from synthetic images. A real camera adds print and placement tolerances, lens effects and focus blur.",
+    "The depth sensor in Method B drops or scatters readings on black screens, glossy surfaces, object edges and far away. The dataset has no object dimensions, so no error against ground truth is shown.",
+    "Any offset in where you tap becomes measurement error. Use zoom and the fine-adjust buttons.",
+    "Estimating depth from a single photo with AI is not used in this demo."
+  ],
+  "ui": {
+    "stageLabel": "Photo to measure. Tap to place points",
+    "topLabel": "Rectified top view",
+    "cloudLabel": "3-D point cloud from the depth sensor",
+    "cloudLoading": "Loading point cloud…",
+    "cloudNoWebgl": "3-D view (WebGL) is not available on this device. You can still measure on the photo.",
+    "cloudError": "Could not load the point cloud.",
+    "view": "View",
+    "viewPhoto": "Photo",
+    "viewTop": "Top view",
+    "view3d": "3D",
+    "modePlanar": "Reference markers (synthetic scene)",
+    "modeRgbd": "Measured depth (sensor)",
+    "hint": {
+      "distance": "Tap two points to measure",
+      "path": "Tap points in order, then “Finish”",
+      "area": "Tap 3+ points around a region, then “Finish”"
+    },
+    "topHint": "Points placed on the photo also appear here. Go back to “Photo” to place points.",
+    "cloudHint": "Drag to rotate, pinch or scroll to zoom. Go back to “Photo” to place points.",
+    "rejectTitle": "Cannot measure here.",
+    "reject": {
+      "outside": "That is outside the image.",
+      "off-plane": "This spot is off the reference plane (outside the dashed outline). Tap on the surface that carries the markers.",
+      "no-depth": "The sensor has no depth reading here (missing depth). Tap somewhere else."
+    },
+    "rejectShort": {
+      "outside": "outside",
+      "off-plane": "off plane",
+      "no-depth": "no depth"
+    },
+    "loupeDepth": "depth {{value}}",
+    "loupeOk": "measurable",
+    "depthToggle": "Show depth",
+    "depthNoData": "black = no depth",
+    "nudge": "Fine-adjust the last point",
+    "nudgeDir": { "left": "One pixel left", "up": "One pixel up", "down": "One pixel down", "right": "One pixel right" },
+    "resultLabel": { "distance": "Distance between 2 points", "path": "Path length", "area": "Area", "none": "Result" },
+    "segments": "sum of {{n}} segments",
+    "perimeter": "perimeter {{value}}",
+    "notPlanar": "These points are not on one plane, so no area is shown. Outline a flat surface.",
+    "notPlanarShort": "no area",
+    "needMore": "Tap one more point",
+    "truth": "True",
+    "error": "error",
+    "basisPlanar": "Length on the plane found from the reference markers. Points off that plane cannot be measured.",
+    "basisRgbd": "3-D length computed from measured sensor depth (not an AI estimate).",
+    "toolLabel": "Tool",
+    "tool": { "distance": "2 points", "path": "Path", "area": "Area" },
+    "unitLabel": "Unit",
+    "undo": "Undo",
+    "finish": "Finish",
+    "history": "Measurements",
+    "historyEmpty": "Nothing measured yet.",
+    "remove": "Remove this measurement",
+    "accuracy": "Known sizes",
+    "accuracyNote": "Press a row to show it on the photo. These are measured at the exact corner positions, so they exclude tapping error.",
+    "noGroundTruth": "This sample is a real frame from a public dataset that does not record object dimensions, so no error is shown. Values are indicative, based on the sensor's measured depth.",
+    "refUnavailable": "outside the measurable area"
+  }
+}

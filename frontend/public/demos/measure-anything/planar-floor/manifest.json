@@ -1,0 +1,363 @@
+{
+ "schemaVersion": 1,
+ "demoId": "measure-anything",
+ "sampleId": "planar-floor",
+ "title": {
+  "ja": "床の上（基準マーカー）",
+  "en": "Floor with reference markers"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Orimiru (procedurally rendered, pipelines/measure-anything/render.py)",
+  "description": "Rendered (synthetic) oblique photo of a tiled floor with a printed ArUco reference sheet and flat objects of known size; exact ground truth."
+ },
+ "models": [],
+ "generation": {
+  "pipeline": "measure-anything",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T14:50:02+00:00",
+  "configHash": "bde6dd2e95dc506f",
+  "dataKind": "classical-cv",
+  "device": "cpu",
+  "durationSec": 0.4
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "notes": {
+   "scene": "Rendered (synthetic) photo with exact ground truth; not a real photograph.",
+   "coordinates": "Continuous image coordinates: origin top-left corner, x right, y down, pixel centres at +0.5.",
+   "homography": "data.homography is 3x3 row-major; [X, Y, W] = H·[x, y, 1], plane point = (X/W, Y/W) in millimetres on the reference plane (origin: top-left corner of the reference sheet, x along its top edge, y along its left edge).",
+   "distortion": "Lens distortion was estimated from chessboard photos and removed; image.webp is the undistorted photo, so no coefficients are needed in the browser.",
+   "planePolygon": "Image polygon inside which taps are accepted: on the reference plane (bounded planes: outline from the scene definition, not detected), inside the photographed area, and where one pixel covers at most data.resolutionLimitMmPerPx on the plane.",
+   "references": "data.references[].points are the exact image positions of known corners (from the scene's ground truth); trueValue/measuredValue are mm or mm² (kind 'area'); measuredValue uses the detected homography at those exact positions.",
+   "topView": "top.webp pixel (u, v) continuous = (plane_mm - originMm) * pxPerMm."
+  }
+ },
+ "assets": {
+  "image": {
+   "path": "image.webp",
+   "kind": "image",
+   "description": "Undistorted photo (published size)",
+   "bytes": 36704
+  },
+  "topView": {
+   "path": "top.webp",
+   "kind": "image",
+   "description": "Rectified top view of the reference plane (uniform mm scale)",
+   "bytes": 16820
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 3874
+  }
+ },
+ "license": {
+  "assets": "CC BY 4.0",
+  "notes": "Synthetic scene rendered by this project; ArUco markers are generated with OpenCV (DICT_4X4_50)."
+ },
+ "data": {
+  "mode": "planar",
+  "unit": "mm",
+  "homography": [
+   0.00137759876912,
+   0.00079392836124,
+   -0.911427472077,
+   -0.000246397888401,
+   0.00191447046143,
+   -1.0,
+   -1.63367355014e-08,
+   7.60275284297e-07,
+   0.000254568492841
+  ],
+  "planePolygon": [
+   [
+    0.5,
+    183.5
+   ],
+   [
+    0.5,
+    959.5
+   ],
+   [
+    1279.5,
+    959.5
+   ],
+   [
+    1279.5,
+    210.5
+   ],
+   [
+    1129.5,
+    194.5
+   ],
+   [
+    951.5,
+    179.5
+   ],
+   [
+    802.5,
+    170.5
+   ],
+   [
+    667.5,
+    165.5
+   ],
+   [
+    423.5,
+    164.5
+   ],
+   [
+    166.5,
+    173.5
+   ]
+  ],
+  "resolutionLimitMmPerPx": 10.0,
+  "marker": {
+   "dictionary": "DICT_4X4_50",
+   "sizeMm": 90.0,
+   "detected": [
+    {
+     "id": 0,
+     "corners": [
+      [
+       341.05,
+       573.46
+      ],
+      [
+       382.84,
+       578.86
+      ],
+      [
+       366.48,
+       610.34
+      ],
+      [
+       323.7,
+       604.54
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "corners": [
+      [
+       477.81,
+       591.12
+      ],
+      [
+       520.76,
+       596.78
+      ],
+      [
+       509.18,
+       629.38
+      ],
+      [
+       464.84,
+       623.24
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "corners": [
+      [
+       452.7,
+       653.41
+      ],
+      [
+       498.48,
+       659.81
+      ],
+      [
+       485.2,
+       697.11
+      ],
+      [
+       437.76,
+       690.34
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "corners": [
+      [
+       307.28,
+       633.42
+      ],
+      [
+       351.51,
+       639.6
+      ],
+      [
+       332.92,
+       675.5
+      ],
+      [
+       287.21,
+       669.02
+      ]
+     ]
+    }
+   ]
+  },
+  "calibration": {
+   "method": "chessboard (Zhang), OpenCV calibrateCamera",
+   "views": 12,
+   "rmsPx": 0.0828
+  },
+  "distortion": "removed",
+  "topView": {
+   "pxPerMm": 0.226151,
+   "originMm": [
+    -1941.409,
+    -2372.345
+   ],
+   "width": 1024,
+   "height": 729
+  },
+  "references": [
+   {
+    "id": "parcel-long",
+    "kind": "length",
+    "label": {
+     "ja": "荷物の長辺",
+     "en": "Parcel, long edge"
+    },
+    "points": [
+     [
+      648.63,
+      485.08
+     ],
+     [
+      888.41,
+      450.7
+     ]
+    ],
+    "trueValue": 600.0,
+    "measuredValue": 598.5,
+    "errorPct": -0.25
+   },
+   {
+    "id": "parcel-short",
+    "kind": "length",
+    "label": {
+     "ja": "荷物の短辺",
+     "en": "Parcel, short edge"
+    },
+    "points": [
+     [
+      888.41,
+      450.7
+     ],
+     [
+      968.95,
+      562.62
+     ]
+    ],
+    "trueValue": 400.0,
+    "measuredValue": 399.86,
+    "errorPct": -0.034
+   },
+   {
+    "id": "tape-1m",
+    "kind": "length",
+    "label": {
+     "ja": "テープの長さ（1 m）",
+     "en": "Tape strip (1 m)"
+    },
+    "points": [
+     [
+      444.53,
+      309.09
+     ],
+     [
+      784.93,
+      309.17
+     ]
+    ],
+    "trueValue": 1000.0,
+    "measuredValue": 1000.19,
+    "errorPct": 0.019
+   },
+   {
+    "id": "a4-long",
+    "kind": "length",
+    "label": {
+     "ja": "A4用紙の長辺",
+     "en": "A4 sheet, long edge"
+    },
+    "points": [
+     [
+      406.72,
+      378.37
+     ],
+     [
+      446.33,
+      438.36
+     ]
+    ],
+    "trueValue": 297.0,
+    "measuredValue": 298.32,
+    "errorPct": 0.445
+   },
+   {
+    "id": "tiles-3",
+    "kind": "length",
+    "label": {
+     "ja": "タイル3枚分（目地の中心）",
+     "en": "Three tiles (grout centres)"
+    },
+    "points": [
+     [
+      1124.4,
+      689.52
+     ],
+     [
+      998.47,
+      410.92
+     ]
+    ],
+    "trueValue": 900.0,
+    "measuredValue": 899.18,
+    "errorPct": -0.092
+   },
+   {
+    "id": "parcel-area",
+    "kind": "area",
+    "label": {
+     "ja": "荷物の底面積",
+     "en": "Parcel footprint, area"
+    },
+    "points": [
+     [
+      648.63,
+      485.08
+     ],
+     [
+      888.41,
+      450.7
+     ],
+     [
+      968.95,
+      562.62
+     ],
+     [
+      697.72,
+      609.04
+     ]
+    ],
+    "trueValue": 240000.0,
+    "measuredValue": 239390.82,
+    "errorPct": -0.254
+   }
+  ]
+ }
+}

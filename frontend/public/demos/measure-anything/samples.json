@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "demoId": "measure-anything",
+ "samples": [
+  {
+   "id": "planar-desk",
+   "title": {
+    "ja": "机の上（基準マーカー）",
+    "en": "Desk with reference markers"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "rgbd-cabinet",
+   "title": {
+    "ja": "キャビネット（深度センサー）",
+    "en": "Cabinet (depth sensor)"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "planar-floor",
+   "title": {
+    "ja": "床の上（基準マーカー）",
+    "en": "Floor with reference markers"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "rgbd-office",
+   "title": {
+    "ja": "オフィスの机（深度センサー）",
+    "en": "Office desk (depth sensor)"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}
