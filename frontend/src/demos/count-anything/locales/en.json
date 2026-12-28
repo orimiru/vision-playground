@@ -1,0 +1,53 @@
+{
+  "title": "Count Anything",
+  "tagline": "Tap one object. Every similar object is found and counted.",
+  "howToUse": [
+    "Tap one of the things you want to count.",
+    "Similar objects light up and the count appears.",
+    "Too many or too few? Adjust the similarity slider.",
+    "If something else sneaks in, switch to “Different” and tap it to exclude it. Tapping the same spot again steps to a larger region."
+  ],
+  "howItWorks": [
+    { "title": "Cut out object candidates", "body": "Segment Anything (SAM 2.1) carves the photo into every object-like region, whatever it is." },
+    { "title": "Turn appearance into numbers", "body": "DINOv2, a vision model, summarises each region's look — colour, shape, texture — as 768 numbers. Everything up to here is computed ahead of time." },
+    { "title": "Find what is similar", "body": "Your device instantly finds the regions whose numbers are close to the one you tapped and counts them. No training, no registration." }
+  ],
+  "useCases": [
+    { "industry": "Inventory & materials", "body": "Count parts or materials on a shelf or floor from a single photo and shorten stocktaking." },
+    { "industry": "Agriculture", "body": "Estimate harvest or seedling counts from photos to plan shipments." },
+    { "industry": "Logistics", "body": "Replace visual counting of boxes or bags on a pallet with a snapshot." },
+    { "industry": "Inspection", "body": "Check quantities and spot foreign items without registering products first." }
+  ],
+  "tech": [
+    "Proposals: SAM 2.1 (Hiera-L) automatic mask generation; duplicates removed by area and mask IoU.",
+    "Features: DINOv2 ViT-B/14 patch tokens, area-weighted masked average pooling, L2-normalised.",
+    "In the browser: score = best cosine similarity to any positive example; candidates closer to a negative example are excluded. The initial threshold comes from Otsu's method on the similarity distribution.",
+    "When candidates overlap heavily (an object and its part, or a pile containing it), only the most similar one is counted.",
+    "Features ship as float16 binary — a few hundred KB per sample at most."
+  ],
+  "limits": [
+    "Only regions the AI segmented ahead of time can be counted. Occluded, tiny or out-of-focus objects may be missing from the candidates.",
+    "The count is an estimate and depends on the threshold. Where exact quantities matter, combine it with a verification step.",
+    "The images are fixed samples. Your own photos cannot be analysed here — that needs GPU pre-computation."
+  ],
+  "ui": {
+    "stageLabel": "Sample image. Tap the object you want to count",
+    "tapHint": "Tap one object to count",
+    "count": "Found",
+    "unit": "",
+    "tapMode": "What I tap is",
+    "positive": "The same",
+    "negative": "Different",
+    "examples": "{{pos}} example(s) / {{neg}} excluded",
+    "countMode": "Count by",
+    "byThreshold": "Similarity",
+    "byTopK": "Top K",
+    "threshold": "Similarity threshold",
+    "topK": "Top K",
+    "view": "View",
+    "mask": "Mask",
+    "bbox": "Box",
+    "heat": "Heat map",
+    "note": "The AI segmented {{n}} regions in this image ahead of time. Similarity is computed on this device."
+  }
+}

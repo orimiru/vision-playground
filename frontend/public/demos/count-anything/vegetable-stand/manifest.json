@@ -1,0 +1,92 @@
+{
+ "schemaVersion": 1,
+ "demoId": "count-anything",
+ "sampleId": "vegetable-stand",
+ "title": {
+  "ja": "野菜売り場",
+  "en": "Vegetable stand"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-image",
+  "description": "Farmers market produce, photo by U.S. Department of Agriculture (Flickr: USDAgov, 20150627-FFAS-LSC-0107)",
+  "url": "https://www.flickr.com/photos/41284017@N08/19047618349",
+  "author": "U.S. Department of Agriculture",
+  "license": "Public Domain Mark 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ "models": [
+  {
+   "name": "facebook/sam2.1-hiera-large",
+   "role": "class-agnostic object proposals (automatic mask generation)",
+   "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/sam2.1-hiera-large"
+  },
+  {
+   "name": "facebook/dinov2-base",
+   "role": "visual features (patch tokens, masked average pooling)",
+   "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/dinov2-base"
+  }
+ ],
+ "generation": {
+  "pipeline": "count-anything",
+  "pipelineVersion": "2",
+  "generatedAt": "2026-12-28T15:05:26+00:00",
+  "configHash": "6355812462905cef",
+  "dataKind": "model-output",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 8.09,
+  "peakVramMb": 3779.4
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 1023,
+  "imageHeight": 501,
+  "notes": {
+   "bbox": "[x, y, width, height] in image pixels",
+   "polys": "list of outer contours per candidate, each a flat [x0, y0, x1, y1, ...] in image pixels",
+   "overlaps": "pairs [i, j] of candidate indices where one mask covers >= 60% of the other",
+   "features": "row-major [numCandidates, featureDim] float16 little-endian, rows mean-centred per image then L2-normalised",
+   "area": "mask area in pixels",
+   "score": "SAM predicted IoU"
+  }
+ },
+ "assets": {
+  "image": {
+   "path": "image.webp",
+   "kind": "image",
+   "bytes": 109278
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 14046
+  },
+  "candidates": {
+   "path": "candidates.json",
+   "kind": "json",
+   "bytes": 53423
+  },
+  "features": {
+   "path": "features.f16",
+   "kind": "binary",
+   "dtype": "float16",
+   "shape": [
+    163,
+    768
+   ],
+   "description": "one L2-normalised feature vector per candidate, same order as candidates.json",
+   "bytes": 250368
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 (image as published by its source; derived masks and features dedicated to the public domain)"
+ },
+ "data": {
+  "numCandidates": 163,
+  "featureDim": 768
+ }
+}

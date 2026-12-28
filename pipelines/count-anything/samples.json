@@ -1,0 +1,53 @@
+[
+  {
+    "id": "vegetable-stand",
+    "title": {
+      "ja": "野菜売り場",
+      "en": "Vegetable stand"
+    },
+    "file": "vegetable-stand.jpg",
+    "url": "https://live.staticflickr.com/3696/19047618349_e71bc7abfd_b.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Farmers market produce, photo by U.S. Department of Agriculture (Flickr: USDAgov, 20150627-FFAS-LSC-0107)",
+      "url": "https://www.flickr.com/photos/41284017@N08/19047618349",
+      "author": "U.S. Department of Agriculture",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  {
+    "id": "tools",
+    "title": {
+      "ja": "工具",
+      "en": "Tools"
+    },
+    "file": "tools.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tools_66.jpg?width=1280",
+    "source": {
+      "origin": "public-image",
+      "description": "Tool flat-lay, photo by Wilfredo Rodríguez (Wikimedia Commons: Tools 66.jpg)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tools_66.jpg",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "push-pins",
+    "title": {
+      "ja": "画びょう",
+      "en": "Push pins"
+    },
+    "file": "push-pins.jpg",
+    "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJwdXNoX3BpbnNfcGluc19zdGF0aW9uZXJ5XzEtaW1hZ2Uta3ljZnQzdHYuanBn.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Push pins, CC0 photo from rawpixel (image 6052622)",
+      "url": "https://www.rawpixel.com/image/6052622/free-public-domain-cc0-photo",
+      "author": "rawpixel (public domain collection)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "demoId": "count-anything",
+ "samples": [
+  {
+   "id": "vegetable-stand",
+   "title": {
+    "ja": "野菜売り場",
+    "en": "Vegetable stand"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "tools",
+   "title": {
+    "ja": "工具",
+    "en": "Tools"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "push-pins",
+   "title": {
+    "ja": "画びょう",
+    "en": "Push pins"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}
