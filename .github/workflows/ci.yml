@@ -1,0 +1,44 @@
+name: CI
+# Light checks only: lint, typecheck, unit tests, build. No model inference, no GPU, no
+# training — AI assets are generated locally and committed under frontend/public/demos.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          ORIMIRU_BASE: /vision-playground/
+
+  manifests:
+    # Schema/unit tests that need neither torch nor a GPU.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.12
+      - run: uv pip install numpy pillow opencv-python-headless scipy jsonschema pytest ruff hatchling
+      - run: uv pip install --no-deps -e .
+      - run: uv run --no-sync ruff check pipelines tests scripts
+      - run: uv run --no-sync pytest -q -m "not gpu"
+      - run: uv run --no-sync python -m orimiru_common.cli assets-check

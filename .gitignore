@@ -1,0 +1,37 @@
+# local toolchain & environments (see docs/DEVELOPMENT.md)
+.tools/
+.venv/
+**/.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# build output
+frontend/dist/
+frontend/dist-e2e-*/
+frontend/test-results*/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# large / private / regenerable data — only optimized assets in frontend/public are tracked
+data/raw/
+data/intermediate/
+data/generated/
+models/
+outputs/
+logs/
+
+# secrets & local config
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.sw?

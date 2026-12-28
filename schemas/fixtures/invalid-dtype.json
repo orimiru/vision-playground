@@ -1,0 +1,66 @@
+{
+ "schemaVersion": 1,
+ "demoId": "count-anything",
+ "sampleId": "sample-01",
+ "title": {
+  "ja": "サンプル",
+  "en": "Sample"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "fixture",
+  "license": "CC0-1.0"
+ },
+ "models": [
+  {
+   "name": "example/model",
+   "role": "segmentation",
+   "revision": "abc123",
+   "license": "Apache-2.0"
+  }
+ ],
+ "generation": {
+  "pipeline": "count-anything",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-01-01T00:00:00+00:00",
+  "configHash": "deadbeef",
+  "dataKind": "model-output",
+  "peakVramMb": 1234.5,
+  "durationSec": 1.2
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 640,
+  "imageHeight": 480,
+  "notes": {
+   "bbox": "x,y,w,h in pixels"
+  }
+ },
+ "assets": {
+  "image": {
+   "path": "image.webp",
+   "kind": "image",
+   "bytes": 10
+  },
+  "features": {
+   "path": "features.f32",
+   "kind": "binary",
+   "dtype": "float64",
+   "shape": [
+    3,
+    4
+   ]
+  }
+ },
+ "license": {
+  "assets": "CC BY 4.0"
+ },
+ "data": {
+  "anything": [
+   1,
+   2,
+   3
+  ]
+ }
+}

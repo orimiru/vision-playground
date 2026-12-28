@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orimiru.dev/schemas/manifest.schema.json",
+  "title": "Orimiru demo asset manifest v1",
+  "description": "One per sample at frontend/public/demos/<demoId>/<sampleId>/manifest.json. Mirrored by frontend/src/lib/manifest.ts (Zod); both are tested against schemas/fixtures. Pixel coordinates: origin top-left, x right, y down. Binary assets: little-endian, C-order (row-major).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "demoId",
+    "sampleId",
+    "title",
+    "inferenceMode",
+    "source",
+    "models",
+    "generation",
+    "conventions",
+    "assets",
+    "license"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "demoId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "sampleId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "object",
+      "required": [
+        "ja",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ja": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "inferenceMode": {
+      "enum": [
+        "precomputed",
+        "interactive",
+        "on-device"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "origin",
+        "description",
+        "license"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "synthetic",
+            "self-captured",
+            "public-dataset",
+            "public-image"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "licenseUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "role",
+          "revision",
+          "license"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "required": [
+        "pipeline",
+        "pipelineVersion",
+        "generatedAt",
+        "configHash",
+        "dataKind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pipeline": {
+          "type": "string"
+        },
+        "pipelineVersion": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "configHash": {
+          "type": "string"
+        },
+        "dataKind": {
+          "enum": [
+            "model-output",
+            "classical-cv",
+            "manual-annotation",
+            "ground-truth",
+            "sensor-measurement",
+            "source-media",
+            "placeholder"
+          ]
+        },
+        "device": {
+          "type": "string"
+        },
+        "peakVramMb": {
+          "type": "number"
+        },
+        "durationSec": {
+          "type": "number"
+        }
+      }
+    },
+    "conventions": {
+      "type": "object",
+      "required": [
+        "imageOrigin"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "imageOrigin": {
+          "const": "top-left"
+        },
+        "imageWidth": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "imageHeight": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "notes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "path",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[\\w./-]+$",
+            "not": {
+              "pattern": "\\.\\."
+            }
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "video",
+              "json",
+              "binary",
+              "model3d"
+            ]
+          },
+          "dtype": {
+            "enum": [
+              "float32",
+              "float16",
+              "uint8",
+              "uint16",
+              "int16",
+              "int32",
+              "uint32"
+            ]
+          },
+          "shape": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "assets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "assets": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "data": {}
+  }
+}
