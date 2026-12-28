@@ -1,0 +1,86 @@
+[
+  {
+    "id": "sneakers",
+    "title": {
+      "ja": "スニーカー",
+      "en": "Sneakers"
+    },
+    "file": "sneakers.jpg",
+    "stocksnapId": "sneakers-shoes-U20YIXFQBC",
+    "assetLicense": "CC0 1.0 (photo as published by its source; the derived cut-out is dedicated to the public domain)",
+    "source": {
+      "origin": "public-image",
+      "description": "White sneakers on a side table — photo by Kristin Hardwick on StockSnap (U20YIXFQBC)",
+      "url": "https://stocksnap.io/photo/sneakers-shoes-U20YIXFQBC",
+      "author": "Kristin Hardwick",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "mug",
+    "title": {
+      "ja": "マグカップ",
+      "en": "Mug"
+    },
+    "file": "mug.jpg",
+    "stocksnapId": "work-desk-9DKMNK4GAG",
+    "crop": [
+      0.47,
+      0.08,
+      0.98,
+      0.72
+    ],
+    "assetLicense": "CC0 1.0 (photo as published by its source; the derived cut-out is dedicated to the public domain)",
+    "source": {
+      "origin": "public-image",
+      "description": "Grey mug on a desk — photo by Kristin Hardwick on StockSnap (9DKMNK4GAG), cropped to the mug",
+      "url": "https://stocksnap.io/photo/work-desk-9DKMNK4GAG",
+      "author": "Kristin Hardwick",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "bottle",
+    "title": {
+      "ja": "ガラスびん",
+      "en": "Glass bottles"
+    },
+    "file": "bottle.jpg",
+    "stocksnapId": "colored-bottles-GKR7IL8PZO",
+    "crop": [
+      0.45,
+      0.08,
+      0.98,
+      0.95
+    ],
+    "assetLicense": "CC0 1.0 (photo as published by its source; the derived cut-out is dedicated to the public domain)",
+    "source": {
+      "origin": "public-image",
+      "description": "Green and clear glass bottles on a table — photo by The World is a Stage on StockSnap (GKR7IL8PZO), cropped to the bottles",
+      "url": "https://stocksnap.io/photo/colored-bottles-GKR7IL8PZO",
+      "author": "The World is a Stage",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "coffee-pot",
+    "title": {
+      "ja": "ホーローのポット",
+      "en": "Enamel coffee pot"
+    },
+    "file": "coffee-pot.jpg",
+    "stocksnapId": "table-bench-YOIWUBO1MI",
+    "assetLicense": "CC0 1.0 (photo as published by its source; the derived cut-out is dedicated to the public domain)",
+    "source": {
+      "origin": "public-image",
+      "description": "Yellow enamel coffee pot on a garden bench — photo by Michal Parzuchowski on StockSnap (YOIWUBO1MI)",
+      "url": "https://stocksnap.io/photo/table-bench-YOIWUBO1MI",
+      "author": "Michal Parzuchowski",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  }
+]

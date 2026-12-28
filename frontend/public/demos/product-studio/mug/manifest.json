@@ -1,0 +1,279 @@
+{
+ "schemaVersion": 1,
+ "demoId": "product-studio",
+ "sampleId": "mug",
+ "title": {
+  "ja": "マグカップ",
+  "en": "Mug"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-image",
+  "description": "Grey mug on a desk — photo by Kristin Hardwick on StockSnap (9DKMNK4GAG), cropped to the mug",
+  "url": "https://stocksnap.io/photo/work-desk-9DKMNK4GAG",
+  "author": "Kristin Hardwick",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "models": [
+  {
+   "name": "ZhengPeng7/BiRefNet_HR",
+   "role": "alpha matte of the product (background removal)",
+   "revision": "076862d288157a5a3bd2b3febeb47d0c76a042e9",
+   "license": "MIT",
+   "url": "https://huggingface.co/ZhengPeng7/BiRefNet_HR"
+  }
+ ],
+ "generation": {
+  "pipeline": "product-studio",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T15:39:32+00:00",
+  "configHash": "34859d87c489f012",
+  "dataKind": "model-output",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 6.67
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 1200,
+  "imageHeight": 1004,
+  "notes": {
+   "imageSize": "conventions.imageWidth/Height are the size of original.webp",
+   "cutout": "cutout.webp is RGBA with straight (non-premultiplied) alpha, cropped to the product's bbox plus a small transparent margin; data.cutout is its pixel size",
+   "bbox": "[x, y, width, height] of the cut-out rectangle in original.webp pixels (the cut-out may have a different resolution than the photo)",
+   "contact": "per vertical band (left to right, equal widths): lowest opaque point as a fraction of the cut-out height (1 = bottom edge), null where the band is empty",
+   "footprint": "[left, right] as fractions of the cut-out width: the bands that touch the ground (lowest point within 3.5 % of the height of the overall lowest point)",
+   "hull": "convex hull of the product, [[x, y], ...] as fractions of the cut-out width/height",
+   "colour": "opaque pixels are the photo's own pixels; only semi-transparent edge pixels carry an estimated foreground colour (Blur Fusion foreground estimation)",
+   "worker": "matting ran in a child process (isolated env): its torch peak VRAM, inference and total (load + inference) seconds, and the input size in pixels"
+  }
+ },
+ "assets": {
+  "original": {
+   "path": "original.webp",
+   "kind": "image",
+   "description": "the photo as taken (before)",
+   "bytes": 30412
+  },
+  "cutout": {
+   "path": "cutout.webp",
+   "kind": "image",
+   "description": "product cut-out, straight (non-premultiplied) alpha, cropped to bbox",
+   "bytes": 218480
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 3542
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 (photo as published by its source; the derived cut-out is dedicated to the public domain)",
+  "notes": "Cut-out derived from the source photo by background removal only; no generative editing."
+ },
+ "data": {
+  "cutout": {
+   "width": 1086,
+   "height": 1132
+  },
+  "bbox": [
+   147.07,
+   210.35,
+   636.33,
+   663.28
+  ],
+  "contact": [
+   0.3781,
+   0.4435,
+   0.4929,
+   0.5309,
+   0.5671,
+   0.6007,
+   0.6281,
+   0.6555,
+   0.6802,
+   0.7058,
+   0.7323,
+   0.886,
+   0.9055,
+   0.9205,
+   0.9337,
+   0.9452,
+   0.9532,
+   0.9602,
+   0.9655,
+   0.9708,
+   0.9753,
+   0.9788,
+   0.9823,
+   0.985,
+   0.9876,
+   0.9894,
+   0.9912,
+   0.9929,
+   0.9929,
+   0.9938,
+   0.9938,
+   0.9938,
+   0.9929,
+   0.992,
+   0.9903,
+   0.9876,
+   0.985,
+   0.9823,
+   0.9788,
+   0.9744,
+   0.9691,
+   0.9629,
+   0.9541,
+   0.9443,
+   0.932,
+   0.9143,
+   0.3746,
+   0.2067
+  ],
+  "footprint": [
+   0.3542,
+   0.875
+  ],
+  "hull": [
+   [
+    0.9724,
+    0.0733
+   ],
+   [
+    0.988,
+    0.091
+   ],
+   [
+    0.9936,
+    0.1095
+   ],
+   [
+    0.9558,
+    0.871
+   ],
+   [
+    0.953,
+    0.8913
+   ],
+   [
+    0.942,
+    0.9108
+   ],
+   [
+    0.9254,
+    0.9267
+   ],
+   [
+    0.9024,
+    0.9417
+   ],
+   [
+    0.837,
+    0.9691
+   ],
+   [
+    0.7431,
+    0.9867
+   ],
+   [
+    0.6529,
+    0.9938
+   ],
+   [
+    0.5525,
+    0.9912
+   ],
+   [
+    0.4742,
+    0.9823
+   ],
+   [
+    0.4217,
+    0.9726
+   ],
+   [
+    0.3361,
+    0.947
+   ],
+   [
+    0.2753,
+    0.9108
+   ],
+   [
+    0.2505,
+    0.8878
+   ],
+   [
+    0.0516,
+    0.4717
+   ],
+   [
+    0.0304,
+    0.4143
+   ],
+   [
+    0.0101,
+    0.3233
+   ],
+   [
+    0.0074,
+    0.2482
+   ],
+   [
+    0.0203,
+    0.1988
+   ],
+   [
+    0.0433,
+    0.1643
+   ],
+   [
+    0.0773,
+    0.1413
+   ],
+   [
+    0.302,
+    0.0459
+   ],
+   [
+    0.3683,
+    0.0256
+   ],
+   [
+    0.4438,
+    0.0133
+   ],
+   [
+    0.5258,
+    0.0071
+   ],
+   [
+    0.6473,
+    0.0071
+   ],
+   [
+    0.7661,
+    0.015
+   ],
+   [
+    0.8858,
+    0.0362
+   ],
+   [
+    0.9466,
+    0.0583
+   ]
+  ],
+  "worker": {
+   "peakVramMb": 5142.0,
+   "inferSec": 0.64,
+   "totalSec": 2.2,
+   "inputSize": [
+    2048,
+    1713
+   ]
+  }
+ }
+}

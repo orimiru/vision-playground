@@ -1,0 +1,17 @@
+import type { DemoMetadata } from '@/types/demo'
+
+const metadata: DemoMetadata = {
+  id: 'product-studio',
+  order: 8,
+  category: 'generative',
+  tags: ['background-removal', 'matting', 'e-commerce', 'compositing'],
+  technologies: ['BiRefNet', 'Alpha Matting', 'Foreground Estimation', 'Canvas 2D'],
+  inferenceModes: ['precomputed', 'interactive'],
+  thumbnail: 'demos/product-studio/sneakers/thumb.webp',
+  hasSamples: true,
+  status: 'ready',
+  supportedDevices: ['mobile', 'desktop'],
+  version: '1.0.0',
+}
+
+export default metadata

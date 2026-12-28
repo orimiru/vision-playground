@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "demoId": "product-studio",
+ "samples": [
+  {
+   "id": "sneakers",
+   "title": {
+    "ja": "スニーカー",
+    "en": "Sneakers"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "mug",
+   "title": {
+    "ja": "マグカップ",
+    "en": "Mug"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "bottle",
+   "title": {
+    "ja": "ガラスびん",
+    "en": "Glass bottles"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "coffee-pot",
+   "title": {
+    "ja": "ホーローのポット",
+    "en": "Enamel coffee pot"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "birefnet": {
+    "kind": "birefnet",
+    "name": "ZhengPeng7/BiRefNet",
+    "revision": "ee8863f3d5a45cee9a24359528309b5b8b8ced06",
+    "license": "MIT",
+    "url": "https://huggingface.co/ZhengPeng7/BiRefNet",
+    "resolution": 1024
+  },
+  "birefnet-hr": {
+    "kind": "birefnet",
+    "name": "ZhengPeng7/BiRefNet_HR",
+    "revision": "076862d288157a5a3bd2b3febeb47d0c76a042e9",
+    "license": "MIT",
+    "url": "https://huggingface.co/ZhengPeng7/BiRefNet_HR",
+    "resolution": 2048
+  },
+  "birefnet-hr-matting": {
+    "kind": "birefnet",
+    "name": "ZhengPeng7/BiRefNet_HR-matting",
+    "revision": "235c7cfcaf922db398d9ef61365f7709dea159f0",
+    "license": "MIT",
+    "url": "https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting",
+    "resolution": 2048
+  },
+  "birefnet-hr+vitmatte": {
+    "kind": "vitmatte",
+    "name": "hustvl/vitmatte-base-composition-1k",
+    "revision": "bf486d01a7d9e3dbcc8400f7942835caf0eaf76e",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/hustvl/vitmatte-base-composition-1k",
+    "coarse": "birefnet-hr",
+    "band_frac": 0.008,
+    "max_pixels": 2400000
+  }
+}

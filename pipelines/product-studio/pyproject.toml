@@ -1,0 +1,32 @@
+# Isolated environment for the Product Studio matting worker (worker.py). BiRefNet's
+# model code (loaded from its Hugging Face repo at a pinned revision) needs timm, kornia
+# and einops, which the root env does not carry. Same torch build as the root project.
+[project]
+name = "orimiru-product-studio-worker"
+version = "0.1.0"
+description = "BiRefNet / ViTMatte matting worker for the Product Studio demo; run via `uv run --project`."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.14.1",
+  "torchvision==0.29.1",
+  "transformers==5.27.1",
+  "huggingface-hub",
+  "safetensors",
+  "numpy",
+  "pillow",
+  "timm",
+  "kornia",
+  "einops",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
