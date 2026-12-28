@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "demoId": "motion-coach",
+ "sampleId": "overhead-press",
+ "title": {
+  "ja": "腕上げ",
+  "en": "Arm raises"
+ },
+ "inferenceMode": "on-device",
+ "source": {
+  "origin": "public-image",
+  "description": "CDC “Muscle Strengthening at Home – Overhead Press” (2017), 12 s excerpt, 320×212 source upscaled 2×",
+  "url": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
+  "author": "Centers for Disease Control and Prevention (U.S. federal government work)",
+  "license": "Public domain (PD-USGov-HHS-CDC)",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC"
+ },
+ "models": [
+  {
+   "name": "MediaPipe Pose Landmarker (lite / full, float16, v1)",
+   "role": "pose estimation in the visitor's browser — not run by this pipeline",
+   "revision": "float16/1 (2023-04-27)",
+   "license": "Apache-2.0",
+   "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker"
+  }
+ ],
+ "generation": {
+  "pipeline": "motion-coach",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T14:50:00+00:00",
+  "configHash": "a10e0c295943c59d",
+  "dataKind": "source-media",
+  "device": "cpu",
+  "durationSec": 0.08
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 640,
+  "imageHeight": 424,
+  "notes": {
+   "content": "Input video only. No pose, keypoints or angles are stored: they are computed live in the browser by MediaPipe Pose Landmarker."
+  }
+ },
+ "assets": {
+  "video": {
+   "path": "clip.mp4",
+   "kind": "video",
+   "description": "H.264 yuv420p, no audio, faststart",
+   "bytes": 1202157
+  },
+  "poster": {
+   "path": "poster.webp",
+   "kind": "image",
+   "description": "first frame of the clip",
+   "bytes": 26540
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 10862
+  }
+ },
+ "license": {
+  "assets": "Public domain (U.S. federal government work; excerpt re-encoded without creative changes)",
+  "notes": "Use of this U.S. government footage does not imply endorsement by the CDC or HHS."
+ },
+ "data": {
+  "suggest": "armRaise",
+  "durationSec": 12.2,
+  "fps": 30.0
+ }
+}

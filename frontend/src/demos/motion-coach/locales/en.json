@@ -1,0 +1,104 @@
+{
+  "title": "Motion Coach",
+  "tagline": "Step in front of the camera: AI reads your movement and measures joint angles and reps on the spot.",
+  "howToUse": [
+    "Tap “Try the sample video” first. A skeleton is drawn over the person, with angles and rep counts updating live.",
+    "To try it yourself, switch to “Camera”, tap “Start camera”, and step back until your whole body is in view.",
+    "Raise and lower both arms, or do squats, and the counters go up. Or take the challenge: hold the reference pose for 3 seconds.",
+    "Switch the joint on the graph to compare how the left and right angles change."
+  ],
+  "howItWorks": [
+    { "title": "Find the person", "body": "For every video frame, the AI first locates where a person is." },
+    { "title": "Estimate 33 body points", "body": "It estimates the position of 33 points — shoulders, elbows, hips, knees… — including depth, as a 3-D pose." },
+    { "title": "Turn points into angles", "body": "Three points (say hip, knee, ankle) define an angle. Small jitters are smoothed out." },
+    { "title": "Count the movement", "body": "A rep is counted when the angle passes the “bent” mark and then the “straight” mark. Two separate marks keep it from miscounting when you hover near one." },
+    { "title": "Compare with a reference", "body": "The directions of your arms and legs are compared with a reference pose and scored from 0 to 100." },
+    { "title": "All on your device", "body": "Every step above runs inside your device. The video never leaves it." }
+  ],
+  "useCases": [
+    { "industry": "Sports & fitness", "body": "Check form, log reps and range of motion automatically, and make left/right imbalance visible — with just a phone, no sensors." },
+    { "industry": "Education & training", "body": "For dance, PE or hands-on training, give instant feedback on how a learner differs from the reference, and improve self-practice." },
+    { "industry": "Work-posture analysis", "body": "See from video how long people spend in straining postures such as bending forward or working with raised arms." },
+    { "industry": "Passing on skills", "body": "Record how an expert moves as numbers and compare it with a trainee, to share know-how that is hard to put into words." }
+  ],
+  "tech": [
+    "Model: MediaPipe Pose Landmarker (BlazePose GHUM, 33 landmarks). Switch between lite (5.8 MB) and full (9.4 MB). Licensed Apache-2.0.",
+    "Runtime: WebAssembly + WebGL (GPU), falling back to CPU automatically. Model and runtime are served from this site; no request goes to any other server.",
+    "Joint angles come from the 3-D world landmarks, smoothed exponentially with a 120 ms time constant. A joint with visibility below 0.5 reports no angle.",
+    "Rep counting is a state machine with hysteresis. Arm raise: shoulder angle ≥ 140° is “up”, ≤ 110° is “down”. Squat: knee angle ≤ 125° is “down”, ≥ 155° is “up”.",
+    "Similarity compares limb directions in a body-centred frame based on the shoulder line: 0° off scores 100, 90° or more scores 0, averaged over limbs.",
+    "The usage-metrics request the library would otherwise send is blocked by this demo."
+  ],
+  "limits": [
+    "This is not a medical or health diagnosis and does not guarantee injury prevention. Angles are indicative, not medical-device accurate.",
+    "Only one person is tracked. With several people in view, the tracked person may switch.",
+    "When a body part leaves the frame or is hidden, its angle is not shown. Dim light, backlight and loose clothing also reduce accuracy.",
+    "Facing exactly sideways or away from the camera increases left/right confusion and depth error.",
+    "Speed depends on your device. Older devices may look choppy.",
+    "Nobody is identified. Video is neither saved nor transmitted."
+  ],
+  "ui": {
+    "mode": { "label": "Input", "sample": "Sample video", "camera": "Camera" },
+    "start": { "sample": "Try the sample video", "camera": "Start camera", "stop": "Stop" },
+    "privacy": {
+      "camera": "The camera starts only when you tap this button. Video is processed inside your device only — never saved, never sent.",
+      "sample": "The AI runs inside your device. About 20 MB is downloaded the first time."
+    },
+    "loading": { "camera": "Preparing the camera…", "model": "Loading the AI model… (about 20 MB, first time only)" },
+    "paused": "Stopped because you left the page. Tap the button to start again.",
+    "noPose": "No person found. Step back so your whole body is in view.",
+    "plain": "Pose estimation is not running (video playback only).",
+    "hud": { "fps": "fps", "gpu": "GPU", "cpu": "CPU", "visibility": "Confidence" },
+    "controls": {
+      "switchCamera": "Switch camera",
+      "front": "front",
+      "back": "back",
+      "mirror": "Mirror",
+      "model": "Model",
+      "lite": "Fast",
+      "full": "Accurate",
+      "resetCounts": "Reset counts"
+    },
+    "reps": { "armRaise": "Arm raises", "squat": "Squats", "unit": "reps" },
+    "similarity": { "label": "Match with reference", "unit": "pts", "unknown": "Arms not in view" },
+    "challenge": {
+      "title": "Pose challenge",
+      "lead": "Hold the reference pose for 3 seconds",
+      "pose": "Reference",
+      "tPose": "T-pose (arms out)",
+      "armsUp": "Arms up",
+      "holding": "Keep it there!",
+      "waiting": "Strike the pose",
+      "done": "Done!",
+      "again": "Again"
+    },
+    "angles": {
+      "title": "Joint angles",
+      "joint": "Joint",
+      "left": "Left",
+      "right": "Right",
+      "diff": "L/R diff",
+      "note": "Left and right are the person's own. “—” means the joint is not clearly visible.",
+      "elbow": "Elbow",
+      "shoulder": "Shoulder",
+      "hip": "Hip",
+      "knee": "Knee"
+    },
+    "graph": { "title": "Angle over time (last 10 s)", "pick": "Joint shown on the graph", "alt": "Time-series graph of the left and right angle of the selected joint" },
+    "errors": {
+      "useSample": "Try the sample video",
+      "playPlain": "Play the video without analysis",
+      "retry": "Try again",
+      "denied": { "title": "Camera access was not allowed", "body": "Allow the camera for this site in your browser settings and try again. The sample video works without a camera." },
+      "notFound": { "title": "No camera found", "body": "This device does not seem to have a usable camera. Try the sample video instead." },
+      "inUse": { "title": "Could not start the camera", "body": "Another app may be using it. Close that app and try again." },
+      "insecure": { "title": "The camera is unavailable on this connection", "body": "Cameras only work on secure (https) pages. Try the sample video instead." },
+      "unsupported": { "title": "This browser does not support the camera", "body": "In-app browsers often cannot use it. Open the page in Safari or Chrome, or try the sample video." },
+      "unknown": { "title": "A camera error occurred", "body": "Try again, or use the sample video." },
+      "noWasm": { "title": "This browser cannot run the AI", "body": "WebAssembly seems to be unavailable. Try a recent Safari or Chrome." },
+      "model": { "title": "Could not load the AI model", "body": "Check your connection and try again." },
+      "runtime": { "title": "Could not start the AI", "body": "The device may be low on memory, or the browser may not be supported. Close other tabs and try again." },
+      "video": { "title": "Could not play the sample video", "body": "Check your connection, or try the camera." }
+    }
+  }
+}

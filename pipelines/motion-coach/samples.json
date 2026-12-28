@@ -1,0 +1,36 @@
+[
+  {
+    "id": "half-squat",
+    "title": { "ja": "スクワット", "en": "Squats" },
+    "raw": "Muscle_Strengthening_at_Home_-_Half_squat.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Muscle_Strengthening_at_Home_-_Half_squat.webm",
+    "sha1": "ae93e0dbccd3d866a9193aace507ec4ef387f642",
+    "clip": { "start": 16.75, "end": 32.65, "crop": null, "scale": 2 },
+    "suggest": "squat",
+    "source": {
+      "origin": "public-image",
+      "description": "CDC “Muscle Strengthening at Home – Half squat” (2017), 16 s excerpt, 320×240 source upscaled 2×",
+      "url": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Half_squat.webm",
+      "author": "Centers for Disease Control and Prevention (U.S. federal government work)",
+      "license": "Public domain (PD-USGov-HHS-CDC)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC"
+    }
+  },
+  {
+    "id": "overhead-press",
+    "title": { "ja": "腕上げ", "en": "Arm raises" },
+    "raw": "Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
+    "sha1": "dc06e551d8be426f040826a75b58c929992ae8f6",
+    "clip": { "start": 24.2, "end": 36.4, "crop": "320:212:0:14", "scale": 2 },
+    "suggest": "armRaise",
+    "source": {
+      "origin": "public-image",
+      "description": "CDC “Muscle Strengthening at Home – Overhead Press” (2017), 12 s excerpt, 320×212 source upscaled 2×",
+      "url": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
+      "author": "Centers for Disease Control and Prevention (U.S. federal government work)",
+      "license": "Public domain (PD-USGov-HHS-CDC)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC"
+    }
+  }
+]

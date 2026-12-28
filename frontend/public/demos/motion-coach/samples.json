@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "demoId": "motion-coach",
+ "samples": [
+  {
+   "id": "half-squat",
+   "title": {
+    "ja": "スクワット",
+    "en": "Squats"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "overhead-press",
+   "title": {
+    "ja": "腕上げ",
+    "en": "Arm raises"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}
