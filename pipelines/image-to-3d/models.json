@@ -1,0 +1,46 @@
+{
+  "upstream": {
+    "name": "TRELLIS (code)",
+    "url": "https://github.com/microsoft/TRELLIS.git",
+    "commit": "193e0502b5cb3eb5997ec457d5340e95d09b158e",
+    "license": "MIT",
+    "note": "Only the MIT model/sampler code is imported (trellis.models, trellis.modules, trellis.pipelines.samplers, trellis.representations). Not installed, not imported: nvdiffrast, diffoctreerast, diff-gaussian-rasterization, kaolin, xformers, flash-attn, rembg, utils3d.",
+    "submodules": [
+      {
+        "path": "trellis/representations/mesh/flexicubes",
+        "url": "https://github.com/MaxtirError/FlexiCubes.git",
+        "commit": "815e075a2a400d06c48d94c347674344ed6ae5c5",
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  "models": [
+    {
+      "key": "trellis",
+      "name": "microsoft/TRELLIS-image-large",
+      "repo": "microsoft/TRELLIS-image-large",
+      "role": "image → 3D generation (sparse-structure flow, structured-latent flow, mesh and Gaussian decoders)",
+      "revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+      "license": "MIT",
+      "url": "https://huggingface.co/microsoft/TRELLIS-image-large"
+    },
+    {
+      "key": "image-encoder",
+      "name": "facebook/dinov2-with-registers-large",
+      "repo": "facebook/dinov2-with-registers-large",
+      "role": "image features that condition the generator",
+      "revision": "e4c89a4e05589de9b3e188688a303d0f3c04d0f3",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/facebook/dinov2-with-registers-large"
+    },
+    {
+      "key": "matting",
+      "name": "ZhengPeng7/BiRefNet",
+      "repo": "ZhengPeng7/BiRefNet",
+      "role": "background removal",
+      "revision": "ee8863f3d5a45cee9a24359528309b5b8b8ced06",
+      "license": "MIT",
+      "url": "https://huggingface.co/ZhengPeng7/BiRefNet"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Isolated environment for the Image to 3D worker (worker.py). Kept apart from the root env
+# so the 3D stack (spconv, xatlas, trimesh, ...) never constrains the other pipelines.
+# torch comes from the cu130 index like the root project (RTX 5080 needs CUDA >= 12.8 builds).
+[project]
+name = "orimiru-image-to-3d-worker"
+version = "0.1.0"
+description = "TRELLIS image-to-3D worker for the Image to 3D demo; run via `uv run --project`."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.14.1",
+  "torchvision==0.29.1",
+  "spconv-cu126==2.3.8",
+  "transformers",
+  "huggingface-hub",
+  "safetensors",
+  "easydict",
+  "numpy",
+  "scipy",
+  "pillow",
+  "opencv-python-headless",
+  "tqdm",
+  "timm",
+  "kornia",
+  "einops",
+  "trimesh",
+  "fast-simplification",
+  "xatlas",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }

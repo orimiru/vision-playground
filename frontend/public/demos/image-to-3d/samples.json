@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "demoId": "image-to-3d",
+ "samples": [
+  {
+   "id": "armchair",
+   "title": {
+    "ja": "ひじ掛け椅子",
+    "en": "Armchair"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "teapot",
+   "title": {
+    "ja": "急須",
+    "en": "Teapot"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "toy-truck",
+   "title": {
+    "ja": "木のおもちゃ",
+    "en": "Wooden toy truck"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "shoe",
+   "title": {
+    "ja": "靴（ミニチュア）",
+    "en": "Shoe (miniature)"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "armchair",
+    "title": {"ja": "ひじ掛け椅子", "en": "Armchair"},
+    "file": "armchair.jpg",
+    "url": "https://openaccess-cdn.clevelandart.org/1990.91/1990.91_web.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Armchair, c. 1891–93, Louis Comfort Tiffany / Tiffany Glass & Decorating Company. The Cleveland Museum of Art, Purchase from the J. H. Wade Fund, 1990.91 (Open Access image)",
+      "url": "https://clevelandart.org/art/1990.91",
+      "author": "The Cleveland Museum of Art (Open Access)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "teapot",
+    "title": {"ja": "急須", "en": "Teapot"},
+    "file": "teapot.jpg",
+    "url": "https://openaccess-cdn.clevelandart.org/2022.203/2022.203_web.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Teapot with Bamboo, 1914–46, Seifū Yohei IV (1872–1951). The Cleveland Museum of Art, Gift of James and Christine Heusinger, 2022.203 (Open Access image)",
+      "url": "https://clevelandart.org/art/2022.203",
+      "author": "The Cleveland Museum of Art (Open Access)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "toy-truck",
+    "title": {"ja": "木のおもちゃ", "en": "Wooden toy truck"},
+    "file": "toy-truck.jpg",
+    "url": "https://openaccess-cdn.clevelandart.org/1939.696.1/1939.696.1_web.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Wooden toy truck (catalogued as 'Boysen Toys (truck)'), Denmark, 1900s, maker not recorded. The Cleveland Museum of Art, John D. Rockefeller General Education Board Grant II, 1939.696.1 (Open Access image)",
+      "url": "https://clevelandart.org/art/1939.696.1",
+      "author": "The Cleveland Museum of Art (Open Access)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "shoe",
+    "title": {"ja": "靴（ミニチュア）", "en": "Shoe (miniature)"},
+    "file": "shoe.jpg",
+    "url": "https://openaccess-cdn.clevelandart.org/1966.482/1966.482_web.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Miniature Shoe, c. 1895–1900, bloodstone, gold, diamonds, silver; workmaster Mikhail Perkhin (1860–1903), St. Petersburg. The Cleveland Museum of Art, The India Early Minshall Collection, 1966.482 (Open Access image)",
+      "url": "https://clevelandart.org/art/1966.482",
+      "author": "The Cleveland Museum of Art (Open Access)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  }
+]
