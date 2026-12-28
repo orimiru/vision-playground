@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "demoId": "video-manual",
+ "samples": [
+  {
+   "id": "syphon-coffee",
+   "title": {
+    "ja": "サイフォンでコーヒーを淹れる",
+    "en": "Brewing syphon coffee"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "slicing-steak",
+   "title": {
+    "ja": "炒め物用に肉を切る",
+    "en": "Slicing steak for stir-fry"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "chip-polishing",
+   "title": {
+    "ja": "CPUチップを取り出して研磨する",
+    "en": "Exposing a CPU die"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[project]
+name = "orimiru-video-manual-vlm"
+version = "0.1.0"
+description = "Isolated environment for the Video to Manual VLM worker (4-bit quantised Qwen3-VL needs bitsandbytes + accelerate, which the root environment does not carry)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch",
+  "torchvision",
+  "transformers>=5.27,<5.28",
+  "accelerate",
+  "bitsandbytes",
+  "pillow",
+]
+
+[tool.uv]
+package = false
+
+# Same CUDA 13.0 wheels as the root project (RTX 5080 needs CUDA >= 12.8 builds).
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }

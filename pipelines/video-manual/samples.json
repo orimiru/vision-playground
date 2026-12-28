@@ -1,0 +1,56 @@
+[
+  {
+    "id": "syphon-coffee",
+    "title": { "ja": "サイフォンでコーヒーを淹れる", "en": "Brewing syphon coffee" },
+    "file": "syphon-coffee.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/How_to_brew_Coffee_using_the_laws_of_physics_-_with_the_Hario_Syphon_Technica.webm",
+    "sha1": "a648ea67d879483f3b2a26569fde870ddefd57ea",
+    "clip": [0.0, null],
+    "fps": 25,
+    "assetLicense": "CC BY 3.0 (video and frames © Coffee Circle, resized and re-encoded; generated text and analysis data: CC0 1.0)",
+    "source": {
+      "origin": "public-image",
+      "description": "Video \"How to brew Coffee using the laws of physics - with the Hario Syphon Technica\" by Coffee Circle (Wikimedia Commons; resized, re-encoded, audio removed)",
+      "url": "https://commons.wikimedia.org/wiki/File:How_to_brew_Coffee_using_the_laws_of_physics_-_with_the_Hario_Syphon_Technica.webm",
+      "author": "Coffee Circle",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "id": "slicing-steak",
+    "title": { "ja": "炒め物用に肉を切る", "en": "Slicing steak for stir-fry" },
+    "file": "slicing-steak.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Knife_Skills-_Slicing_Steak_For_Stir_Fry.webm",
+    "sha1": "da336dbe6a1daea20e610c125b228ad8ffa804cf",
+    "clip": [0.0, null],
+    "fps": 30,
+    "assetLicense": "CC BY 3.0 (video and frames © Serious Eats, resized and re-encoded; generated text and analysis data: CC0 1.0)",
+    "source": {
+      "origin": "public-image",
+      "description": "Video \"Knife Skills: Slicing Steak For Stir Fry\" by Serious Eats (Wikimedia Commons; resized, re-encoded, audio removed)",
+      "url": "https://commons.wikimedia.org/wiki/File:Knife_Skills-_Slicing_Steak_For_Stir_Fry.webm",
+      "author": "Serious Eats",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "id": "chip-polishing",
+    "title": { "ja": "CPUチップを取り出して研磨する", "en": "Exposing a CPU die" },
+    "file": "chip-polishing.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/How-to_expose_flip_chip_CPU_dies.webm",
+    "sha1": "01c8ffbeed4e369fbe4d24bd1832634a907ea5c4",
+    "clip": [2.5, 74.5],
+    "fps": 30,
+    "assetLicense": "CC0 1.0 (video as published by its author, excerpt, resized and re-encoded; generated text and analysis data: CC0 1.0)",
+    "source": {
+      "origin": "public-image",
+      "description": "Video \"How-to expose flip chip CPU dies\" by Fritzchens Fritz (Wikimedia Commons; excerpt 0:02.5–1:14.5, resized, re-encoded, audio removed)",
+      "url": "https://commons.wikimedia.org/wiki/File:How-to_expose_flip_chip_CPU_dies.webm",
+      "author": "Fritzchens Fritz",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  }
+]

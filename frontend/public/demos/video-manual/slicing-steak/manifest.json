@@ -1,0 +1,143 @@
+{
+ "schemaVersion": 1,
+ "demoId": "video-manual",
+ "sampleId": "slicing-steak",
+ "title": {
+  "ja": "炒め物用に肉を切る",
+  "en": "Slicing steak for stir-fry"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-image",
+  "description": "Video \"Knife Skills: Slicing Steak For Stir Fry\" by Serious Eats (Wikimedia Commons; resized, re-encoded, audio removed)",
+  "url": "https://commons.wikimedia.org/wiki/File:Knife_Skills-_Slicing_Steak_For_Stir_Fry.webm",
+  "author": "Serious Eats",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ "models": [
+  {
+   "name": "facebook/dinov2-base",
+   "role": "per-frame visual features for step segmentation and keyframe choice",
+   "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/dinov2-base"
+  },
+  {
+   "name": "Qwen/Qwen3-VL-8B-Instruct",
+   "role": "vision-language model writing step titles and instructions in English and Japanese (language model 4-bit NF4, vision encoder BF16)",
+   "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+  }
+ ],
+ "generation": {
+  "pipeline": "video-manual",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T15:31:20+00:00",
+  "configHash": "abf0da83d32a8066",
+  "dataKind": "model-output",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 62.33,
+  "peakVramMb": 359.4
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 640,
+  "imageHeight": 360,
+  "notes": {
+   "time": "all times are seconds from the start of video.mp4",
+   "frames": "video.mp4 has a constant 30 fps; frame n (0-based) is shown during [n/fps, (n+1)/fps)",
+   "steps": "start/end are half-open [start, end); steps are contiguous and cover the whole video",
+   "keyframeTime": "middle of the keyframe's frame, (n + 0.5)/fps — seek here to show exactly that frame",
+   "signal": "change[k] and motion[k] belong to time k·dt (dt = 15/30 s); change is the cosine distance between the mean DINOv2 feature of the 1.5 s before and after that time; motion is the mean absolute grey-level difference to the previous sample (0–1)",
+   "boundaries": "time is midway between the two feature samples it separates; forced = inserted only to respect the maximum step length",
+   "text": "task, title and instruction are unedited output of the vision-language model"
+  }
+ },
+ "assets": {
+  "video": {
+   "path": "video.mp4",
+   "kind": "video",
+   "description": "H.264, 30 fps constant, no audio",
+   "bytes": 2347094
+  },
+  "keyframe-01": {
+   "path": "keyframe-01.webp",
+   "kind": "image",
+   "bytes": 15732
+  },
+  "keyframe-02": {
+   "path": "keyframe-02.webp",
+   "kind": "image",
+   "bytes": 11736
+  },
+  "keyframe-03": {
+   "path": "keyframe-03.webp",
+   "kind": "image",
+   "bytes": 18856
+  },
+  "keyframe-04": {
+   "path": "keyframe-04.webp",
+   "kind": "image",
+   "bytes": 11888
+  },
+  "keyframe-05": {
+   "path": "keyframe-05.webp",
+   "kind": "image",
+   "bytes": 9888
+  },
+  "keyframe-06": {
+   "path": "keyframe-06.webp",
+   "kind": "image",
+   "bytes": 10920
+  },
+  "keyframe-07": {
+   "path": "keyframe-07.webp",
+   "kind": "image",
+   "bytes": 9478
+  },
+  "keyframe-08": {
+   "path": "keyframe-08.webp",
+   "kind": "image",
+   "bytes": 14296
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 5236
+  },
+  "steps": {
+   "path": "steps.json",
+   "kind": "json",
+   "description": "steps with times in seconds, generated text and keyframe asset keys",
+   "bytes": 2476
+  },
+  "signal": {
+   "path": "signal.json",
+   "kind": "json",
+   "description": "per-sample change signal, motion energy and boundaries",
+   "bytes": 2034
+  }
+ },
+ "license": {
+  "assets": "CC BY 3.0 (video and frames © Serious Eats, resized and re-encoded; generated text and analysis data: CC0 1.0)",
+  "notes": "CC BY 3.0"
+ },
+ "data": {
+  "duration": 59.5,
+  "fps": 30,
+  "frameCount": 1785,
+  "numSteps": 8,
+  "task": {
+   "en": "Cutting raw meat on a wooden board",
+   "ja": "木製のまな板で生肉を切る"
+  },
+  "vlm": {
+   "peakVramMb": 6285.6,
+   "peakVramReservedMb": 6404.0,
+   "loadSec": 4.7,
+   "generateSec": 11.7
+  }
+ }
+}
