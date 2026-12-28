@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "demoId": "change-detection",
+ "samples": [
+  {
+   "id": "tools",
+   "title": {
+    "ja": "工具の定位置",
+    "en": "Tool layout"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "desk",
+   "title": {
+    "ja": "デスクの上",
+    "en": "Desk"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "room",
+   "title": {
+    "ja": "部屋",
+    "en": "Room"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "shelf",
+   "title": {
+    "ja": "商品棚",
+    "en": "Product shelf"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

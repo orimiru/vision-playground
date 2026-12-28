@@ -1,0 +1,135 @@
+{
+  "title": "Spot the Difference",
+  "tagline": "From two photos taken on different days, AI finds what was added, removed or moved.",
+  "howToUse": [
+    "In “Compare”, drag the handle to wipe between the two photos. Turn alignment off to see how much the camera position alone changes the picture.",
+    "In “Differences”, the places judged different are coloured. Move the threshold to find more or fewer.",
+    "Tap an item in the list to highlight that place on the photo.",
+    "In “Game”, try to find the differences before checking what the AI found."
+  ],
+  "howItWorks": [
+    {
+      "title": "Line the two photos up",
+      "body": "Nobody takes the second photo from exactly the same spot. Landmark points are found in both photos, and the “after” photo is warped until matching points sit on top of each other."
+    },
+    {
+      "title": "Even out brightness and colour",
+      "body": "A change in lighting or exposure makes everything look different even if nothing moved. Brightness and colour cast are matched automatically before comparing."
+    },
+    {
+      "title": "Measure the difference two ways",
+      "body": "One method compares colours directly. The other compares features — numbers an AI model produces to describe what each part of the image contains. They fail in different situations, so you can compare both."
+    },
+    {
+      "title": "Group it into places",
+      "body": "Strongly different pixels are joined into separate “differences”. This step runs on your device every time you move the threshold."
+    },
+    {
+      "title": "Added, removed or moved?",
+      "body": "For each place the system checks which photo has an object there. If something that disappeared looks like something that appeared elsewhere, it is called “moved”. When it cannot tell, it just says “changed”."
+    }
+  ],
+  "useCases": [
+    {
+      "industry": "Real estate & rentals",
+      "body": "Compare move-in and move-out photos and list candidate damage, stains and items left behind, so fewer things are missed at the walkthrough."
+    },
+    {
+      "industry": "Construction",
+      "body": "From fixed-point progress photos, list what advanced since last time and what was delivered or taken away."
+    },
+    {
+      "industry": "Cleaning & facilities",
+      "body": "Compare photos before and after cleaning or between inspections to catch forgotten items, missing supplies and things out of place."
+    },
+    {
+      "industry": "Car rental & sharing",
+      "body": "Compare photos at pick-up and return and point to candidate new scratches and dents."
+    },
+    {
+      "industry": "Manufacturing & inspection",
+      "body": "Compare against a reference photo of a good unit to find missing parts, wrong orientation, or tools not returned to their place."
+    }
+  ],
+  "tech": [
+    "Registration: SIFT keypoints → mutual nearest-neighbour matching (ratio test) → homography with MAGSAC (OpenCV). No learned weights.",
+    "Photometric normalisation: per-channel gain and offset fitted in CIELAB on pixels that appear unchanged (iteratively re-selected), plus a smooth correction for lighting gradients.",
+    "Colour difference (classical): colour distance after normalisation, tolerant to ±2 px of residual misalignment.",
+    "Feature difference (AI): cosine distance between DINOv2 ViT-B/14 patch features (FP16, two passes with the patch grid shifted by half a patch). Computed offline on a local GPU.",
+    "Regions: the 8-bit difference maps are shipped; thresholding and connected-component labelling (8-neighbourhood) run in your browser.",
+    "Kinds are precomputed at the default threshold: added/removed is a classical colour heuristic against the surroundings; moved pairs regions by DINOv2 feature similarity.",
+    "The game's answer key is the log of the script that edited the photos and is independent of the AI output. The AI is scored against the same key."
+  ],
+  "limits": [
+    "The samples are partly synthetic pairs built from one freely licensed real photo each. Objects were added, removed, moved or recoloured by a script, and the change of viewpoint and lighting is simulated. They are not two real shots.",
+    "On these four samples the alignment error stays within about one pixel, so the plain colour difference finds all 21 differences while the AI features find 18 (the three misses are pure colour changes). The default thresholds were chosen on these same samples. Real site photos, with parallax and shadows, will not score like this.",
+    "Alignment assumes a flat scene or a camera that only rotates. With three-dimensional scenes shot from a different position, things that did not move are reported too.",
+    "AI features are insensitive to colour, so an object that only changed colour can be missed. The colour difference, in turn, reacts to shadows and reflections.",
+    "On large plain surfaces the feature difference is noisy; lowering the threshold adds false detections.",
+    "Small or thin objects may be missed depending on the threshold. An object moved only slightly can show up as a single “changed” place.",
+    "The added / removed / moved decision is a simple heuristic; on cluttered backgrounds it falls back to “changed”."
+  ],
+  "ui": {
+    "view": "View",
+    "viewCompare": "Compare",
+    "viewDiff": "Differences",
+    "viewMatches": "Alignment",
+    "viewGame": "Game",
+    "before": "Before",
+    "after": "After",
+    "afterRaw": "After (as taken)",
+    "sliderLabel": "Split between the before and after photo",
+    "alignOn": "Alignment: ON",
+    "alignOff": "Alignment: OFF",
+    "alignOnHint": "The “after” photo is warped to sit exactly on the “before” photo. Things that did not move stay put as you drag.",
+    "alignOffHint": "The photos are overlaid as taken. A slightly different camera position shifts everything, and you cannot tell what really changed.",
+    "diffStageLabel": "Photo with the detected differences overlaid",
+    "regionCount": "Differences found",
+    "places": "places",
+    "method": "Method",
+    "methodFeature": "AI features",
+    "methodRgb": "Colour",
+    "methodFeatureHint": "Compares features an AI model computes from the image content. Robust to lighting, weak on pure colour changes.",
+    "methodRgbHint": "Compares colours directly after matching brightness. Sensitive to colour changes, but also to shadows.",
+    "baseImage": "Photo underneath",
+    "threshold": "Threshold (how different counts as a difference)",
+    "heatmap": "Colour overlay",
+    "regionList": "List of differences",
+    "kindNote": "The kind (added, removed, moved) was decided offline at the default threshold.",
+    "noRegions": "Nothing is found at this threshold. Try lowering it.",
+    "areaShare": "area {{pct}}%",
+    "strength": "strength {{pct}}",
+    "kind": {
+      "added": "Added",
+      "removed": "Removed",
+      "moved": "Moved",
+      "changed": "Changed"
+    },
+    "matchesLabel": "Matched points between the two photos",
+    "keypoints": "Landmark points (before / after)",
+    "matched": "Matched",
+    "inliers": "Used for alignment",
+    "overlap": "Overlap",
+    "showOutliers": "Show rejected matches",
+    "matchesHint": "Each line joins two points judged to be the same place in both photos ({{shown}} shown). Red ones contradicted the rest and were not used. The dashed outline is the area the “after” photo covers.",
+    "gameStageLabel": "Find-the-difference photo",
+    "time": "Time",
+    "yourMarks": "Your marks",
+    "differences": "{{n}} differences",
+    "gameIdle": "Press Start to run the timer. Switch between Before and After and tap where you think something differs.",
+    "gamePlaying": "Tap where you see a difference. Tap a mark again to remove it. Then check the answers.",
+    "gameRevealed": "Green boxes: differences you found. Red: ones you missed. Dashed cyan: places the AI detected.",
+    "gameStart": "Start",
+    "gameReveal": "Check answers",
+    "you": "You",
+    "aiFeature": "AI (features)",
+    "aiRgb": "Classical (colour)",
+    "aiFeatureShort": "AI",
+    "aiRgbShort": "Colour",
+    "wrongTaps": "{{n}} wrong taps",
+    "falseAlarms": "{{n}} false alarms",
+    "aiTime": "precomputed in {{sec}} s",
+    "answer": "Answer",
+    "keyNote": "The answer key is the log of the script that edited the photos, not something derived from the AI output. The AI results were computed during development."
+  }
+}

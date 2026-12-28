@@ -1,0 +1,1162 @@
+{
+ "schemaVersion": 1,
+ "demoId": "change-detection",
+ "sampleId": "tools",
+ "title": {
+  "ja": "工具の定位置",
+  "en": "Tool layout"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Partly synthetic pair built from one real photo (File:Tools 66.jpg by Wilfredo Rodríguez (Wilfredor), Wikimedia Commons). Objects were digitally removed, moved, recoloured or erased from the 'before' image by a script; the second viewpoint and the lighting change are simulated.",
+  "url": "https://commons.wikimedia.org/wiki/File:Tools_66.jpg",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "models": [
+  {
+   "name": "facebook/dinov2-base",
+   "role": "deep-feature difference + matching moved objects",
+   "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/dinov2-base"
+  },
+  {
+   "name": "SIFT + MAGSAC homography (OpenCV 5.1.0)",
+   "role": "registration (classical, no learned weights)",
+   "revision": "opencv-python-headless 5.1.0",
+   "license": "Apache-2.0",
+   "url": "https://opencv.org"
+  }
+ ],
+ "generation": {
+  "pipeline": "change-detection",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T14:59:02+00:00",
+  "configHash": "c7e9d23b00caf799",
+  "dataKind": "model-output",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 4.19,
+  "peakVramMb": 511.6
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 1024,
+  "imageHeight": 768,
+  "notes": {
+   "pixels": "origin top-left corner, x right, y down, pixel centres at +0.5; all boxes [x, y, w, h] in before-photo pixels",
+   "homography": "data.homographyAfterToBefore is row-major 3x3, maps an after-photo pixel (x, y, 1) to the before frame; divide by the third component",
+   "maps": "diff maps are 8-bit at 1/2 resolution; value = min(255, distance / scale * 255), scale = 60 CIELAB units (diffRgb) / 1 cosine distance (diffFeature)",
+   "regions": "connected components (8-neighbourhood) of map >= threshold with area >= minArea map px; the browser recomputes them live",
+   "classicalVsDeep": "registration (SIFT+RANSAC) and diffRgb are classical CV; diffFeature and the moved-object pairing use DINOv2; added/removed is a classical colour heuristic",
+   "truth": "truth.json comes from the script that edited the photos, never from a model; AI and visitor are both scored against it"
+  }
+ },
+ "assets": {
+  "before": {
+   "path": "before.webp",
+   "kind": "image",
+   "description": "before photo",
+   "bytes": 99568
+  },
+  "after": {
+   "path": "after.webp",
+   "kind": "image",
+   "description": "after photo as taken (not aligned)",
+   "bytes": 83214
+  },
+  "afterAligned": {
+   "path": "after_aligned.webp",
+   "kind": "image",
+   "description": "after photo warped into the before frame; uncovered pixels are black",
+   "bytes": 53786
+  },
+  "valid": {
+   "path": "valid.png",
+   "kind": "image",
+   "description": "255 where both photos overlap (map resolution)",
+   "bytes": 889
+  },
+  "diffRgb": {
+   "path": "diff_rgb.png",
+   "kind": "image",
+   "description": "classical colour-difference map, 8-bit, map resolution",
+   "bytes": 34741
+  },
+  "diffFeature": {
+   "path": "diff_feature.png",
+   "kind": "image",
+   "description": "DINOv2 feature-difference map, 8-bit, map resolution",
+   "bytes": 51857
+  },
+  "matches": {
+   "path": "matches.json",
+   "kind": "json",
+   "description": "subsample of SIFT matches; after coords are in the unaligned after photo",
+   "bytes": 4514
+  },
+  "truth": {
+   "path": "truth.json",
+   "kind": "json",
+   "description": "independent answer key written by the edit script (not model output)",
+   "bytes": 2959
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 11544
+  }
+ },
+ "license": {
+  "assets": "CC BY 4.0",
+  "notes": "Derived from https://commons.wikimedia.org/wiki/File:Tools_66.jpg (CC0, Wilfredo Rodríguez (Wilfredor))."
+ },
+ "data": {
+  "imageSize": [
+   1024,
+   768
+  ],
+  "mapSize": [
+   512,
+   384
+  ],
+  "mapScale": 2,
+  "homographyAfterToBefore": [
+   [
+    0.89609469,
+    -0.0875762467,
+    63.9257198
+   ],
+   [
+    0.0334062085,
+    0.887688271,
+    -7.48835896
+   ],
+   [
+    -3.73683281e-05,
+    -7.44364222e-05,
+    1.0
+   ]
+  ],
+  "afterOutlineInBefore": [
+   [
+    63.9,
+    -7.5
+   ],
+   [
+    1020.6,
+    27.8
+   ],
+   [
+    1010.7,
+    783.2
+   ],
+   [
+    -3.5,
+    715.1
+   ]
+  ],
+  "registration": {
+   "keypointsBefore": 3681,
+   "keypointsAfter": 3715,
+   "matches": 1581,
+   "inliers": 1528,
+   "errorVsTruePx": {
+    "mean": 0.047,
+    "median": 0.045,
+    "max": 0.139
+   },
+   "validFraction": 0.918
+  },
+  "methods": {
+   "rgb": {
+    "defaultThreshold": 64,
+    "minArea": 40,
+    "regions": [
+     {
+      "id": "c1",
+      "bbox": [
+       280,
+       20,
+       100,
+       106
+      ],
+      "area": 6952,
+      "score": 0.629,
+      "centroid": [
+       331.1,
+       72.7
+      ],
+      "polygon": [
+       [
+        307.0,
+        25.0
+       ],
+       [
+        291.0,
+        37.0
+       ],
+       [
+        281.0,
+        55.0
+       ],
+       [
+        281.0,
+        81.0
+       ],
+       [
+        285.0,
+        91.0
+       ],
+       [
+        315.0,
+        121.0
+       ],
+       [
+        341.0,
+        125.0
+       ],
+       [
+        361.0,
+        117.0
+       ],
+       [
+        373.0,
+        105.0
+       ],
+       [
+        379.0,
+        91.0
+       ],
+       [
+        379.0,
+        65.0
+       ],
+       [
+        371.0,
+        43.0
+       ],
+       [
+        357.0,
+        27.0
+       ],
+       [
+        343.0,
+        21.0
+       ],
+       [
+        319.0,
+        21.0
+       ]
+      ],
+      "kind": "removed",
+      "evidence": [
+       64.9,
+       0.3
+      ]
+     },
+     {
+      "id": "c2",
+      "bbox": [
+       726,
+       408,
+       48,
+       128
+      ],
+      "area": 5028,
+      "score": 0.676,
+      "centroid": [
+       749.9,
+       474.0
+      ],
+      "polygon": [
+       [
+        741.0,
+        409.0
+       ],
+       [
+        737.0,
+        411.0
+       ],
+       [
+        737.0,
+        429.0
+       ],
+       [
+        729.0,
+        445.0
+       ],
+       [
+        727.0,
+        515.0
+       ],
+       [
+        729.0,
+        523.0
+       ],
+       [
+        737.0,
+        531.0
+       ],
+       [
+        745.0,
+        535.0
+       ],
+       [
+        757.0,
+        535.0
+       ],
+       [
+        769.0,
+        523.0
+       ],
+       [
+        773.0,
+        449.0
+       ],
+       [
+        763.0,
+        429.0
+       ],
+       [
+        767.0,
+        413.0
+       ],
+       [
+        763.0,
+        409.0
+       ]
+      ],
+      "kind": "changed",
+      "evidence": [
+       70.4,
+       80.5
+      ]
+     },
+     {
+      "id": "c3",
+      "bbox": [
+       546,
+       362,
+       54,
+       158
+      ],
+      "area": 4532,
+      "score": 0.626,
+      "centroid": [
+       576.1,
+       459.8
+      ],
+      "polygon": [
+       [
+        555.0,
+        363.0
+       ],
+       [
+        549.0,
+        365.0
+       ],
+       [
+        547.0,
+        371.0
+       ],
+       [
+        551.0,
+        375.0
+       ],
+       [
+        561.0,
+        373.0
+       ],
+       [
+        571.0,
+        379.0
+       ],
+       [
+        575.0,
+        403.0
+       ],
+       [
+        575.0,
+        423.0
+       ],
+       [
+        561.0,
+        439.0
+       ],
+       [
+        561.0,
+        457.0
+       ],
+       [
+        557.0,
+        463.0
+       ],
+       [
+        555.0,
+        507.0
+       ],
+       [
+        559.0,
+        517.0
+       ],
+       [
+        587.0,
+        519.0
+       ],
+       [
+        595.0,
+        517.0
+       ],
+       [
+        599.0,
+        509.0
+       ],
+       [
+        599.0,
+        465.0
+       ],
+       [
+        593.0,
+        451.0
+       ],
+       [
+        593.0,
+        437.0
+       ],
+       [
+        581.0,
+        421.0
+       ],
+       [
+        583.0,
+        381.0
+       ],
+       [
+        579.0,
+        375.0
+       ],
+       [
+        573.0,
+        373.0
+       ],
+       [
+        569.0,
+        365.0
+       ]
+      ],
+      "kind": "added",
+      "evidence": [
+       0.0,
+       57.6
+      ]
+     },
+     {
+      "id": "c4",
+      "bbox": [
+       68,
+       154,
+       84,
+       158
+      ],
+      "area": 2992,
+      "score": 0.474,
+      "centroid": [
+       100.7,
+       222.4
+      ],
+      "polygon": [
+       [
+        147.0,
+        155.0
+       ],
+       [
+        113.0,
+        159.0
+       ],
+       [
+        107.0,
+        165.0
+       ],
+       [
+        107.0,
+        187.0
+       ],
+       [
+        101.0,
+        193.0
+       ],
+       [
+        79.0,
+        197.0
+       ],
+       [
+        69.0,
+        205.0
+       ],
+       [
+        73.0,
+        245.0
+       ],
+       [
+        85.0,
+        305.0
+       ],
+       [
+        89.0,
+        311.0
+       ],
+       [
+        93.0,
+        311.0
+       ],
+       [
+        93.0,
+        297.0
+       ],
+       [
+        77.0,
+        223.0
+       ],
+       [
+        77.0,
+        211.0
+       ],
+       [
+        83.0,
+        205.0
+       ],
+       [
+        97.0,
+        201.0
+       ],
+       [
+        107.0,
+        207.0
+       ],
+       [
+        107.0,
+        267.0
+       ],
+       [
+        109.0,
+        271.0
+       ],
+       [
+        115.0,
+        271.0
+       ],
+       [
+        115.0,
+        171.0
+       ],
+       [
+        121.0,
+        165.0
+       ],
+       [
+        151.0,
+        163.0
+       ],
+       [
+        151.0,
+        157.0
+       ]
+      ],
+      "kind": "changed",
+      "evidence": [
+       36.7,
+       24.9
+      ]
+     },
+     {
+      "id": "c5",
+      "bbox": [
+       948,
+       200,
+       8,
+       90
+      ],
+      "area": 408,
+      "score": 0.262,
+      "centroid": [
+       952.4,
+       248.4
+      ],
+      "polygon": [
+       [
+        949.0,
+        201.0
+       ],
+       [
+        953.0,
+        289.0
+       ],
+       [
+        953.0,
+        205.0
+       ]
+      ],
+      "kind": "removed",
+      "evidence": [
+       17.4,
+       0.4
+      ]
+     }
+    ],
+    "metrics": {
+     "items": 5,
+     "itemsFound": 5,
+     "parts": 6,
+     "partsFound": 6,
+     "regions": 5,
+     "falseAlarms": 0,
+     "precision": 1.0,
+     "itemRecall": 1.0,
+     "partRecall": 1.0,
+     "f1": 1.0,
+     "kind": {
+      "judged": 5,
+      "correct": 4
+     }
+    }
+   },
+   "feature": {
+    "defaultThreshold": 104,
+    "minArea": 60,
+    "regions": [
+     {
+      "id": "f1",
+      "bbox": [
+       272,
+       16,
+       118,
+       122
+      ],
+      "area": 10776,
+      "score": 0.647,
+      "centroid": [
+       332.7,
+       72.7
+      ],
+      "polygon": [
+       [
+        279.0,
+        25.0
+       ],
+       [
+        273.0,
+        35.0
+       ],
+       [
+        281.0,
+        37.0
+       ],
+       [
+        283.0,
+        45.0
+       ],
+       [
+        275.0,
+        61.0
+       ],
+       [
+        275.0,
+        69.0
+       ],
+       [
+        297.0,
+        113.0
+       ],
+       [
+        307.0,
+        121.0
+       ],
+       [
+        319.0,
+        125.0
+       ],
+       [
+        329.0,
+        137.0
+       ],
+       [
+        353.0,
+        137.0
+       ],
+       [
+        363.0,
+        131.0
+       ],
+       [
+        367.0,
+        125.0
+       ],
+       [
+        367.0,
+        117.0
+       ],
+       [
+        385.0,
+        99.0
+       ],
+       [
+        389.0,
+        67.0
+       ],
+       [
+        381.0,
+        63.0
+       ],
+       [
+        377.0,
+        39.0
+       ],
+       [
+        387.0,
+        33.0
+       ],
+       [
+        377.0,
+        23.0
+       ],
+       [
+        351.0,
+        25.0
+       ],
+       [
+        343.0,
+        19.0
+       ],
+       [
+        311.0,
+        17.0
+       ],
+       [
+        301.0,
+        25.0
+       ]
+      ],
+      "kind": "removed",
+      "evidence": [
+       60.3,
+       0.8
+      ]
+     },
+     {
+      "id": "f2",
+      "bbox": [
+       548,
+       374,
+       64,
+       156
+      ],
+      "area": 6184,
+      "score": 0.597,
+      "centroid": [
+       578.1,
+       458.1
+      ],
+      "polygon": [
+       [
+        581.0,
+        375.0
+       ],
+       [
+        565.0,
+        379.0
+       ],
+       [
+        565.0,
+        415.0
+       ],
+       [
+        561.0,
+        427.0
+       ],
+       [
+        549.0,
+        445.0
+       ],
+       [
+        555.0,
+        455.0
+       ],
+       [
+        551.0,
+        465.0
+       ],
+       [
+        551.0,
+        477.0
+       ],
+       [
+        559.0,
+        493.0
+       ],
+       [
+        559.0,
+        511.0
+       ],
+       [
+        553.0,
+        517.0
+       ],
+       [
+        553.0,
+        521.0
+       ],
+       [
+        559.0,
+        529.0
+       ],
+       [
+        567.0,
+        525.0
+       ],
+       [
+        597.0,
+        521.0
+       ],
+       [
+        603.0,
+        515.0
+       ],
+       [
+        603.0,
+        511.0
+       ],
+       [
+        593.0,
+        505.0
+       ],
+       [
+        597.0,
+        475.0
+       ],
+       [
+        609.0,
+        475.0
+       ],
+       [
+        607.0,
+        465.0
+       ],
+       [
+        611.0,
+        459.0
+       ],
+       [
+        611.0,
+        449.0
+       ],
+       [
+        607.0,
+        439.0
+       ],
+       [
+        599.0,
+        433.0
+       ],
+       [
+        599.0,
+        427.0
+       ],
+       [
+        593.0,
+        419.0
+       ],
+       [
+        587.0,
+        385.0
+       ]
+      ],
+      "kind": "added",
+      "evidence": [
+       0.0,
+       52.6
+      ]
+     },
+     {
+      "id": "f3",
+      "bbox": [
+       64,
+       150,
+       86,
+       162
+      ],
+      "area": 5244,
+      "score": 0.607,
+      "centroid": [
+       99.0,
+       224.4
+      ],
+      "polygon": [
+       [
+        145.0,
+        153.0
+       ],
+       [
+        133.0,
+        151.0
+       ],
+       [
+        109.0,
+        157.0
+       ],
+       [
+        103.0,
+        163.0
+       ],
+       [
+        101.0,
+        185.0
+       ],
+       [
+        97.0,
+        189.0
+       ],
+       [
+        77.0,
+        193.0
+       ],
+       [
+        65.0,
+        201.0
+       ],
+       [
+        69.0,
+        255.0
+       ],
+       [
+        77.0,
+        277.0
+       ],
+       [
+        79.0,
+        301.0
+       ],
+       [
+        85.0,
+        311.0
+       ],
+       [
+        91.0,
+        311.0
+       ],
+       [
+        95.0,
+        307.0
+       ],
+       [
+        93.0,
+        259.0
+       ],
+       [
+        85.0,
+        241.0
+       ],
+       [
+        83.0,
+        227.0
+       ],
+       [
+        85.0,
+        215.0
+       ],
+       [
+        95.0,
+        207.0
+       ],
+       [
+        105.0,
+        209.0
+       ],
+       [
+        107.0,
+        225.0
+       ],
+       [
+        103.0,
+        231.0
+       ],
+       [
+        103.0,
+        263.0
+       ],
+       [
+        105.0,
+        269.0
+       ],
+       [
+        115.0,
+        275.0
+       ],
+       [
+        125.0,
+        237.0
+       ],
+       [
+        123.0,
+        211.0
+       ],
+       [
+        119.0,
+        203.0
+       ],
+       [
+        107.0,
+        207.0
+       ],
+       [
+        103.0,
+        203.0
+       ],
+       [
+        103.0,
+        193.0
+       ],
+       [
+        107.0,
+        189.0
+       ],
+       [
+        119.0,
+        189.0
+       ],
+       [
+        123.0,
+        175.0
+       ],
+       [
+        129.0,
+        169.0
+       ],
+       [
+        147.0,
+        165.0
+       ],
+       [
+        149.0,
+        157.0
+       ]
+      ],
+      "kind": "changed",
+      "evidence": [
+       1.6,
+       0.7
+      ]
+     },
+     {
+      "id": "f4",
+      "bbox": [
+       910,
+       188,
+       52,
+       120
+      ],
+      "area": 2964,
+      "score": 0.63,
+      "centroid": [
+       945.3,
+       237.2
+      ],
+      "polygon": [
+       [
+        915.0,
+        189.0
+       ],
+       [
+        911.0,
+        193.0
+       ],
+       [
+        913.0,
+        203.0
+       ],
+       [
+        919.0,
+        207.0
+       ],
+       [
+        931.0,
+        207.0
+       ],
+       [
+        937.0,
+        213.0
+       ],
+       [
+        935.0,
+        221.0
+       ],
+       [
+        941.0,
+        229.0
+       ],
+       [
+        937.0,
+        253.0
+       ],
+       [
+        945.0,
+        277.0
+       ],
+       [
+        945.0,
+        305.0
+       ],
+       [
+        951.0,
+        307.0
+       ],
+       [
+        959.0,
+        301.0
+       ],
+       [
+        961.0,
+        289.0
+       ],
+       [
+        959.0,
+        203.0
+       ],
+       [
+        953.0,
+        193.0
+       ],
+       [
+        943.0,
+        189.0
+       ]
+      ],
+      "kind": "removed",
+      "evidence": [
+       12.8,
+       0.0
+      ]
+     }
+    ],
+    "metrics": {
+     "items": 5,
+     "itemsFound": 4,
+     "parts": 6,
+     "partsFound": 5,
+     "regions": 4,
+     "falseAlarms": 0,
+     "precision": 1.0,
+     "itemRecall": 0.8,
+     "partRecall": 0.8333,
+     "f1": 0.8889,
+     "kind": {
+      "judged": 4,
+      "correct": 3
+     }
+    }
+   }
+  }
+ }
+}

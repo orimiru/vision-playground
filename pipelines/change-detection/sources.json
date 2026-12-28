@@ -1,0 +1,58 @@
+{
+ "tools": {
+  "title": "File:Tools 66.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Tools_66.jpg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Tools_66.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "sha1": "61ab01b32e7d144fc171298a436bc6850a16342c",
+  "width": 6080,
+  "height": 4734,
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "credit": "Own work",
+  "checkedAt": "2026-12-28",
+  "localFile": "tools.jpg"
+ },
+ "desk": {
+  "title": "File:Top Workspace Office.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Top_Workspace_Office.jpg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Top_Workspace_Office.jpg",
+  "sha1": "27bac445e60ff3db1419bcb266f85413ad73b899",
+  "width": 5760,
+  "height": 3840,
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Kristin Hardwick",
+  "credit": "https://isorepublic.com/photo/top-workspace-keyboard-lipstick/",
+  "checkedAt": "2026-12-28",
+  "localFile": "desk.jpg"
+ },
+ "room": {
+  "title": "File:Markus Spiske 2017-04-25 (Unsplash).jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Markus_Spiske_2017-04-25_(Unsplash).jpg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Markus_Spiske_2017-04-25_%28Unsplash%29.jpg",
+  "sha1": "9b0279b4cbe53e28ed7ccf18ae48ce1dce5d5cc3",
+  "width": 5760,
+  "height": 3840,
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Markus Spiske markusspiske",
+  "credit": "https://unsplash.com/photos/8Qq7QXqvZWg\nImage at the Wayback Machine\n\nGallery at the Wayback Machine",
+  "checkedAt": "2026-12-28",
+  "localFile": "room.jpg"
+ },
+ "shelf": {
+  "title": "File:Processed with VSCOcamStartup Stock PhotoStartup Stock (24244438501).jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Processed_with_VSCOcamStartup_Stock_PhotoStartup_Stock_(24244438501).jpg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Processed_with_VSCOcamStartup_Stock_PhotoStartup_Stock_%2824244438501%29.jpg",
+  "sha1": "6d84d49fe51684608358dc9ac740db4785e087d5",
+  "width": 3493,
+  "height": 2297,
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "www.Pixel.la Free Stock Photos",
+  "credit": "Processed with VSCOcamStartup Stock PhotoStartup Stock",
+  "checkedAt": "2026-12-28",
+  "localFile": "shelf.jpg"
+ }
+}
