@@ -1,0 +1,81 @@
+[
+  {
+    "id": "living-room",
+    "title": {
+      "ja": "リビング",
+      "en": "Living room"
+    },
+    "file": "living-room.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Living_room_%28Unsplash%29.jpg/1920px-Living_room_%28Unsplash%29.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Living room, photo by Jarosław Ceborski (Unsplash, published 2017-05 under CC0; archived on Wikimedia Commons as \"Living room (Unsplash).jpg\")",
+      "url": "https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg",
+      "author": "Jarosław Ceborski",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "curation": {
+      "relabel": {
+        "desk-1": "cabinet",
+        "monitor-1": "tv"
+      },
+      "candidate": {
+        "lamp-1": 1
+      }
+    }
+  },
+  {
+    "id": "office",
+    "title": {
+      "ja": "書斎・ワークスペース",
+      "en": "Home office"
+    },
+    "file": "office.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/My_working_space_%28Unsplash%29.jpg/1280px-My_working_space_%28Unsplash%29.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Home office, photo by Vadim Sherbakov (Unsplash, published 2017-06-05 under CC0; archived on Wikimedia Commons as \"My working space (Unsplash).jpg\")",
+      "url": "https://commons.wikimedia.org/wiki/File:My_working_space_(Unsplash).jpg",
+      "author": "Vadim Sherbakov",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "curation": {
+      "attach": {
+        "shelf-1": "cabinet-1",
+        "decor-3": "decor-4",
+        "decor-5": "desk-1"
+      },
+      "exclude": [
+        "cabinet-1",
+        "plant-1",
+        "decor-4"
+      ]
+    }
+  },
+  {
+    "id": "bedroom",
+    "title": {
+      "ja": "寝室",
+      "en": "Bedroom"
+    },
+    "file": "bedroom.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Double_bedroom_in_the_Zengin_Cafe.jpg/1280px-Double_bedroom_in_the_Zengin_Cafe.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Double bedroom, photo by Moran Tsai (Flickr, 2019, CC0; on Wikimedia Commons as \"Double bedroom in the Zengin Cafe.jpg\")",
+      "url": "https://commons.wikimedia.org/wiki/File:Double_bedroom_in_the_Zengin_Cafe.jpg",
+      "author": "Moran Tsai",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "curation": {
+      "relabel": {
+        "table-1": "bench",
+        "armchair-1": "chair",
+        "bed-1": "bedsofa"
+      }
+    }
+  }
+]

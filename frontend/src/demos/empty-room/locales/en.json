@@ -1,0 +1,91 @@
+{
+  "title": "Empty Room AI",
+  "tagline": "Tap furniture in a photo of a lived-in room to remove it and see the room empty.",
+  "howToUse": [
+    "Tap a piece of furniture (dotted outline) to remove it. Tap again to put it back.",
+    "“Remove all” clears every piece of furniture the AI found.",
+    "Switch to “Compare” and drag the slider to check against the original photo.",
+    "“What the AI saw” colours the regions the AI treated as furniture.",
+    "Made a mistake? Use Undo and Redo."
+  ],
+  "howItWorks": [
+    {
+      "title": "Find the furniture",
+      "body": "Guided by words such as “sofa”, “chair” and “shelf”, an AI model (Grounding DINO) finds the furniture in the photo and draws a box around each piece."
+    },
+    {
+      "title": "Cut out the outline",
+      "body": "Segment Anything (SAM 2.1) traces each piece pixel by pixel. Small items standing on a piece are handled with it, and the shadow it casts on the floor is added to the area to erase."
+    },
+    {
+      "title": "Paint what was behind",
+      "body": "The floor and wall behind the furniture are estimated from the surroundings. Small areas are filled by LaMa; large ones, such as a sofa, by a diffusion model (SDXL Inpainting)."
+    },
+    {
+      "title": "Combine on your device",
+      "body": "Everything above is computed ahead of time. Your device then layers the prepared pieces for whichever furniture you remove."
+    }
+  ],
+  "useCases": [
+    {
+      "industry": "Real estate",
+      "body": "Show how spacious an occupied property feels without furniture before a viewing — clearly labelled as an AI-generated impression."
+    },
+    {
+      "industry": "Renovation",
+      "body": "Clear the furniture from a photo of the current state and use it as the base image for flooring or wall proposals."
+    },
+    {
+      "industry": "Interior design & furniture retail",
+      "body": "Remove a customer's existing furniture from their own photo as the starting point for a proposal with new pieces."
+    },
+    {
+      "industry": "Moving & decluttering services",
+      "body": "Share what the room will look like afterwards to make quotes and planning easier."
+    }
+  ],
+  "tech": [
+    "Detection: Grounding DINO (base) prompted with a furniture vocabulary in groups, results pooled; room-sized boxes and duplicates removed.",
+    "Segmentation: SAM 2.1 (Hiera-L) prompted with each box; of SAM's alternative masks the largest one that stays inside the box is used. Parts that are easily missed (legs, cables) are merged into the piece they touch.",
+    "Things on furniture: an object counts as standing on another when its lower edge touches it and the other continues further down. Small items are merged into the furniture; a TV or pot plant disappears together with the furniture under it.",
+    "Shadows: around the lower part of each piece, floor pixels with similar colour but lower brightness are added to the erase region if connected to the piece's outline (an image-processing approximation, not a learned shadow detector).",
+    "Inpainting: regions under 3 % of the image are filled by LaMa (big-lama). Larger ones get four SDXL Inpainting candidates. Diffusion models tend to paint new furniture into the gap, so the detector is run on each result, anything it finds is segmented with SAM and erased again with LaMa (up to two rounds), and the candidate in which the least furniture is finally detected is chosen automatically.",
+    "Combination: each piece ships as a cut-out (inpainted with that piece and the pieces in front of it removed), plus one image with everything removed. If other furniture still stands behind a removed piece the former is used, otherwise the latter — composited on a canvas in the browser. Front/behind is estimated with a simple rule: whatever meets the floor lower in the picture is in front."
+  ],
+  "limits": [
+    "Removed areas are painted by AI as an estimate — this is not a photograph of the real empty room. What is actually behind the furniture (wall, floor, sockets, marks) cannot be known from the photo and will differ.",
+    "Where large furniture was removed, floor patterns may not line up, skirting boards and wall edges may shift or blur, and objects that do not exist may occasionally be painted in.",
+    "Furniture or small items the AI did not find, shadows that fall away from the furniture, and reflections in mirrors or floors remain.",
+    "For some combinations of furniture the seams between erased areas can look unnatural — not every combination is computed separately.",
+    "The photos are fixed samples. Your own photos cannot be processed on the spot (it requires GPU pre-computation).",
+    "For property listings and similar uses, follow industry rules such as labelling edited images."
+  ],
+  "ui": {
+    "stageLabel": "Photo of a room. Tap furniture to remove it",
+    "tapHint": "Tap furniture to remove it",
+    "view": "View",
+    "viewEdit": "Remove",
+    "viewCompare": "Compare",
+    "maskToggle": "What the AI saw",
+    "compareLabel": "Slider comparing the original photo with the furniture-removed result",
+    "before": "Original",
+    "after": "AI estimate",
+    "aiNote": "Removed areas are painted by AI as an estimate. This is not a photograph of the real empty room.",
+    "removed": "Removed",
+    "undo": "Undo",
+    "redo": "Redo",
+    "removeAll": "Remove all",
+    "restoreAll": "Put all back",
+    "items": "Furniture the AI found ({{n}})",
+    "itemsNote": "Numbers are the AI's confidence. Removing a cabinet or table also removes what stands on it.",
+    "stateRemoved": "removed",
+    "statePresent": "shown",
+    "stepsTitle": "What the AI did, step by step",
+    "step1": "Find the furniture",
+    "step2": "Cut out the outline",
+    "step3": "Erase region incl. shadow and edges",
+    "step4Lama": "Paint the background (LaMa)",
+    "step4Sdxl": "Paint the background (SDXL)",
+    "stepsNote": "Shows the precomputed stages for the piece you tapped last. Red marks the area added to cover shadows and soft edges."
+  }
+}

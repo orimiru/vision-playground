@@ -1,0 +1,27 @@
+# Isolated environment for the Empty Room diffusion worker (worker.py). Kept apart from the
+# root env so diffusers never constrains the shared torch/transformers stack.
+[project]
+name = "orimiru-empty-room-worker"
+version = "0.1.0"
+description = "SDXL inpainting worker for the Empty Room AI demo; run via `uv run --project`."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch",
+  "diffusers",
+  "transformers",
+  "accelerate",
+  "safetensors",
+  "numpy",
+  "pillow",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }

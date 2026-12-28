@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "demoId": "empty-room",
+ "samples": [
+  {
+   "id": "living-room",
+   "title": {
+    "ja": "リビング",
+    "en": "Living room"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "office",
+   "title": {
+    "ja": "書斎・ワークスペース",
+    "en": "Home office"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "bedroom",
+   "title": {
+    "ja": "寝室",
+    "en": "Bedroom"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}
