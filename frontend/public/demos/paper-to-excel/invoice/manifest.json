@@ -1,0 +1,108 @@
+{
+ "schemaVersion": 1,
+ "demoId": "paper-to-excel",
+ "sampleId": "invoice",
+ "title": {
+  "ja": "請求書",
+  "en": "Invoice"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Fictional document drawn by pipelines/paper-to-excel/make_samples.py (no real company, person, address or phone number) and turned into a simulated phone photo: perspective, procedural desk, uneven light, blur, noise, JPEG. Fonts: Noto Sans JP (SIL OFL 1.1).",
+  "license": "CC0-1.0",
+  "author": "Orimiru"
+ },
+ "models": [
+  {
+   "name": "PP-OCRv5_server_det",
+   "role": "text line detection",
+   "revision": "ca867c897ecbca8873081573a802ad70d499cb94",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_server_det"
+  },
+  {
+   "name": "PP-OCRv5_server_rec",
+   "role": "text recognition (Japanese, Chinese, English, digits)",
+   "revision": "b26c3587fda8da3c8ec0ce357214b4d661ff1558",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_server_rec"
+  },
+  {
+   "name": "PP-DocLayout_plus-L",
+   "role": "layout analysis (locates the table region)",
+   "revision": "aa52b8528c84f9b1a34ac3a88fe0e576edb9d11d",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/PaddlePaddle/PP-DocLayout_plus-L"
+  }
+ ],
+ "generation": {
+  "pipeline": "paper-to-excel",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-28T14:41:36+00:00",
+  "configHash": "f51975ffdc3edb41",
+  "dataKind": "model-output",
+  "device": "cpu",
+  "durationSec": 23.46
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 1500,
+  "imageHeight": 2000,
+  "notes": {
+   "coordinates": "All coordinates are pixels, origin top-left. imageWidth/imageHeight describe photo.webp.",
+   "cell.bbox": "[x0, y0, x1, y1] in rectified.webp pixels (table.json 'rectified' gives its size).",
+   "cell.quad": "4 points TL, TR, BR, BL in photo.webp pixels = inverse homography applied to bbox corners.",
+   "homography": "3x3 row-major, maps photo pixels [x, y, 1]^T to rectified pixels (divide by w).",
+   "pageQuad": "Detected sheet corners TL, TR, BR, BL in photo pixels.",
+   "confidence": "Lowest text-line recognition score in the cell (0-1); null when no text was found.",
+   "rowKinds": "header | body | summary, a heuristic (see postprocess.classify_rows).",
+   "whatIsModelOutput": "Text, confidence and the table region come from the listed models. Page corners, perspective/lighting correction and the row/column grid (ruled lines) are classical computer vision. Recognised text passes two fixed clean-up rules (non-Japanese kanji forms → Japanese forms via OpenCC; katakana look-alikes such as 一→ー next to katakana). Nothing is corrected by hand.",
+   "evaluation": "Compared with the generator's ground truth. 'Normalized' = NFKC + whitespace removed."
+  }
+ },
+ "assets": {
+  "photo": {
+   "path": "photo.webp",
+   "kind": "image",
+   "description": "Input photo (simulated phone photo)",
+   "bytes": 81612
+  },
+  "rectified": {
+   "path": "rectified.webp",
+   "kind": "image",
+   "description": "Perspective- and lighting-corrected page",
+   "bytes": 67570
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 5784
+  },
+  "table": {
+   "path": "table.json",
+   "kind": "json",
+   "description": "Recognised table: cells, geometry, homography, evaluation",
+   "bytes": 12191
+  }
+ },
+ "license": {
+  "assets": "CC0-1.0",
+  "notes": "Sample documents are fictional and self-generated (dedicated to the public domain, CC0-1.0). Rendered with Noto Sans JP and Zen Kurenaido, both SIL OFL 1.1 (documents made with OFL fonts are unrestricted)."
+ },
+ "data": {
+  "kind": "printed",
+  "rows": 10,
+  "cols": 6,
+  "cells": 48,
+  "lowConfidenceCells": 3,
+  "ocrSec": 18.55,
+  "evaluation": {
+   "cellAccuracyNormalized": 0.9375,
+   "cellAccuracyStrict": 0.8958,
+   "cerNormalized": 0.0184,
+   "cerStrict": 0.0422,
+   "structureMatch": 1.0
+  }
+ }
+}

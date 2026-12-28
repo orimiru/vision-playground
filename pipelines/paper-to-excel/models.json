@@ -1,0 +1,29 @@
+[
+  {
+    "name": "PP-OCRv5_server_det",
+    "role_key": "text-detection",
+    "role": "text line detection",
+    "repo": "PaddlePaddle/PP-OCRv5_server_det",
+    "revision": "ca867c897ecbca8873081573a802ad70d499cb94",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_server_det"
+  },
+  {
+    "name": "PP-OCRv5_server_rec",
+    "role_key": "text-recognition",
+    "role": "text recognition (Japanese, Chinese, English, digits)",
+    "repo": "PaddlePaddle/PP-OCRv5_server_rec",
+    "revision": "b26c3587fda8da3c8ec0ce357214b4d661ff1558",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_server_rec"
+  },
+  {
+    "name": "PP-DocLayout_plus-L",
+    "role_key": "layout",
+    "role": "layout analysis (locates the table region)",
+    "repo": "PaddlePaddle/PP-DocLayout_plus-L",
+    "revision": "aa52b8528c84f9b1a34ac3a88fe0e576edb9d11d",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/PaddlePaddle/PP-DocLayout_plus-L"
+  }
+]

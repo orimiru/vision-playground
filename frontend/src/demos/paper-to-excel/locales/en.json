@@ -1,0 +1,74 @@
+{
+  "title": "Paper to Excel",
+  "tagline": "Snap a paper form with your phone. AI reads the table and turns it into a spreadsheet you can edit.",
+  "howToUse": [
+    "Pick a sample: an invoice, an order form or an inventory sheet.",
+    "Tap a cell in the table to see which part of the photo it was read from. Tapping the photo selects the matching cell.",
+    "Yellow cells are where the AI was unsure. Compare with the photo and fix them on the spot.",
+    "Number columns are added up automatically, and the totals update as you edit.",
+    "Download the corrected table as Excel, CSV or JSON."
+  ],
+  "howItWorks": [
+    { "title": "Find the sheet", "body": "Locate the four corners of the paper in the photo, even when it lies at an angle on a desk." },
+    { "title": "Straighten it", "body": "Warp the angled photo into a flat, scan-like page and even out shadows and uneven lighting." },
+    { "title": "Read the text", "body": "Find every line of text and read Japanese, letters and digits, keeping a confidence score for each reading." },
+    { "title": "Understand the table", "body": "Locate the table on the page and follow its ruled lines to recover rows, columns and merged cells." },
+    { "title": "Fill the cells", "body": "Place each piece of text into its cell, and tell header rows, item rows and total rows apart." },
+    { "title": "A person finishes it", "body": "Low-confidence cells are flagged so a person only checks the doubtful spots, then exports to Excel." }
+  ],
+  "useCases": [
+    { "industry": "Accounting", "body": "Move line items from paper invoices, receipts and delivery notes into accounting software or Excel without retyping, with totals cross-checked automatically." },
+    { "industry": "Clerical work", "body": "Digitize application forms, questionnaires, handwritten daily reports and checklists, with people reviewing only the flagged fields." },
+    { "industry": "Logistics", "body": "Photograph waybills, inspection sheets and picking lists on the floor and feed them into inventory data — a first step to a paperless warehouse." },
+    { "industry": "Retail", "body": "Turn stock-count sheets, order memos and purchase slips into lists, tuned to the different layouts each store uses." },
+    { "industry": "Order processing", "body": "Read orders that arrive by fax or handwriting and automate entry into the order system, stopping at a review screen where misreads are likely." }
+  ],
+  "tech": [
+    "Text detection and recognition: PP-OCRv5 (server, Apache-2.0). Layout analysis (table region): PP-DocLayout_plus-L (Apache-2.0). Both were run ahead of time on the developer's PC (on CPU for this demo, about 20 s per page).",
+    "Page-corner detection, perspective correction (homography), lighting correction and row/column recovery from ruled lines are classical image processing (OpenCV), not AI models.",
+    "Recognised text passes exactly two fixed rules (kanji shapes that do not exist in Japanese are mapped to the Japanese form; look-alikes such as 一 next to katakana become ー). Nothing is corrected by hand.",
+    "Every cell stores its position in both the corrected image and the original photo; the photo ↔ cell linking uses those coordinates.",
+    "Excel, CSV and JSON files are built entirely in your browser. Nothing is uploaded.",
+    "Cells starting with =, +, - or @ are written as text so Excel never runs them as formulas (in CSV they get a leading ').",
+    "Accuracy is measured against the ground truth produced when the samples were generated (cell-level match rate and character error rate)."
+  ],
+  "limits": [
+    "All three samples are fictional documents made for this demo — no real company, person, address or phone number. The photos are those documents processed to look like phone photos on a desk.",
+    "\"Order form (handwriting-style)\" is filled in with a handwriting-style font. It is not real handwriting; real handwriting, especially messy writing, is read far less accurately.",
+    "Misreads remain (dropped katakana, look-alike characters such as 冊/册). The yellow flag is a hint — an unflagged cell is not guaranteed to be right.",
+    "Only tables with ruled lines are handled. Borderless tables, folded or curled paper, and photos that cut off part of the sheet are not handled by the current pipeline.",
+    "No AI is running on this page. You are looking at results computed in advance; you cannot scan your own document here.",
+    "Real use requires measuring accuracy on your own forms and designing a human review step."
+  ],
+  "ui": {
+    "viewLabel": "Image shown",
+    "viewPhoto": "Original photo",
+    "viewRectified": "Corrected",
+    "imageLabel": "The scanned document. Tap a table cell to select it",
+    "tapHint": "Tap a cell / pinch to zoom",
+    "selectedNone": "Tap a cell in the table, or the table in the photo, to highlight the matching place.",
+    "position": "Row {{row}}, column {{col}}",
+    "confidenceValue": "AI confidence {{pct}}%",
+    "noText": "No text",
+    "editLabel": "Edit {{position}}",
+    "recognized": "AI read: {{text}}",
+    "emptyCell": "(empty)",
+    "confidenceToggle": "Show low-confidence cells",
+    "tableLabel": "Recognised table (editable)",
+    "totals": "Column totals (automatic)",
+    "skipped": "{{count}} cell(s) could not be read as a number and are not included",
+    "skippedNote": "* Cells that could not be read as numbers are left out of the totals.",
+    "downloadXlsx": "Excel (.xlsx)",
+    "downloadCsv": "CSV",
+    "downloadJson": "JSON",
+    "downloadNote": "Files are created on this device. Nothing is sent anywhere.",
+    "statCells": "Cells",
+    "statLow": "To check (low confidence)",
+    "statEdited": "Cells you fixed",
+    "statAccuracy": "Cell match rate (before edits)",
+    "accuracyNote": "Match rate compares the AI's reading with the ground truth made when the sample was generated ({{cells}} cells); full-width/half-width and spacing differences are ignored. Character error rate {{cer}}%.",
+    "syntheticHandwriting": "The filled-in entries of this sample were made with a handwriting-style font. They are not real handwriting.",
+    "fieldsTitle": "Items read outside the table",
+    "badManifest": "Could not read the sample information."
+  }
+}

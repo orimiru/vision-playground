@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "demoId": "paper-to-excel",
+ "samples": [
+  {
+   "id": "invoice",
+   "title": {
+    "ja": "請求書",
+    "en": "Invoice"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "order-form",
+   "title": {
+    "ja": "注文票（手書き風）",
+    "en": "Order form (handwriting-style)"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "inventory",
+   "title": {
+    "ja": "在庫管理表",
+    "en": "Inventory sheet"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

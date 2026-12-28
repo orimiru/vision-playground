@@ -1,0 +1,16 @@
+# Isolated environment for the Paper to Excel OCR worker (worker.py). Kept apart from the
+# root env so the Paddle stack never constrains torch. CPU inference: documents are small.
+[project]
+name = "orimiru-paper-to-excel-worker"
+version = "0.1.0"
+description = "PaddleOCR (PP-OCRv5) worker for the Paper to Excel demo; run via `uv run --project`."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "paddlepaddle==3.3.1",
+  "paddleocr==3.8.0",
+  "paddlex[ocr]==3.8.0",
+  "opencc==1.4.2",
+]
+
+[tool.uv]
+package = false
