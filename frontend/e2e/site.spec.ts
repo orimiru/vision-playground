@@ -1,0 +1,71 @@
+import { expect, test } from '@playwright/test'
+
+test('home shows brand, taglines and the playground', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.getByRole('heading', { level: 1, name: 'Orimiru' })).toBeVisible()
+  await expect(page.getByText('Weaving perspectives into clarity.')).toBeVisible()
+  await expect(page.getByText('視点を織り重ね、世界を鮮明に。')).toBeVisible()
+  await expect(page.getByText(/概念アニメーション/).first()).toBeVisible()
+  expect(await page.locator('[data-testid^="demo-card-"]').count()).toBeGreaterThan(0)
+})
+
+test('language switch persists across reload', async ({ page }) => {
+  await page.goto('./')
+  await page.getByRole('button', { name: 'en', exact: true }).click()
+  await expect(page.getByTestId('cta-playground')).toContainText('Try the demos')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await page.reload()
+  await expect(page.getByTestId('cta-playground')).toContainText('Try the demos')
+  await page.getByRole('button', { name: 'ja', exact: true }).click()
+  await expect(page.getByTestId('cta-playground')).toContainText('デモを試す')
+})
+
+test('navigation reaches every top-level page', async ({ page, isMobile }) => {
+  await page.goto('./')
+  for (const [name, heading] of [['Playground', 'Playground'], ['Projects', 'Projects'], ['About', 'About'], ['Contact', 'Contact']] as const) {
+    if (isMobile) await page.getByRole('button', { name: 'メニュー' }).click()
+    await page.getByRole('navigation').getByRole('link', { name, exact: true }).click()
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+  }
+})
+
+test('deep link and reload work under the Pages subpath', async ({ page }) => {
+  await page.goto('./about')
+  await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible()
+})
+
+test('unknown URLs and unknown demos show the not-found page', async ({ page }) => {
+  await page.goto('./no-such-page')
+  await expect(page.getByTestId('not-found')).toBeVisible()
+  await page.goto('./playground/no-such-demo')
+  await expect(page.getByTestId('not-found')).toBeVisible()
+  await page.getByRole('link', { name: 'ホームへ戻る' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Orimiru' })).toBeVisible()
+})
+
+test('no contact address is invented while none is configured', async ({ page }) => {
+  await page.goto('./contact')
+  await expect(page.getByTestId('no-contact')).toBeVisible()
+  expect(await page.locator('a[href^="mailto:"]').count()).toBe(0)
+})
+
+test('the page makes no third-party requests', async ({ page }) => {
+  const external: string[] = []
+  page.on('request', (r) => {
+    const u = new URL(r.url())
+    if (!['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http')) external.push(r.url())
+  })
+  await page.goto('./')
+  await page.goto('./playground')
+  expect(external).toEqual([])
+})
+
+test('no horizontal overflow', async ({ page }) => {
+  for (const path of ['./', './playground', './about']) {
+    await page.goto(path)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow, path).toBeLessThanOrEqual(1)
+  }
+})

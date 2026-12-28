@@ -1,0 +1,140 @@
+{
+  "brand": {
+    "tagline": "Weaving perspectives into clarity.",
+    "taglineJa": "視点を織り重ね、世界を鮮明に。"
+  },
+  "nav": {
+    "home": "Home",
+    "playground": "Playground",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "home": {
+    "lead": "Count, measure, compare and read the visual world. A hands-on collection of computer vision demos you can try right now, in your browser.",
+    "ctaPlayground": "Try the demos",
+    "ctaContact": "Get in touch",
+    "heroCaption": "Concept animation: aligning and merging several coarse observations sharpens the picture. (Not the output of an actual super-resolution model.)",
+    "heroReplay": "Replay",
+    "featured": "Playground",
+    "featuredLead": "Tap any demo. Nothing to install — it runs on your phone as is.",
+    "seeAll": "See all demos",
+    "howTitle": "How the demos work",
+    "how1Title": "Inference ahead of time, on one local GPU",
+    "how1Body": "Heavy AI models run during development; only their results are stored, as compact data.",
+    "how2Title": "Interactive analysis in your browser",
+    "how2Body": "Search, measurement and comparison are computed live on your device from those stored results.",
+    "how3Title": "No server, nothing uploaded",
+    "how3Body": "The site is static files only. Camera frames and your interactions never leave your device.",
+    "bizTitle": "“Could this work for my business?”",
+    "bizBody": "Every demo can be adapted to a real workflow. If counting, finding, measuring or documenting something eats your time, I would love to hear about it."
+  },
+  "playground": {
+    "title": "Playground",
+    "lead": "Ten computer vision demos. Each card states exactly how its results are produced.",
+    "all": "All",
+    "empty": "No demos match."
+  },
+  "category": {
+    "detection": "Detect & search",
+    "geometry": "Measure & 3D",
+    "document": "Documents",
+    "video": "Video",
+    "generative": "Generative",
+    "human": "People & motion"
+  },
+  "status": {
+    "ready": "Live",
+    "beta": "Beta",
+    "planned": "Coming soon"
+  },
+  "mode": {
+    "precomputed": "Precomputed AI Results",
+    "interactive": "Interactive Analysis",
+    "on-device": "On-device AI",
+    "precomputedHint": "Results were inferred ahead of time on a local PC and are loaded here. No model is running right now.",
+    "interactiveHint": "Computed live on your device from stored results.",
+    "on-deviceHint": "An AI model is running on your device. Nothing is sent anywhere."
+  },
+  "demo": {
+    "back": "Back to Playground",
+    "sample": "Sample",
+    "howToUse": "How to use",
+    "howItWorks": "How it works",
+    "useCases": "Business applications",
+    "tech": "Technical details",
+    "limits": "Limitations",
+    "provenance": "Data & models",
+    "source": "Input data",
+    "models": "Models",
+    "generated": "Generated",
+    "dataKind": "Result type",
+    "dataKinds": {
+      "model-output": "Actual model output",
+      "classical-cv": "Classical image-processing output",
+      "manual-annotation": "Manual annotation",
+      "ground-truth": "Ground truth",
+      "placeholder": "Placeholder data (not model output)",
+      "source-media": "Input media only (analysis runs on your device)",
+      "sensor-measurement": "Sensor measurement + geometry"
+    },
+    "planned": "This demo is not available yet.",
+    "reset": "Reset",
+    "fullscreen": "Fullscreen",
+    "download": "Download"
+  },
+  "cta": {
+    "title": "Want to try this on your own work?",
+    "own": "I want this for my business",
+    "image": "I want to try my own images",
+    "feature": "I need a different feature",
+    "talk": "Talk to the developer",
+    "noContact": "Contact details are coming soon. If we met at an event, just come and say hello."
+  },
+  "state": {
+    "loading": "Loading…",
+    "errorTitle": "Could not load the data",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Retry",
+    "crashTitle": "Something went wrong while rendering",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The address may have changed, or the page never existed.",
+    "goHome": "Back to home"
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "What Orimiru is building now, and what comes next.",
+    "playgroundTitle": "Vision Playground",
+    "playgroundBody": "This site. Inference runs on a single local GPU and ships as a static site, so hands-on demos stay online at zero running cost.",
+    "nextTitle": "Up next",
+    "nextBody": "Demos for burst super-resolution, object tracking, 6D pose estimation, Gaussian splatting and more."
+  },
+  "about": {
+    "title": "About",
+    "nameTitle": "The name",
+    "nameBody": "Orimiru joins two Japanese verbs: oru (織る, to weave) and miru (見る, to see). Weave multiple observations and viewpoints together, and what was invisible comes into view.",
+    "originTitle": "Background",
+    "originBody": "The developer is a researcher in computer vision and robotics. In graduate school the topic was burst super-resolution: recovering a high-resolution image from several slightly shifted low-resolution frames — detail no single frame contains. Combining what separate observations each know reveals what none shows alone. Orimiru extends that idea to combining human experience, field knowledge and AI.",
+    "missionTitle": "Mission",
+    "missionBody": "Make AI — computer vision above all — something anyone can experience intuitively.",
+    "policyTitle": "Principles of this site",
+    "policy": [
+      "Precomputed results and live on-device AI are always labelled as such.",
+      "Placeholder data and manual annotations are never presented as model output.",
+      "No analytics, no data sent to any server.",
+      "Only assets and models with verified licenses are used."
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Questions about applying this to your work, or requests for the demos, are welcome.",
+    "email": "Email",
+    "form": "Contact form"
+  },
+  "footer": {
+    "note": "Every demo runs entirely in your browser.",
+    "builtWith": "Inferred on a single local GPU, served as a static site."
+  }
+}
