@@ -38,6 +38,9 @@ Primary audience: non-engineers at networking events, on an iPhone. Success = th
    `git@github.com:orimiru/vision-playground.git`, branch `main`; do not touch other repos'
    remotes or SSH config; never use an employer account/identity. **Do not push, publish
    Pages, or make the repo public without an explicit instruction from the owner.**
+   Develop on the `dev` branch (owner's rule, 2026-12-29): `main` is what the live site is
+   deployed from, so new work is committed to `dev` and reaches `main` only when the owner
+   says so.
 9. **Contacts**: only what is set in `frontend/src/config/site.ts`. Never invent addresses.
 10. Do not report something as working unless it was actually run and checked.
 
@@ -107,7 +110,7 @@ renders in `outputs/`), not just produced. Real-device Safari status is tracked 
 
 1. `make check` (and `make e2e` if UI changed); record the result.
 2. Update `docs/STATUS.md` (state, last test results), `docs/TASKS.md` (open work, next steps), `CHANGELOG.md` (what was completed). One fact lives in one file.
-3. Commit locally in small feature-sized commits. Do not push.
+3. Commit locally on `dev` in small feature-sized commits. Do not push.
 
 ## Where things are documented
 
