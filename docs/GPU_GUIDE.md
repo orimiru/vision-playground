@@ -51,6 +51,7 @@ invalidate caches — bump `VERSION` if a shared change alters outputs.
 | empty-room | Grounding DINO + SAM 2.1 + LaMa (runner) → SDXL inpainting (child process) | 82–254 s (≈ 5.6 s per SDXL job, 8–28 jobs) | runner 3.3 GB; SDXL worker 9.3 GB allocated / 10.5 GB reserved |
 | pick-and-place | Isaac Sim 6.2 (PhysX on CPU, RTX rendering on the GPU; child process) | not published | not published — see `docs/demos/pick-and-place.md`, "Numbers kept internal" |
 | robot-il | Isaac Sim 6.2 (PhysX CPU + RTX camera; child process) → own PyTorch behaviour-cloning training | not published | not published — see `docs/demos/robot-il.md`, "Numbers kept internal" |
+| robot-rl | Isaac Sim 6.2 PhysX on the GPU (4096 environments) + PPO (rsl_rl), run by `pipelines/robot-rl/run_gpu.py`; export is CPU | not published | not published — see `docs/demos/robot-rl.md`, "Numbers kept internal" |
 | paper-to-excel | PP-OCRv5 (CPU) | 23–38 s | 0 |
 
 Pipelines whose model runs in a child process report their own peak through `Result.peak_vram_mb`.

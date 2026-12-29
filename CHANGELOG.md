@@ -4,6 +4,11 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ## Unreleased
 
+### 2026-12-29 — Learning by trial and error (demo 12), on `dev`
+
+- `robot-rl`: a Franka arm learns to grasp and lift a cube with PPO on 4096 GPU-simulated environments in Isaac Sim; seven training stages replay as a grid of 16 arms or a single arm, tied to the learning curve (final policy 98/100, 992/1000 on a stress set; a failure is shown).
+- GPU PhysX works without a reboot through the staged driver libraries.
+
 ### 2026-12-29 — Learning from demonstrations (demo 13), on `dev`
 
 - `robot-il`: 230 demonstrations collected in Isaac Sim from a scripted expert, an image-based behaviour-cloning policy trained locally for 10/25/50/100/200 demonstrations, each evaluated on the same 50 unseen scenes (16 % → 98 %); every test episode is replayable in 3D.

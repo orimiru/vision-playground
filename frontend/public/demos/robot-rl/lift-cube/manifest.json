@@ -1,0 +1,1219 @@
+{
+ "schemaVersion": 1,
+ "demoId": "robot-rl",
+ "sampleId": "lift-cube",
+ "title": {
+  "ja": "立方体をつかんで目標まで持ち上げる",
+  "en": "Grasp a cube and lift it to the target"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Simulated task authored for this demo (a cube and a table as primitives defined in pipelines/robot-rl); robot arm from the franka_description URDF.",
+  "license": "CC0 1.0 (task, recordings); robot meshes Apache-2.0",
+  "url": "https://github.com/frankarobotics/franka_description",
+  "author": "Franka Robotics GmbH (robot description)",
+  "licenseUrl": "https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE"
+ },
+ "models": [
+  {
+   "name": "Lift-cube policy (MLP 35→256→128→64→8), trained for this demo",
+   "role": "learned control policy: observations → joint position targets; trained with PPO (rsl_rl 6.1.0, BSD-3-Clause)",
+   "revision": "trained locally, seed 1 — see docs/demos/robot-rl.md",
+   "license": "CC0 1.0 (own weights; not published as a file)",
+   "url": "https://github.com/leggedrobotics/rsl_rl"
+  },
+  {
+   "name": "NVIDIA Isaac Sim (PhysX rigid-body and articulation physics on the GPU)",
+   "role": "simulator the policy was trained and tested in — not a learned model",
+   "revision": "6.2.0.0 (pip, pypi.nvidia.com)",
+   "license": "NVIDIA Software License Agreement + Product Specific Terms for NVIDIA AI Products (code on GitHub: Apache-2.0)",
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/"
+  }
+ ],
+ "generation": {
+  "pipeline": "robot-rl",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-29T05:59:05+00:00",
+  "configHash": "7f4ac1000c537d52",
+  "dataKind": "model-output",
+  "device": "cpu",
+  "durationSec": 4.49
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "notes": {
+   "world": "Right-handed, metres, z up. Origin at the robot base on the table top; x forward (away from the robot), y to the robot's left.",
+   "recording": "recording.i16 is [stage, episode, frame, channel] int16, C order. Multiply by data.recording.scales[channel]: channels 0–6 arm joint angles (rad), 7–8 finger positions (m), 9–11 cube centre x y z (m), 12–15 cube orientation as a unit quaternion x y z w (three.js order). Frames are 1/fps apart, starting at the reset state.",
+   "kinematics": "data.kinematics.links lists the drawn links, parents first. A link's frame = parent frame × (position, quaternion x y z w) × joint motion (revolute: rotation about `axis` by the channel value; prismatic: translation along `axis`). robot.glb / robot-lite.glb have one node per link, mesh in the link frame.",
+   "stages": "data.stages[i] is a saved policy after `iteration` PPO updates; successes/episodes count all test episodes, shownSuccess the published ones (data.episodes order). The published episodes are the first of the test set in order.",
+   "stress": "data.stress: the final policy alone on further random starts (other than the test episodes). data.failure / failure.i16: the first failed episode found — among the test episodes if any failed, otherwise in the stress test; null when none failed.",
+   "success": "An episode succeeds when the cube centre stays within task.successRadius of the target for the whole last task.successHoldSeconds.",
+   "curve": "data.curve.successRate is measured on the test episodes at every saved policy; the x axis is PPO updates (iterations) or environment steps (iterations × parallel environments × steps per update).",
+   "timing": "training.simulatedHours is time inside the simulation (environment steps × 0.02 s), not time on a clock. Simulator runtime, simulation speed and simulator memory use are intentionally not published."
+  }
+ },
+ "assets": {
+  "recording": {
+   "path": "recording.i16",
+   "kind": "binary",
+   "dtype": "int16",
+   "shape": [
+    7,
+    16,
+    126,
+    16
+   ],
+   "description": "[stage, episode, frame, channel] int16; value × data.recording.scales[channel] = joint position (rad; fingers m), then cube x y z (m) and quaternion x y z w",
+   "bytes": 451584
+  },
+  "failure": {
+   "path": "failure.i16",
+   "kind": "binary",
+   "dtype": "int16",
+   "shape": [
+    126,
+    16
+   ],
+   "description": "[frame, channel] int16, same channels and scales as recording.i16: one episode the final policy failed",
+   "bytes": 4032
+  },
+  "robot": {
+   "path": "robot.glb",
+   "kind": "model3d",
+   "description": "Robot arm meshes, one node per link, link frames (z up, metres), vertex colours",
+   "bytes": 1245492
+  },
+  "robotLite": {
+   "path": "robot-lite.glb",
+   "kind": "model3d",
+   "description": "The same meshes with fewer triangles, for showing 16 arms at once",
+   "bytes": 179548
+  },
+  "robotLicense": {
+   "path": "robot-license.txt",
+   "kind": "binary",
+   "description": "Licence, NOTICE and change statement for robot.glb and robot-lite.glb",
+   "bytes": 14021
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 5832
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 for the recordings and numbers; robot.glb and robot-lite.glb are reduced copies of Franka Robotics' meshes under Apache-2.0 (see data.robot)",
+  "notes": "Robot meshes: Franka Research 3 with Franka Hand (franka_description), https://github.com/frankarobotics/franka_description at commit 7aeeddc449edf8d62b594f9e36a81da53e7796f9, Apache-2.0. Copyright 2023 Franka Robotics GmbH. Licensed under the Apache License, Version 2.0. Meshes were reduced in triangle count and converted to glTF for this site. The cube and table are primitives authored for this demo. No NVIDIA asset is used or shown. PPO implementation: rsl_rl (BSD-3-Clause); reward design after Isaac Lab's lift task (BSD-3-Clause), re-implemented."
+ },
+ "data": {
+  "version": 1,
+  "robot": {
+   "name": "Franka Research 3 with Franka Hand (franka_description)",
+   "url": "https://github.com/frankarobotics/franka_description",
+   "commit": "7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE",
+   "notice": "Copyright 2023 Franka Robotics GmbH. Licensed under the Apache License, Version 2.0. Meshes were reduced in triangle count and converted to glTF for this site."
+  },
+  "simulator": {
+   "name": "NVIDIA Isaac Sim 6.2.0.0",
+   "physics": "PhysX rigid-body and articulation simulation, TGS solver, GPU",
+   "physicsHz": 100,
+   "policyHz": 50,
+   "selfCollisions": true
+  },
+  "task": {
+   "cubeSize": 0.05,
+   "successRadius": 0.05,
+   "successHoldSeconds": 0.5,
+   "episodeSeconds": 5.0,
+   "table": {
+    "center": [
+     0.45,
+     0.0,
+     -0.02
+    ],
+    "size": [
+     1.3,
+     1.3,
+     0.04
+    ]
+   },
+   "cubeStart": {
+    "x": [
+     0.4,
+     0.6
+    ],
+    "y": [
+     -0.25,
+     0.25
+    ]
+   },
+   "targetRange": {
+    "x": [
+     0.4,
+     0.6
+    ],
+    "y": [
+     -0.25,
+     0.25
+    ],
+    "z": [
+     0.25,
+     0.5
+    ]
+   },
+   "rewardWeights": {
+    "reach": 1.0,
+    "lift": 15.0,
+    "goal": 16.0,
+    "goalFine": 5.0,
+    "actionRate": -0.0001,
+    "jointVel": -0.0001
+   },
+   "penaltyCurriculum": {
+    "afterPolicySteps": 10000,
+    "weight": -0.1
+   }
+  },
+  "kinematics": {
+   "links": [
+    {
+     "name": "fr3_link0",
+     "parent": null,
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "type": "fixed",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": null
+    },
+    {
+     "name": "fr3_link1",
+     "parent": "fr3_link0",
+     "position": [
+      0.0,
+      0.0,
+      0.333
+     ],
+     "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": 0
+    },
+    {
+     "name": "fr3_link2",
+     "parent": "fr3_link1",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quaternion": [
+      -0.7071067811865476,
+      0.0,
+      0.0,
+      0.7071067811865475
+     ],
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": 1
+    },
+    {
+     "name": "fr3_link3",
+     "parent": "fr3_link2",
+     "position": [
+      0.0,
+      -0.316,
+      0.0
+     ],
+     "quaternion": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      0.7071067811865475
+     ],
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": 2
+    },
+    {
+     "name": "fr3_link4",
+     "parent": "fr3_link3",
+     "position": [
+      0.0825,
+      0.0,
+      0.0
+     ],
+     "quaternion": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      0.7071067811865475
+     ],
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": 3
+    },
+    {
+     "name": "fr3_link5",
+     "parent": "fr3_link4",
+     "position": [
+      -0.0825,
+      0.384,
+      0.0
+     ],
+     "quaternion": [
+      -0.7071067811865476,
+      0.0,
+      0.0,
+      0.7071067811865475
+     ],
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": 4
+    },
+    {
+     "name": "fr3_link6",
+     "parent": "fr3_link5",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quaternion": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      0.7071067811865475
+     ],
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": 5
+    },
+    {
+     "name": "fr3_link7",
+     "parent": "fr3_link6",
+     "position": [
+      0.088,
+      0.0,
+      0.0
+     ],
+     "quaternion": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      0.7071067811865475
+     ],
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": 6
+    },
+    {
+     "name": "fr3_hand",
+     "parent": "fr3_link7",
+     "position": [
+      0.0,
+      0.0,
+      0.107
+     ],
+     "quaternion": [
+      0.0,
+      0.0,
+      -0.3826834323650897,
+      0.9238795325112867
+     ],
+     "type": "fixed",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "channel": null
+    },
+    {
+     "name": "fr3_leftfinger",
+     "parent": "fr3_hand",
+     "position": [
+      0.0,
+      0.0,
+      0.0584
+     ],
+     "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "type": "prismatic",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "channel": 7
+    },
+    {
+     "name": "fr3_rightfinger",
+     "parent": "fr3_hand",
+     "position": [
+      0.0,
+      0.0,
+      0.0584
+     ],
+     "quaternion": [
+      0.0,
+      0.0,
+      1.0,
+      6.123233995736766e-17
+     ],
+     "type": "prismatic",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "channel": 8
+    }
+   ]
+  },
+  "recording": {
+   "fps": 25.0,
+   "frameCount": 126,
+   "channels": 16,
+   "scales": [
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002,
+    2e-06,
+    2e-06,
+    0.0001,
+    0.0001,
+    0.0001,
+    3.051850947599719e-05,
+    3.051850947599719e-05,
+    3.051850947599719e-05,
+    3.051850947599719e-05
+   ],
+   "cubeChannel": 9,
+   "jointChannels": [
+    "fr3_joint1",
+    "fr3_joint2",
+    "fr3_joint3",
+    "fr3_joint4",
+    "fr3_joint5",
+    "fr3_joint6",
+    "fr3_joint7",
+    "fr3_finger_joint1",
+    "fr3_finger_joint2"
+   ]
+  },
+  "stages": [
+   {
+    "iteration": 0,
+    "envSteps": 0,
+    "successes": 0,
+    "episodes": 100,
+    "medianFinalDistanceCm": 39.38,
+    "shownSuccess": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "shownFinalDistanceCm": [
+     27.48,
+     48.99,
+     39.45,
+     44.93,
+     62.54,
+     39.75,
+     43.92,
+     58.08,
+     49.52,
+     36.06,
+     52.76,
+     26.27,
+     59.44,
+     24.97,
+     34.85,
+     35.11
+    ]
+   },
+   {
+    "iteration": 50,
+    "envSteps": 4915200,
+    "successes": 0,
+    "episodes": 100,
+    "medianFinalDistanceCm": 40.36,
+    "shownSuccess": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "shownFinalDistanceCm": [
+     32.71,
+     49.14,
+     42.41,
+     44.88,
+     70.79,
+     41.41,
+     49.85,
+     58.43,
+     49.17,
+     36.87,
+     62.98,
+     27.19,
+     64.13,
+     25.02,
+     35.81,
+     34.36
+    ]
+   },
+   {
+    "iteration": 200,
+    "envSteps": 19660800,
+    "successes": 18,
+    "episodes": 100,
+    "medianFinalDistanceCm": 7.16,
+    "shownSuccess": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "shownFinalDistanceCm": [
+     5.86,
+     8.84,
+     8.07,
+     6.11,
+     8.29,
+     6.83,
+     6.42,
+     8.09,
+     7.79,
+     4.68,
+     9.32,
+     12.68,
+     10.08,
+     8.13,
+     9.89,
+     5.78
+    ]
+   },
+   {
+    "iteration": 250,
+    "envSteps": 24576000,
+    "successes": 42,
+    "episodes": 100,
+    "medianFinalDistanceCm": 5.55,
+    "shownSuccess": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "shownFinalDistanceCm": [
+     4.7,
+     3.34,
+     7.19,
+     3.82,
+     7.15,
+     5.65,
+     5.63,
+     4.49,
+     2.6,
+     2.84,
+     8.3,
+     10.07,
+     6.29,
+     5.38,
+     6.4,
+     5.43
+    ]
+   },
+   {
+    "iteration": 300,
+    "envSteps": 29491200,
+    "successes": 50,
+    "episodes": 100,
+    "medianFinalDistanceCm": 4.6,
+    "shownSuccess": [
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "shownFinalDistanceCm": [
+     4.93,
+     3.52,
+     7.13,
+     3.37,
+     5.53,
+     6.66,
+     6.02,
+     3.38,
+     2.25,
+     3.55,
+     4.72,
+     8.71,
+     6.64,
+     4.74,
+     7.4,
+     6.71
+    ]
+   },
+   {
+    "iteration": 400,
+    "envSteps": 39321600,
+    "successes": 74,
+    "episodes": 100,
+    "medianFinalDistanceCm": 3.03,
+    "shownSuccess": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ],
+    "shownFinalDistanceCm": [
+     4.41,
+     2.46,
+     4.27,
+     2.72,
+     3.92,
+     5.12,
+     5.52,
+     2.57,
+     2.99,
+     1.66,
+     1.64,
+     3.59,
+     4.71,
+     1.77,
+     3.63,
+     3.67
+    ]
+   },
+   {
+    "iteration": 1500,
+    "envSteps": 147456000,
+    "successes": 98,
+    "episodes": 100,
+    "medianFinalDistanceCm": 0.29,
+    "shownSuccess": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "shownFinalDistanceCm": [
+     0.24,
+     0.56,
+     92.19,
+     0.47,
+     0.43,
+     0.21,
+     0.3,
+     0.39,
+     0.59,
+     0.25,
+     0.14,
+     0.68,
+     0.29,
+     0.46,
+     0.57,
+     0.27
+    ]
+   }
+  ],
+  "episodes": [
+   {
+    "evalIndex": 0,
+    "cubeStart": [
+     0.4982048750889472,
+     -0.18603249930846255,
+     0.025
+    ],
+    "target": [
+     0.4713691424787687,
+     -0.14570506263517252,
+     0.2955294279323937
+    ]
+   },
+   {
+    "evalIndex": 1,
+    "cubeStart": [
+     0.5822563338278787,
+     0.09159761686261664,
+     0.025
+    ],
+    "target": [
+     0.5738396517754705,
+     -0.03974110148469456,
+     0.49688639915363947
+    ]
+   },
+   {
+    "evalIndex": 2,
+    "cubeStart": [
+     0.5816425318697527,
+     -0.21827038116859793,
+     0.025
+    ],
+    "target": [
+     0.44281675969625195,
+     0.04879707181889986,
+     0.2799930307451796
+    ]
+   },
+   {
+    "evalIndex": 3,
+    "cubeStart": [
+     0.47992718967028947,
+     0.003603564816916316,
+     0.025
+    ],
+    "target": [
+     0.5572358407384621,
+     -0.04534526686051532,
+     0.4649109861978053
+    ]
+   },
+   {
+    "evalIndex": 4,
+    "cubeStart": [
+     0.4043341603183064,
+     0.22520276370893383,
+     0.025
+    ],
+    "target": [
+     0.41981944162403895,
+     -0.23254119939739726,
+     0.4508607500119063
+    ]
+   },
+   {
+    "evalIndex": 5,
+    "cubeStart": [
+     0.5676149990410961,
+     0.04133834182883078,
+     0.025
+    ],
+    "target": [
+     0.4686014271688886,
+     -0.06781266936844038,
+     0.39417486824522574
+    ]
+   },
+   {
+    "evalIndex": 6,
+    "cubeStart": [
+     0.5080667628579217,
+     -0.21797315351683177,
+     0.025
+    ],
+    "target": [
+     0.462816794704055,
+     0.011743181585981977,
+     0.39659806731574665
+    ]
+   },
+   {
+    "evalIndex": 7,
+    "cubeStart": [
+     0.5809934500412594,
+     -0.16504666769592208,
+     0.025
+    ],
+    "target": [
+     0.5367376626592392,
+     0.18919547808894743,
+     0.4830922623345326
+    ]
+   },
+   {
+    "evalIndex": 8,
+    "cubeStart": [
+     0.486596730256667,
+     0.0803422922599602,
+     0.025
+    ],
+    "target": [
+     0.5393007193390427,
+     -0.06395351727583404,
+     0.4957827244055927
+    ]
+   },
+   {
+    "evalIndex": 9,
+    "cubeStart": [
+     0.5563477688630105,
+     -0.17535994411340883,
+     0.025
+    ],
+    "target": [
+     0.5611575985772641,
+     -0.110581889226333,
+     0.3796797615916717
+    ]
+   },
+   {
+    "evalIndex": 10,
+    "cubeStart": [
+     0.40912133109938953,
+     -0.2148665986931672,
+     0.025
+    ],
+    "target": [
+     0.595038339245622,
+     0.14989735076613692,
+     0.35781990877334696
+    ]
+   },
+   {
+    "evalIndex": 11,
+    "cubeStart": [
+     0.4125972699789542,
+     -0.18337207504453235,
+     0.025
+    ],
+    "target": [
+     0.40101791328365016,
+     -0.0548866890631603,
+     0.25383436515106994
+    ]
+   },
+   {
+    "evalIndex": 12,
+    "cubeStart": [
+     0.4869028857298023,
+     -0.2169694816564443,
+     0.025
+    ],
+    "target": [
+     0.41909367077576737,
+     0.15775110965109096,
+     0.48143948345017107
+    ]
+   },
+   {
+    "evalIndex": 13,
+    "cubeStart": [
+     0.5829798723997678,
+     -0.039908074877176625,
+     0.025
+    ],
+    "target": [
+     0.5708788825470619,
+     0.01549883760961146,
+     0.2681825223964367
+    ]
+   },
+   {
+    "evalIndex": 14,
+    "cubeStart": [
+     0.5716721127810406,
+     -0.03695074331655074,
+     0.025
+    ],
+    "target": [
+     0.4121699073424958,
+     0.16454073473761704,
+     0.26033216500595563
+    ]
+   },
+   {
+    "evalIndex": 15,
+    "cubeStart": [
+     0.40344220535309155,
+     0.11539353736746522,
+     0.025
+    ],
+    "target": [
+     0.4648010246279602,
+     -0.05515493673519439,
+     0.3257144427506195
+    ]
+   }
+  ],
+  "grid": 16,
+  "failure": {
+   "from": "test",
+   "target": [
+    0.44281675969625195,
+    0.04879707181889986,
+    0.2799930307451796
+   ],
+   "finalDistanceCm": 92.19,
+   "closestDistanceCm": 21.0
+  },
+  "stress": {
+   "episodes": 1000,
+   "successes": 992,
+   "medianFinalDistanceCm": 0.28
+  },
+  "curve": {
+   "iteration": [
+    0,
+    25,
+    50,
+    75,
+    100,
+    125,
+    150,
+    175,
+    200,
+    225,
+    250,
+    275,
+    300,
+    325,
+    350,
+    375,
+    400,
+    425,
+    450,
+    475,
+    500,
+    525,
+    550,
+    575,
+    600,
+    625,
+    650,
+    675,
+    700,
+    725,
+    750,
+    775,
+    800,
+    825,
+    850,
+    875,
+    900,
+    925,
+    950,
+    975,
+    1000,
+    1025,
+    1050,
+    1075,
+    1100,
+    1125,
+    1150,
+    1175,
+    1200,
+    1225,
+    1250,
+    1275,
+    1300,
+    1325,
+    1350,
+    1375,
+    1400,
+    1425,
+    1450,
+    1475,
+    1500
+   ],
+   "envSteps": [
+    0,
+    2457600,
+    4915200,
+    7372800,
+    9830400,
+    12288000,
+    14745600,
+    17203200,
+    19660800,
+    22118400,
+    24576000,
+    27033600,
+    29491200,
+    31948800,
+    34406400,
+    36864000,
+    39321600,
+    41779200,
+    44236800,
+    46694400,
+    49152000,
+    51609600,
+    54067200,
+    56524800,
+    58982400,
+    61440000,
+    63897600,
+    66355200,
+    68812800,
+    71270400,
+    73728000,
+    76185600,
+    78643200,
+    81100800,
+    83558400,
+    86016000,
+    88473600,
+    90931200,
+    93388800,
+    95846400,
+    98304000,
+    100761600,
+    103219200,
+    105676800,
+    108134400,
+    110592000,
+    113049600,
+    115507200,
+    117964800,
+    120422400,
+    122880000,
+    125337600,
+    127795200,
+    130252800,
+    132710400,
+    135168000,
+    137625600,
+    140083200,
+    142540800,
+    144998400,
+    147456000
+   ],
+   "successRate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.11,
+    0.13,
+    0.18,
+    0.26,
+    0.42,
+    0.46,
+    0.5,
+    0.76,
+    0.5,
+    0.55,
+    0.74,
+    0.98,
+    0.97,
+    0.96,
+    1.0,
+    0.98,
+    0.99,
+    1.0,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    1.0,
+    0.98,
+    0.99,
+    0.97,
+    0.99,
+    1.0,
+    0.98,
+    0.99,
+    1.0,
+    0.99,
+    0.98,
+    1.0,
+    1.0,
+    1.0,
+    0.98,
+    0.99,
+    1.0,
+    1.0,
+    0.99,
+    1.0,
+    0.99,
+    0.99,
+    1.0,
+    0.99,
+    1.0,
+    0.99,
+    1.0,
+    1.0,
+    0.98,
+    1.0,
+    1.0,
+    0.98
+   ]
+  },
+  "training": {
+   "algorithm": "PPO (Proximal Policy Optimization)",
+   "library": "rsl_rl 6.1.0 (BSD-3-Clause)",
+   "parallelEnvs": 4096,
+   "stepsPerIteration": 98304,
+   "iterations": 1500,
+   "totalEnvSteps": 147456000,
+   "simulatedHours": 819.2,
+   "network": "MLP 35→256→128→64→8, ELU",
+   "parameters": 50896,
+   "observations": 35,
+   "actions": 8,
+   "seed": 1,
+   "hyperparameters": {
+    "class_name": "rsl_rl.algorithms.PPO",
+    "num_learning_epochs": 5,
+    "num_mini_batches": 4,
+    "clip_param": 0.2,
+    "gamma": 0.98,
+    "lam": 0.95,
+    "value_loss_coef": 1.0,
+    "entropy_coef": 0.006,
+    "learning_rate": 0.0001,
+    "max_grad_norm": 1.0,
+    "use_clipped_value_loss": true,
+    "schedule": "adaptive",
+    "desired_kl": 0.01,
+    "num_steps_per_env": 24
+   },
+   "finalCheckpointSha256": "7ea6f5d9b7f61dc02611c91cb7469402582dc99d9e6eac37e608d82acd050b1b"
+  },
+  "evaluation": {
+   "episodes": 100,
+   "successes": 98,
+   "medianFinalDistanceCm": 0.29,
+   "protocol": "every saved policy, deterministic actions (no exploration noise), the same randomly drawn starts and targets (fixed seed)"
+  }
+ }
+}

@@ -107,3 +107,21 @@ With four parallel Kit workers, three sat at high CPU after "app ready" and neve
 episode (cause not found). Run one Isaac worker at a time (`WORKERS = 1` in
 `pipelines/robot-il/job.py`). The first Kit start of a fresh venv also takes minutes
 (shader cache); later starts are fast.
+
+## Isaac Sim: GPU PhysX with many cloned environments is far slower than expected
+
+Cause: every step copies each body's pose to Fabric/USD. When nothing is rendered, pass
+the Kit arguments listed in `pipelines/robot-rl/sim_worker.py` (`--/physics/updateToUsd=false`
+and the related `fabricUpdate…` switches).
+
+## Isaac Sim: cloned fixed-base arms all sit at environment 0; joints become NaN
+
+The URDF's fixed base joint is not shifted per clone. Clone with all environments
+co-located and separated by environment id (`replicate_physics=True, enable_env_ids=True`),
+as `pipelines/robot-rl/sim_worker.py` does.
+
+## `make infer DEMO=robot-rl` reports "blocked: missing input …/eval.npz"
+
+Intended: this pipeline only exports. Run `pipelines/robot-rl/run_gpu.py train`, then
+`evaluate`, then `stress` first (each takes the GPU lock; training resumes from its
+latest checkpoint).

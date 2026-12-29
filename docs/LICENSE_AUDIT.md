@@ -30,6 +30,8 @@ the licence statement was read at the source named in the registry on the date g
 | empty-room photos (3) | photos, partly AI-inpainted | CC0 1.0 | allowed | allowed (inpainted regions labelled as AI-generated) | 2026-12-28, Commons API per exact file |
 | franka_description meshes → `robot.glb` | 3D meshes shipped to visitors (reduced) | Apache-2.0 | allowed | allowed with licence, NOTICE and change statement (shipped in every scene folder) | 2026-12-29, repo LICENSE, NOTICE and `.dae` headers at the pinned commit |
 | NVIDIA Isaac Sim 6.2.0.0 | simulator (recordings and renders of our own scene published) | NVIDIA Software License Agreement + product terms | allowed | no NVIDIA asset and no performance data about the software is published | 2026-12-29, licensing pages read by keyword search, **not in full**; no clause on output ownership was found |
+| rsl_rl 6.1.0 (`rsl-rl-lib`) | PPO library used offline for training (robot-rl) | BSD-3-Clause | allowed | not redistributed | 2026-12-29, PyPI metadata |
+| Isaac Lab "lift" task design (reward terms, PPO settings) | re-implemented from the published task definition for robot-rl; no code copied, Isaac Lab not installed | BSD-3-Clause (source) | allowed | n/a | 2026-12-29, SPDX headers on the docs site only |
 | robot-il policy and recordings | own code and weights (no pretrained backbone, no third-party dataset); RTX-rendered camera frames of own primitives + the Apache-licensed robot | own work / CC0 | allowed | allowed (same reading of the NVIDIA terms as pick-and-place) | 2026-12-29 |
 
 Remaining demos: added as they land.
@@ -53,6 +55,7 @@ Remaining demos: added as they land.
 - **find-anything `work-desk`**: licence is fine (PD-self) but the photo shows a private individual's home desk and the Commons title names them. Recommended: replace with the owner's own desk photo before publishing (TASKS P1-08). Small product logos are visible in the other samples.
 - **empty-room**: SDXL's Open RAIL++-M licence carries use restrictions that follow the model; labelled empty-room estimates were judged to be outside them, but this is not legal advice. The `office` photo shows printed crate labels and a wall sign; the `bedroom` CC0 status rests on the Commons record (the Flickr page was not opened).
 - **pick-and-place / Isaac Sim**: the owner accepted NVIDIA's terms on 2026-12-29. The agreements were not read in full by the tooling. Published: joint recordings, RTX-rendered camera images of our own scene (Apache-licensed robot + own primitives), simulated time and our own code's timings. Kept internal: Isaac runtime and memory (benchmark clause). The owner should confirm this reading.
+- **robot-rl / robot-il**: both publish counts of training steps and "time inside the simulation" (robot-rl: ≈ 819 simulated hours), never wall-clock time, speed or memory. This was judged to describe the experiment, not the performance of NVIDIA software; the owner should confirm that reading of the benchmark clause.
 - **Repository code licence**: not chosen yet.
 - **Third-party npm/PyPI packages**: permissive licences expected (MIT/Apache/BSD); a
   full dependency licence report has not been generated yet (TASKS).

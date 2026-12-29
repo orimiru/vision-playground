@@ -1,0 +1,295 @@
+{
+ "links": [
+  {
+   "name": "fr3_link0",
+   "parent": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "type": "fixed",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": null
+  },
+  {
+   "name": "fr3_link1",
+   "parent": "fr3_link0",
+   "position": [
+    0.0,
+    0.0,
+    0.333
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": 0
+  },
+  {
+   "name": "fr3_link2",
+   "parent": "fr3_link1",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    -0.707106772,
+    0.0,
+    0.0,
+    0.707106791
+   ],
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": 1
+  },
+  {
+   "name": "fr3_link3",
+   "parent": "fr3_link2",
+   "position": [
+    0.0,
+    -0.316,
+    0.0
+   ],
+   "quaternion": [
+    0.707106772,
+    0.0,
+    0.0,
+    0.707106791
+   ],
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": 2
+  },
+  {
+   "name": "fr3_link4",
+   "parent": "fr3_link3",
+   "position": [
+    0.0825,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    0.707106772,
+    0.0,
+    0.0,
+    0.707106791
+   ],
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": 3
+  },
+  {
+   "name": "fr3_link5",
+   "parent": "fr3_link4",
+   "position": [
+    -0.0825,
+    0.384,
+    0.0
+   ],
+   "quaternion": [
+    -0.707106772,
+    0.0,
+    0.0,
+    0.707106791
+   ],
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": 4
+  },
+  {
+   "name": "fr3_link6",
+   "parent": "fr3_link5",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    0.707106772,
+    0.0,
+    0.0,
+    0.707106791
+   ],
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": 5
+  },
+  {
+   "name": "fr3_link7",
+   "parent": "fr3_link6",
+   "position": [
+    0.088,
+    0.0,
+    0.0
+   ],
+   "quaternion": [
+    0.707106772,
+    0.0,
+    0.0,
+    0.707106791
+   ],
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": 6
+  },
+  {
+   "name": "fr3_hand",
+   "parent": "fr3_link7",
+   "position": [
+    0.0,
+    0.0,
+    0.107
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    -0.382683449,
+    0.923879526
+   ],
+   "type": "fixed",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "channel": null
+  },
+  {
+   "name": "fr3_leftfinger",
+   "parent": "fr3_hand",
+   "position": [
+    0.0,
+    0.0,
+    0.0584
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "type": "prismatic",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "channel": 7
+  },
+  {
+   "name": "fr3_rightfinger",
+   "parent": "fr3_hand",
+   "position": [
+    0.0,
+    0.0,
+    0.0584
+   ],
+   "quaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "type": "prismatic",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "channel": 8
+  }
+ ],
+ "joints": [
+  0.3,
+  -0.5,
+  0.2,
+  -2.1,
+  0.4,
+  1.9,
+  0.7,
+  0.03,
+  0.025
+ ],
+ "expected": {
+  "fr3_link4": [
+   -0.081787,
+   -0.008143,
+   0.64908,
+   0.339179,
+   0.580805,
+   -0.396957,
+   0.624539
+  ],
+  "fr3_hand": [
+   0.351694,
+   0.246745,
+   0.642947,
+   -0.947748,
+   -0.24267,
+   -0.112308,
+   0.173989
+  ],
+  "fr3_leftfinger": [
+   0.374167,
+   0.244538,
+   0.581297,
+   -0.947748,
+   -0.24267,
+   -0.112308,
+   0.173989
+  ],
+  "fr3_rightfinger": [
+   0.346718,
+   0.289731,
+   0.596438,
+   -0.947748,
+   -0.24267,
+   -0.112308,
+   0.173989
+  ]
+ }
+}

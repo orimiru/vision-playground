@@ -1,0 +1,127 @@
+{
+  "title": "Robot RL",
+  "tagline": "Watch a robot arm learn to grasp and lift by trial and error alone — no demonstrations — and compare it at each stage of training.",
+  "howToUse": [
+    "You start with 16 trained robots. Each must grasp the orange cube and bring it to the light-blue sphere (the target).",
+    "Tap the learning curve, or the buttons under it, to switch to the robot midway through training or before any training. The same 16 layouts are used at every stage.",
+    "Switch to “1 robot” for a close look; ‹ › change the layout.",
+    "Drag the 3D view to rotate it; use two fingers to zoom and pan.",
+    "If “Show a failure” is offered, it plays an episode the trained robot still got wrong."
+  ],
+  "howItWorks": [
+    {
+      "title": "Define the task (by a human)",
+      "body": "A 5 cm cube lies somewhere on the table and a target point floats above it. Within 5 seconds the arm must grasp the cube, carry it to the target and hold it there. Cube and target positions are random every time."
+    },
+    {
+      "title": "Define the score (by a human)",
+      "body": "More points (reward) when the hand is near the cube, when the cube is off the table, and when the cube is near the target; points are taken away for jerky motion. How to do it is never shown."
+    },
+    {
+      "title": "Many robots practise at once",
+      "body": "Inside NVIDIA Isaac Sim's physics simulation, thousands of copies of the same robot move at the same time. At first they only move at random."
+    },
+    {
+      "title": "Strengthen what scored well (reinforcement learning)",
+      "body": "A small neural network (the policy) drives the robot: joint angles and the cube's position go in, the next joint targets come out. The network is updated little by little so that motions that happened to score well become more likely (the PPO method)."
+    },
+    {
+      "title": "Test under fixed conditions",
+      "body": "Policies saved during training were each tested on the same 100 layouts and the successes counted. The curve's vertical axis is that success rate; the horizontal axis is the number of policy updates."
+    },
+    {
+      "title": "Replay in the browser",
+      "body": "The joint angles and cube poses of those tests were recorded, and your device draws them in 3D. Nothing is being simulated, and no AI is running, right now."
+    }
+  ],
+  "useCases": [
+    {
+      "industry": "Manufacturing and assembly",
+      "body": "Contact-rich work such as press-fitting or inserting connectors, where fine adjustment is hard to program step by step — a way to study letting the robot practise in simulation."
+    },
+    {
+      "industry": "Logistics and picking",
+      "body": "Grasping items whose position and orientation differ every time: reproduce the variation in simulation and learn a motion that copes with it."
+    },
+    {
+      "industry": "Before a line is built",
+      "body": "Develop a motion in simulation before the hardware arrives and check its success rate in numbers, as preparation that shortens tuning on the real machine."
+    },
+    {
+      "industry": "Prototyping a new task",
+      "body": "If “what counts as success” can be written as a score, candidate motions can be searched automatically. Suited to judging feasibility on a small task first."
+    }
+  ],
+  "tech": [
+    "Task: Franka Research 3 (7 axes) with a parallel gripper lifts a 5 cm cube to a target position and holds it. 5-second episodes; the policy outputs joint position targets 50 times per second (7 joints + gripper open/close = 8 dimensions).",
+    "Observation (35 dimensions): joint angles and velocities, cube position, target position, vector from the hand to the cube, previous action. No camera image is used (positions come straight from the simulator).",
+    "Reward: hand–cube distance, lifting, cube–target distance (coarse and fine), penalties on action change and joint speed. The weights are those of Isaac Lab's lift task (BSD-3-Clause), re-implemented for this demo.",
+    "Training: PPO (rsl_rl, BSD-3-Clause). Policy and value function are each a 3-layer fully connected network (256, 128, 64). Learning rate 1e-4 (adapted from the KL divergence), discount 0.98, GAE 0.95.",
+    "Simulator: PhysX in NVIDIA Isaac Sim 6.2 (rigid-body and articulation simulation on the GPU, 100 Hz), run in advance on one RTX 5080 in the development PC. Nothing was rendered.",
+    "Robot: the public franka_description model (Apache-2.0) imported from URDF. Cube and table are simple shapes authored for this demo; no NVIDIA 3D asset is used.",
+    "Evaluation: every saved policy, without exploration noise, on the same 100 initial layouts. Success = the cube's centre stays within 5 cm of the target for the whole last 0.5 s.",
+    "Display: joint angles and cube pose recorded at 25 frames per second in 16 bits. The browser (Three.js) computes each link's position by forward kinematics and draws it."
+  ],
+  "limits": [
+    "No real robot was used; these are results inside a simulation only. Running on hardware needs further work to bridge the differences in sensing error, friction and delays (sim-to-real measures, safety measures).",
+    "The cube and target positions are given exactly by the simulator. In reality they would have to be measured, for example with a camera, and that error would be added.",
+    "What was learned is only “lift a cube of this size within this area”. Objects of another shape or weight, or outside the area, are not handled.",
+    "The score (reward), the observations and the training settings were designed by a human. The AI did not understand the task by itself.",
+    "The success rate comes from 100 test episodes. Training again with another random seed or other settings gives different results; what is shown is the result of one training run.",
+    "This is a replay recorded in advance. You cannot change the layout and try it here."
+  ],
+  "ui": {
+    "simNote": "Your browser is replaying a simulation that was run in advance in NVIDIA Isaac Sim. The robot is driven by an AI (a policy) trained with reinforcement learning — but this is not a real robot, and nothing is being computed right now.",
+    "learnedNote": "Learned: only how to move the robot (the policy network). Provided by a human: the task, the score (reward), the physics simulator and the training settings. During training {{envs}} copies moved at once and practised for about {{hours}} hours of time inside the simulation in total (not the time it actually took).",
+    "sceneLabel": "3D view of robot arms lifting a cube. Drag to rotate",
+    "loading3d": "Loading the 3D view…",
+    "noWebgl": "3D display (WebGL) is not available on this device or browser. Please try another browser.",
+    "contextLost": "The 3D view was interrupted (for example, the device ran low on memory).",
+    "reload3d": "Reload 3D",
+    "legend": "Orange = cube / light-blue sphere = target (turns green while the cube is inside) / after 5 seconds the floor shows the result: green = success, red = failure. The 16 arms are laid out side by side for viewing.",
+    "viewLabel": "Number of robots shown",
+    "viewMany": "{{n}} robots",
+    "viewOne": "1 robot",
+    "stageFirst": "Before training",
+    "stageLast": "After training",
+    "stageMid": "During training ({{n}} updates)",
+    "chipFirst": "Before",
+    "chipLast": "After",
+    "play": "Play",
+    "pause": "Pause",
+    "timeline": "Playback position",
+    "seconds": "{{t}} s",
+    "speed": "Playback speed",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view",
+    "prevEpisode": "Previous layout",
+    "nextEpisode": "Next layout",
+    "episodeText": "Test {{n}} of {{total}}",
+    "verdictOk": "Success",
+    "verdictFail": "Failure",
+    "episodeDistance": "Distance to the target at the end: {{cm}} cm",
+    "curveTitle": "Learning curve",
+    "curveHint": "Tap to switch",
+    "curveLabel": "Test success rate against the number of policy updates. Tap to switch to the robot at that stage",
+    "axisIterations": "Policy updates",
+    "axisSuccess": "Success rate",
+    "stagesLabel": "Training stage",
+    "curveNote": "Vertical axis: success rate on the same {{episodes}} test layouts. Stages marked with a circle can be replayed.",
+    "resultsTitle": "Test result: {{stage}}",
+    "statSuccess": "Successes",
+    "statGrid": "The {{n}} shown",
+    "statIterations": "Policy updated",
+    "unitIterations": "times",
+    "statPractice": "Motions practised",
+    "unitSteps": "steps",
+    "resultsNote": "Success = the cube stays within {{radius}} cm of the target for the whole last {{hold}} s. Median distance at the end: {{median}} cm. The arms shown are the first test episodes in order — not hand-picked good ones.",
+    "showFailure": "Show a failure",
+    "robotCredit": "Robot 3D model: {{name}} ({{license}}, Franka Robotics GmbH). Triangle count reduced for display.",
+    "stressNote": "The trained policy alone was also tested on {{episodes}} further layouts: {{successes}} / {{episodes}} succeeded.",
+    "failureFromStress": "The first failure found in the additional test",
+    "failureFromTest": "The first failure among the 100 test episodes",
+    "failureDistance": "Distance to the target at the end: {{cm}} cm (closest: {{closest}} cm)",
+    "failureBack": "Back to successes"
+  }
+}
