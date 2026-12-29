@@ -50,6 +50,7 @@ invalidate caches — bump `VERSION` if a shared change alters outputs.
 | find-anything | SAM 2.1 Hiera-L (fp32) → SigLIP 2 So400m (fp16) | 7–10 s | 3.8 GB |
 | empty-room | Grounding DINO + SAM 2.1 + LaMa (runner) → SDXL inpainting (child process) | 82–254 s (≈ 5.6 s per SDXL job, 8–28 jobs) | runner 3.3 GB; SDXL worker 9.3 GB allocated / 10.5 GB reserved |
 | pick-and-place | Isaac Sim 6.2 (PhysX on CPU, RTX rendering on the GPU; child process) | not published | not published — see `docs/demos/pick-and-place.md`, "Numbers kept internal" |
+| robot-il | Isaac Sim 6.2 (PhysX CPU + RTX camera; child process) → own PyTorch behaviour-cloning training | not published | not published — see `docs/demos/robot-il.md`, "Numbers kept internal" |
 | paper-to-excel | PP-OCRv5 (CPU) | 23–38 s | 0 |
 
 Pipelines whose model runs in a child process report their own peak through `Result.peak_vram_mb`.

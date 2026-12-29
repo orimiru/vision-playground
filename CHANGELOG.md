@@ -4,6 +4,11 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ## Unreleased
 
+### 2026-12-29 — Learning from demonstrations (demo 13), on `dev`
+
+- `robot-il`: 230 demonstrations collected in Isaac Sim from a scripted expert, an image-based behaviour-cloning policy trained locally for 10/25/50/100/200 demonstrations, each evaluated on the same 50 unseen scenes (16 % → 98 %); every test episode is replayable in 3D.
+- The `simulation` badge hint no longer says "not an AI model's output" (wrong for demos with a learned policy); each robot demo states what is learned.
+
 ### 2026-12-29 — Pick and Place (demo 11), on `dev`
 
 - Vision-guided pick and place simulated in NVIDIA Isaac Sim 6.2 (Franka arm, depth camera → point cloud → detection → grasp → sort into trays), replayed in the browser in 3D; three scenes, 20/20 objects placed correctly.

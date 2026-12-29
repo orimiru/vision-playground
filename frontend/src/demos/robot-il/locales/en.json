@@ -1,0 +1,92 @@
+{
+  "title": "Teach a Robot by Showing",
+  "tagline": "Show a robot arm some demonstrations and it learns to sort from camera images alone. See how the success rate changes with the number of demonstrations — replayed from recorded simulations.",
+  "howToUse": [
+    "Tap a point on the chart (a number of demonstrations) to switch to the AI trained on that many.",
+    "The 50 tiles below are 50 test scenes that were never used for training. Green ✓ = success, red ✕ = failure. Tap one to replay it.",
+    "A tile number is the same scene for every AI, so you can compare the 10-demonstration AI and the 200-demonstration AI on the same scene.",
+    "\"Demonstrations\" shows what the AI was shown; \"Scripted demonstrator\" shows the demonstrator solving the same test scenes.",
+    "Drag the 3D view with a finger or the mouse to rotate it; use two fingers to zoom and pan."
+  ],
+  "howItWorks": [
+    { "title": "Define the task", "body": "Pick up one block lying anywhere on the table at any angle, and put it in the left tray if it is red, in the right tray if it is blue." },
+    { "title": "Collect demonstrations", "body": "A demonstrator repeats the task while the camera images and the hand's motion are recorded. In this demo the demonstrator is not a person: it is a fixed, scripted routine that is told the block's exact position (standing in for a person teaching the robot by remote control)." },
+    { "title": "Learn to imitate (imitation learning)", "body": "A neural network learns the mapping \"when the image looks like this, move the hand there next\" from the demonstrations. Nobody programmed where the block is, nor the colour-to-tray rule." },
+    { "title": "Act while watching the camera", "body": "Ten times per second the trained AI looks only at the camera image (160×120 pixels) and its own hand position, and outputs how to move the hand over the next 1.2 seconds. It is never told where the block is." },
+    { "title": "Test on scenes it has not seen", "body": "On 50 layouts not used for training, the policy drives the arm inside a physics simulation, and we count how often the block ends in the right tray. The block is held by squeezing and friction, so a bad grasp fails." },
+    { "title": "Compare numbers of demonstrations", "body": "The same AI is trained from scratch on 10, 25, 50, 100 and 200 demonstrations and scored on the same 50 scenes. Everything else, including the amount of training, is identical." },
+    { "title": "Replay in the browser", "body": "Your device loads the recorded joint angles and block positions (15 frames per second) and draws them in 3D. It is not running the AI or simulating anything now." }
+  ],
+  "useCases": [
+    { "industry": "High-mix, low-volume manufacturing", "body": "Evaluating whether a task can be taught by showing it, instead of reprogramming the motion at every product change or changeover." },
+    { "industry": "Logistics and sorting", "body": "Judging whether sorting or packing rules that are hard to write down could be learned from examples." },
+    { "industry": "Food and consumer goods", "body": "Getting a first idea of how many demonstrations handling slightly varying items might need." },
+    { "industry": "Pre-purchase validation", "body": "Studying the relation between demonstrations and success rate in simulation to estimate the data-collection effort before buying hardware." }
+  ],
+  "tech": [
+    "Method: imitation learning (behaviour cloning) — supervised learning of \"image → hand motion\" from demonstrations. No rewards, no trial and error.",
+    "Model: a small image network written for this demo (residual CNN → coordinates of learned image key points → fully connected layers), about 2.0 million parameters. No pretrained model; trained from scratch on this demo's demonstrations only.",
+    "Input: 160×120 RGB camera image plus the hand's position, yaw and finger opening. Output: hand target position, yaw and gripper open/close for the next 12 steps (1.2 s) — action chunking; overlapping predictions are averaged for smooth motion.",
+    "Turning hand targets into joint angles is inverse kinematics (classical computation, not learned).",
+    "Simulator: NVIDIA Isaac Sim 6.2 (PhysX rigid-body physics at 240 Hz, RTX-rendered camera images). Robot model: Franka Research 3 (franka_description, Apache-2.0).",
+    "All training and evaluation ran on one local PC (a single RTX 5080). No cloud, no external API.",
+    "Display: three.js. Link poses are computed in the browser from the recorded joint angles (forward kinematics)."
+  ],
+  "limits": [
+    "These are recordings of a physics simulation; no real robot was used. Nothing here shows the same success rate on real hardware — closing the gap (camera appearance, lighting, friction) needs further work.",
+    "The demonstrations come from a scripted routine, not a person. Human demonstrations vary more, so the same success rate may need more demonstrations or a different method.",
+    "The task is deliberately simple: one block, two colours, a fixed camera, constant lighting. Other objects, backgrounds or camera positions were not tried.",
+    "Test scenes are different random layouts from the same range as the demonstrations. Layouts outside that range (e.g. the edge of the table) were not tested.",
+    "Success rates are measured on 50 scenes and carry roughly ±10 points of uncertainty (the vertical lines on the chart show the 95 % range). Each model was trained once; retraining can shift a rate by a few points."
+  ],
+  "ui": {
+    "simNote": "This is a replay of recorded physics simulations — not a real robot, and no AI is running now. The motion was decided by an AI (a policy) trained from demonstrations.",
+    "viewLabel": "What to watch",
+    "view": { "policy": "Trained AI", "demo": "Demonstrations", "expert": "Scripted demonstrator" },
+    "viewText": {
+      "policy": "The AI that learned by imitation tackles layouts it has never seen. Tap a point on the chart to change the number of demonstrations.",
+      "demo": "Examples of what the AI was shown (the first {{shown}} of {{total}}). The hand wobbles slightly on purpose, so that the demonstrations also show how to recover from a slightly wrong position.",
+      "expert": "The scripted demonstrator on the same test scenes. It is told the block's exact position, so it marks the ceiling for the AI's success rate."
+    },
+    "chartTitle": "Demonstrations vs. success rate",
+    "chartAlt": "Chart of success rate against the number of demonstrations",
+    "chartX": "Demonstrations used for training",
+    "chartScene": "Scene",
+    "chartExpert": "Demonstrator {{percent}}%",
+    "chartPoint": "AI trained on {{demos}} demonstrations: {{percent}}% success",
+    "chartHint": "Tap a point to switch to that AI. The vertical lines are the 95 % range of the success rate measured on 50 scenes. The ✓ ✕ row shows each AI's result on the scene selected now.",
+    "who": { "policy": "AI trained on {{demos}} demonstrations", "demo": "Demonstration (scripted demonstrator)", "expert": "Scripted demonstrator" },
+    "sceneNo": "Test scene {{n}} / {{total}}",
+    "demoNo": "Demonstration {{n}} / {{total}}",
+    "outcome": { "success": "Success", "wrong-tray": "Wrong tray", "dropped": "Dropped", "missed": "Missed the grasp", "holding": "Ran out of time" },
+    "color": { "red": "red", "blue": "blue" },
+    "scenesTitle": "50 test scenes",
+    "demosTitle": "Example demonstrations",
+    "score": "{{success}} / {{episodes}} succeeded ({{percent}}%)",
+    "episodeLabel": "No. {{n}} ({{color}} block): {{outcome}}",
+    "nextFailure": "Next failure",
+    "nextSuccess": "Next success",
+    "scenesHint": "The same tile number is the same layout for every AI. The small dot is the block's colour. Success is judged from the block's final position known to the simulator.",
+    "demosHint": "All demonstrations are successful recordings (failed ones are not used for training).",
+    "eyesTitle": "What the AI sees",
+    "eyesAlt": "Six camera images of the kind the policy receives as input",
+    "eyesHintPolicy": "The AI's only inputs are this coarse image ({{w}}×{{h}} pixels) and its hand position. Six frames from one successful test scene; the images were rendered by the simulator.",
+    "eyesHintDemo": "Six frames from one demonstration. Training pairs each image ({{w}}×{{h}} pixels) with the hand motion at that moment.",
+    "learnedNote": "Learned: the AI that decides how to move the hand from the camera image (with {{best}} demonstrations it succeeded in {{success}} of {{episodes}} scenes). Not learned: the demonstrator's routine, the joint-angle computation, the physics simulation. Performance on a real robot was not tested.",
+    "sceneLabel": "3D view of the robot arm and the block",
+    "loading3d": "Preparing the 3D view…",
+    "noWebgl": "3D display (WebGL) is not available on this device or browser.",
+    "contextLost": "The 3D view stopped.",
+    "reload3d": "Reload",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "timeline": "Playback position",
+    "speed": "Playback speed",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view",
+    "gestureHint": "Drag to rotate, two fingers to zoom and pan. The light-blue frame marks the AI's camera.",
+    "robotCredit": "Robot model: {{name}} ({{license}}, Franka Robotics GmbH), with reduced polygon count."
+  }
+}

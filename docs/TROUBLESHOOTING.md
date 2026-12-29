@@ -100,3 +100,10 @@ libraries matching the loaded kernel module under `.tools/nvidia/<version>-full/
 
 Intended: pass 1 simulates, pass 2 exports, so that Isaac's runtime does not land in the
 published manifest (`generation.durationSec`). Run it again. (TASKS P2-09.)
+
+## Several Isaac Sim processes at once stall at start-up
+
+With four parallel Kit workers, three sat at high CPU after "app ready" and never ran an
+episode (cause not found). Run one Isaac worker at a time (`WORKERS = 1` in
+`pipelines/robot-il/job.py`). The first Kit start of a fresh venv also takes minutes
+(shader cache); later starts are fast.

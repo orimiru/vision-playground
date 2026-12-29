@@ -30,6 +30,7 @@ the licence statement was read at the source named in the registry on the date g
 | empty-room photos (3) | photos, partly AI-inpainted | CC0 1.0 | allowed | allowed (inpainted regions labelled as AI-generated) | 2026-12-28, Commons API per exact file |
 | franka_description meshes → `robot.glb` | 3D meshes shipped to visitors (reduced) | Apache-2.0 | allowed | allowed with licence, NOTICE and change statement (shipped in every scene folder) | 2026-12-29, repo LICENSE, NOTICE and `.dae` headers at the pinned commit |
 | NVIDIA Isaac Sim 6.2.0.0 | simulator (recordings and renders of our own scene published) | NVIDIA Software License Agreement + product terms | allowed | no NVIDIA asset and no performance data about the software is published | 2026-12-29, licensing pages read by keyword search, **not in full**; no clause on output ownership was found |
+| robot-il policy and recordings | own code and weights (no pretrained backbone, no third-party dataset); RTX-rendered camera frames of own primitives + the Apache-licensed robot | own work / CC0 | allowed | allowed (same reading of the NVIDIA terms as pick-and-place) | 2026-12-29 |
 
 Remaining demos: added as they land.
 

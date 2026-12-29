@@ -53,7 +53,7 @@
   "mode": {
     "precomputed": "Precomputed AI Results",
     "simulation": "Precomputed Simulation Results",
-    "simulationHint": "A recording of a physics simulation run on a local PC during development. It is not the output of an AI model, and nothing is being simulated right now.",
+    "simulationHint": "A recording of a physics simulation run on a local PC during development. Nothing is being simulated right now, and no real robot was used.",
     "interactive": "Interactive Analysis",
     "on-device": "On-device AI",
     "precomputedHint": "Results were inferred ahead of time on a local PC and are loaded here. No model is running right now.",

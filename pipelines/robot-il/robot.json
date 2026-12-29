@@ -1,0 +1,10 @@
+{
+  "name": "Franka Research 3 with Franka Hand (franka_description)",
+  "url": "https://github.com/frankarobotics/franka_description",
+  "commit": "7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE",
+  "notice": "Copyright 2023 Franka Robotics GmbH. Licensed under the Apache License, Version 2.0. Meshes were reduced in triangle count and converted to glTF for this site.",
+  "xacro": "robots/fr3/fr3.urdf.xacro",
+  "xacroArgs": {"hand": "true", "ee_id": "franka_hand", "with_sc": "false"}
+}

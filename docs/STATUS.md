@@ -19,6 +19,7 @@ Nothing is marked done on the strength of "the code exists".
 | 09 motion-coach | VERIFIED (sample video) / READY (live camera: fake device only) | n/a (on-device) | VERIFIED (2 public-domain clips, self-hosted model + wasm) | VERIFIED (unit + e2e re-run by lead) | **TODO — never run on a real phone; the flagship use case** | READY (see audit open points) | IN_PROGRESS (shown as beta) |
 | 10 image-to-3d | VERIFIED | VERIFIED (TRELLIS, child process) | VERIFIED (4 samples, ~1 MB GLB each) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated; pinch/pan untested on a device) | READY | READY |
 | 11 pick-and-place | VERIFIED | VERIFIED (Isaac Sim 6.2: PhysX on CPU, RTX camera render; perception/IK/planning are our own classical code — **no learned model**) | VERIFIED (3 scenes, 20/20 objects in the right tray; simulated depth has no sensor noise) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated; 3D frame rate on a real phone untested) | READY (NVIDIA terms accepted by the owner; not read in full, see audit) | READY |
+| 13 robot-il | VERIFIED | VERIFIED (Isaac Sim demonstrations by a scripted expert → image-based behaviour-cloning policy trained locally; **learned model**) | VERIFIED (1 sample; 50 unseen scenes per policy: 10 demos 16 %, 25 → 60 %, 50 → 92 %, 100 → 92 %, 200 → 98 %; one training seed each) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated; on a phone the 3D view sits below the chart) | READY (same NVIDIA-terms reading as pick-and-place) | READY |
 
 ## Foundation
 

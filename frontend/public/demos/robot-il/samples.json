@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "demoId": "robot-il",
+ "samples": [
+  {
+   "id": "sort-cubes",
+   "title": {
+    "ja": "色で仕分け（赤は左、青は右）",
+    "en": "Sort by colour (red left, blue right)"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

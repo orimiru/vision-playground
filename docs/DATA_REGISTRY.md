@@ -29,6 +29,8 @@ Every input image, video or dataset behind a published sample. Raw files live in
 | empty-room / bedroom | bedroom with a window seat | [Commons: Double bedroom in the Zengin Cafe.jpg](https://commons.wikimedia.org/wiki/File:Double_bedroom_in_the_Zengin_Cafe.jpg) | Moran Tsai | CC0 1.0 (per the Commons record of the Flickr licence) | 〃 |
 | pick-and-place / all | Franka Research 3 + Franka Hand description (URDF, meshes) | [frankarobotics/franka_description](https://github.com/frankarobotics/franka_description) @ `7aeeddc4` | Franka Robotics GmbH | Apache-2.0 (LICENSE + NOTICE shipped as `robot-license.txt`) | `pipelines/pick-and-place/fetch_robot.py` |
 | pick-and-place / sort-by-color, sort-by-size, mixed-shapes | simulated scenes (primitive objects, table, trays), camera image, depth, recording | generated here | this project | CC0 1.0 | `make infer DEMO=pick-and-place` (twice: simulate, then export) |
+| robot-il / all | Franka Research 3 + Hand description | frankarobotics/franka_description @ `7aeeddc4` | Franka Robotics GmbH | Apache-2.0 (LICENSE + NOTICE shipped as `robot-license.txt`) | `pipelines/robot-il/fetch_robot.py` |
+| robot-il / sort-cubes | 230 simulated demonstrations by a scripted expert (camera images + actions, kept local), 300 evaluation episodes; published joint/cube recordings and 12 camera frames | generated here | this project | CC0 1.0 | `make infer DEMO=robot-il` (twice) |
 
 Rows for the remaining demos are added when their samples land — see `docs/demos/<id>.md`.
 

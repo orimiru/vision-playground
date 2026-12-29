@@ -1,0 +1,4485 @@
+{
+ "schemaVersion": 1,
+ "demoId": "robot-il",
+ "sampleId": "sort-cubes",
+ "title": {
+  "ja": "色で仕分け（赤は左、青は右）",
+  "en": "Sort by colour (red left, blue right)"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Simulated task authored for this demo: a cube, a table and two trays defined in pipelines/robot-il; robot arm from the franka_description URDF. Demonstrations come from a scripted routine in the simulator.",
+  "license": "CC0 1.0 (scene, recordings); robot meshes Apache-2.0",
+  "url": "https://github.com/frankarobotics/franka_description",
+  "author": "Franka Robotics GmbH (robot description)",
+  "licenseUrl": "https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE"
+ },
+ "models": [
+  {
+   "name": "Visuomotor behaviour-cloning policy (residual CNN + spatial soft-argmax + MLP, action chunking)",
+   "role": "the learned part: camera image + hand position → next hand targets; written for this demo and trained from scratch on simulated demonstrations (no pretrained weights)",
+   "revision": "trained locally 2026-12-29; weights not published",
+   "license": "CC0 1.0 (own code and weights)",
+   "url": "https://github.com/orimiru/vision-playground/tree/main/pipelines/robot-il"
+  },
+  {
+   "name": "NVIDIA Isaac Sim (PhysX rigid-body physics, RTX camera renderer)",
+   "role": "simulator — not a learned model",
+   "revision": "6.2.0.0 (pip, pypi.nvidia.com)",
+   "license": "NVIDIA Software License Agreement + Product Specific Terms for NVIDIA AI Products (code on GitHub: Apache-2.0)",
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/"
+  }
+ ],
+ "generation": {
+  "pipeline": "robot-il",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-29T05:58:18+00:00",
+  "configHash": "341abeefcdd0cf1a",
+  "dataKind": "model-output",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 1.3
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 160,
+  "imageHeight": 120,
+  "notes": {
+   "world": "Right-handed, metres, z up. Origin at the robot base on the table top; x forward (away from the robot), y to the robot's left.",
+   "recordings": "recordings.i16 is [frameCount, 16] int16, 15 frames per simulated second. Per frame: 7 arm joint angles × armScale (rad), 2 finger positions × fingerScale (m), cube centre × positionScale (m), cube unit quaternion x y z w × quaternionScale. data.episodes[i] covers frames offset … offset + frames − 1.",
+   "links": "data.links is the robot's link tree: pose of link = pose of parent · origin · joint motion (rotation about `axis` by the joint angle, or translation along it), origin = x y z + quaternion x y z w. robot.glb has one node per link with the mesh in the link frame. data.fkCheck is a reference result for one joint vector.",
+   "groups": "demo = demonstrations by the scripted expert (with a small random push on the hand, see docs); expert = the same routine without pushes on the test scenes; nN = the policy trained on the first N demonstrations. Every group except demo ran the same test scenes (same seeds, same order).",
+   "outcomes": "Judged from simulator ground truth at the end of the episode: success = cube resting in the tray of its colour and released; wrong-tray; dropped = was lifted but did not end in a tray; missed = never lifted; holding = still in the gripper when time ran out (12 simulated seconds).",
+   "interval95": "95 % Wilson score interval of the success rate on the test episodes.",
+   "camera": "data.camera.k is the 3×3 pinhole matrix in pixels of the 160×120 image; camToWorld is the 4×4 pose of the camera frame (x right, y down, z forward) in the world, row-major.",
+   "timing": "Simulator runtime, simulation speed and simulator memory use are intentionally not published."
+  }
+ },
+ "assets": {
+  "recordings": {
+   "path": "recordings.i16",
+   "kind": "binary",
+   "dtype": "int16",
+   "shape": [
+    31184,
+    16
+   ],
+   "description": "[frame, 16] int16: 7 arm joints, 2 fingers, cube x y z, cube quaternion x y z w; scales in data.recording; episodes index it by offset/frames",
+   "bytes": 997888
+  },
+  "robot": {
+   "path": "robot.glb",
+   "kind": "model3d",
+   "description": "Robot arm meshes, one node per link, link frames (z up, metres), vertex colours",
+   "bytes": 1245492
+  },
+  "robotLicense": {
+   "path": "robot-license.txt",
+   "kind": "binary",
+   "description": "Licence, NOTICE and change statement for robot.glb",
+   "bytes": 13982
+  },
+  "cameraDemo": {
+   "path": "camera-demo.webp",
+   "kind": "image",
+   "description": "Six camera frames (160×120, enlarged) of the first demonstration — the images the policy is trained on",
+   "bytes": 17802
+  },
+  "cameraPolicy": {
+   "path": "camera-policy.webp",
+   "kind": "image",
+   "description": "Six camera frames the best policy saw while handling an unseen test scene",
+   "bytes": 16432
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 3366
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 for the recordings, camera frames, statistics and scene; robot.glb is a reduced copy of Franka Robotics' meshes under Apache-2.0 (see data.robot)",
+  "notes": "Robot meshes: Franka Research 3 with Franka Hand (franka_description), https://github.com/frankarobotics/franka_description at commit 7aeeddc449edf8d62b594f9e36a81da53e7796f9, Apache-2.0. Copyright 2023 Franka Robotics GmbH. Licensed under the Apache License, Version 2.0. Meshes were reduced in triangle count and converted to glTF for this site. Table, trays and cube are primitives authored for this demo. No NVIDIA asset is used or shown. The policy was written and trained for this demo; no pretrained weights."
+ },
+ "data": {
+  "version": 1,
+  "robot": {
+   "name": "Franka Research 3 with Franka Hand (franka_description)",
+   "url": "https://github.com/frankarobotics/franka_description",
+   "commit": "7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE",
+   "notice": "Copyright 2023 Franka Robotics GmbH. Licensed under the Apache License, Version 2.0. Meshes were reduced in triangle count and converted to glTF for this site."
+  },
+  "simulator": {
+   "name": "NVIDIA Isaac Sim 6.2.0.0",
+   "physics": "PhysX rigid-body simulation, TGS solver, CPU",
+   "physicsHz": 240,
+   "rendering": "RTX renderer (the policy's camera), GPU"
+  },
+  "scene": {
+   "table": {
+    "center": [
+     0.38,
+     0.0,
+     -0.02
+    ],
+    "size": [
+     1.1,
+     1.3,
+     0.04
+    ]
+   },
+   "trays": [
+    {
+     "name": "left",
+     "color": [
+      0.55,
+      0.3,
+      0.29
+     ],
+     "slabs": [
+      {
+       "center": [
+        0.48,
+        0.33,
+        0.003
+       ],
+       "size": [
+        0.21600000000000003,
+        0.21600000000000003,
+        0.006
+       ]
+      },
+      {
+       "center": [
+        0.584,
+        0.33,
+        0.0175
+       ],
+       "size": [
+        0.008,
+        0.21600000000000003,
+        0.035
+       ]
+      },
+      {
+       "center": [
+        0.376,
+        0.33,
+        0.0175
+       ],
+       "size": [
+        0.008,
+        0.21600000000000003,
+        0.035
+       ]
+      },
+      {
+       "center": [
+        0.48,
+        0.43400000000000005,
+        0.0175
+       ],
+       "size": [
+        0.2,
+        0.008,
+        0.035
+       ]
+      },
+      {
+       "center": [
+        0.48,
+        0.226,
+        0.0175
+       ],
+       "size": [
+        0.2,
+        0.008,
+        0.035
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right",
+     "color": [
+      0.28,
+      0.36,
+      0.56
+     ],
+     "slabs": [
+      {
+       "center": [
+        0.48,
+        -0.33,
+        0.003
+       ],
+       "size": [
+        0.21600000000000003,
+        0.21600000000000003,
+        0.006
+       ]
+      },
+      {
+       "center": [
+        0.584,
+        -0.33,
+        0.0175
+       ],
+       "size": [
+        0.008,
+        0.21600000000000003,
+        0.035
+       ]
+      },
+      {
+       "center": [
+        0.376,
+        -0.33,
+        0.0175
+       ],
+       "size": [
+        0.008,
+        0.21600000000000003,
+        0.035
+       ]
+      },
+      {
+       "center": [
+        0.48,
+        -0.226,
+        0.0175
+       ],
+       "size": [
+        0.2,
+        0.008,
+        0.035
+       ]
+      },
+      {
+       "center": [
+        0.48,
+        -0.43400000000000005,
+        0.0175
+       ],
+       "size": [
+        0.2,
+        0.008,
+        0.035
+       ]
+      }
+     ]
+    }
+   ],
+   "cube": {
+    "size": 0.045,
+    "colors": {
+     "red": [
+      0.8,
+      0.16,
+      0.14
+     ],
+     "blue": [
+      0.13,
+      0.33,
+      0.82
+     ]
+    }
+   },
+   "pickArea": [
+    0.38,
+    0.6,
+    -0.13,
+    0.13
+   ],
+   "rule": {
+    "red": "left",
+    "blue": "right"
+   }
+  },
+  "camera": {
+   "k": [
+    [
+     168.0,
+     0.0,
+     80.0
+    ],
+    [
+     0.0,
+     168.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "camToWorld": [
+    [
+     0.0,
+     0.7623765963460504,
+     -0.6471336224797869,
+     1.2
+    ],
+    [
+     1.0,
+     -0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     -0.6471336224797869,
+     -0.7623765963460504,
+     0.86
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "width": 160,
+   "height": 120
+  },
+  "links": [
+   {
+    "name": "fr3_link0",
+    "parent": -1,
+    "origin": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "type": "fixed",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": -1
+   },
+   {
+    "name": "fr3_link1",
+    "parent": 0,
+    "origin": [
+     0.0,
+     0.0,
+     0.333,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": 0
+   },
+   {
+    "name": "fr3_link2",
+    "parent": 1,
+    "origin": [
+     0.0,
+     0.0,
+     0.0,
+     -0.7071067811865476,
+     0.0,
+     0.0,
+     0.7071067811865475
+    ],
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": 1
+   },
+   {
+    "name": "fr3_link3",
+    "parent": 2,
+    "origin": [
+     0.0,
+     -0.316,
+     0.0,
+     0.7071067811865476,
+     0.0,
+     0.0,
+     0.7071067811865475
+    ],
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": 2
+   },
+   {
+    "name": "fr3_link4",
+    "parent": 3,
+    "origin": [
+     0.0825,
+     0.0,
+     0.0,
+     0.7071067811865476,
+     0.0,
+     0.0,
+     0.7071067811865475
+    ],
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": 3
+   },
+   {
+    "name": "fr3_link5",
+    "parent": 4,
+    "origin": [
+     -0.0825,
+     0.384,
+     0.0,
+     -0.7071067811865476,
+     0.0,
+     0.0,
+     0.7071067811865475
+    ],
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": 4
+   },
+   {
+    "name": "fr3_link6",
+    "parent": 5,
+    "origin": [
+     0.0,
+     0.0,
+     0.0,
+     0.7071067811865476,
+     0.0,
+     0.0,
+     0.7071067811865475
+    ],
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": 5
+   },
+   {
+    "name": "fr3_link7",
+    "parent": 6,
+    "origin": [
+     0.088,
+     0.0,
+     0.0,
+     0.7071067811865476,
+     0.0,
+     0.0,
+     0.7071067811865475
+    ],
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": 6
+   },
+   {
+    "name": "fr3_hand",
+    "parent": 7,
+    "origin": [
+     0.0,
+     0.0,
+     0.107,
+     0.0,
+     0.0,
+     -0.3826834323650897,
+     0.9238795325112867
+    ],
+    "type": "fixed",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dof": -1
+   },
+   {
+    "name": "fr3_leftfinger",
+    "parent": 8,
+    "origin": [
+     0.0,
+     0.0,
+     0.0584,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "dof": 7
+   },
+   {
+    "name": "fr3_rightfinger",
+    "parent": 8,
+    "origin": [
+     0.0,
+     0.0,
+     0.0584,
+     0.0,
+     0.0,
+     1.0,
+     6.123233995736766e-17
+    ],
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "dof": 8
+   }
+  ],
+  "fkCheck": {
+   "q": [
+    0.3,
+    -0.5,
+    0.2,
+    -2.0,
+    0.4,
+    1.9,
+    0.6,
+    0.03,
+    0.02
+   ],
+   "poses": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.333,
+     0.0,
+     0.0,
+     0.149438,
+     0.988771
+    ],
+    [
+     0.0,
+     0.0,
+     0.333,
+     -0.651288,
+     -0.27536,
+     -0.070593,
+     0.703574
+    ],
+    [
+     -0.144732,
+     -0.044771,
+     0.610316,
+     0.012365,
+     -0.247095,
+     0.239713,
+     0.938791
+    ],
+    [
+     -0.081787,
+     -0.008143,
+     0.64908,
+     0.367783,
+     0.563127,
+     -0.365247,
+     0.643598
+    ],
+    [
+     0.249643,
+     0.174132,
+     0.754872,
+     -0.060724,
+     0.682121,
+     0.279212,
+     0.6731
+    ],
+    [
+     0.249643,
+     0.174132,
+     0.754872,
+     0.804809,
+     0.043187,
+     0.256354,
+     0.533573
+    ],
+    [
+     0.325748,
+     0.204323,
+     0.787128,
+     -0.966704,
+     0.077327,
+     -0.087321,
+     0.227771
+    ],
+    [
+     0.347582,
+     0.249998,
+     0.692862,
+     -0.922709,
+     -0.298501,
+     -0.167839,
+     0.177017
+    ],
+    [
+     0.377807,
+     0.252154,
+     0.634618,
+     -0.922709,
+     -0.298501,
+     -0.167839,
+     0.177017
+    ],
+    [
+     0.347293,
+     0.29011,
+     0.645941,
+     -0.298501,
+     0.922709,
+     0.177017,
+     0.167839
+    ]
+   ]
+  },
+  "recording": {
+   "fps": 15,
+   "stride": 16,
+   "frameCount": 31184,
+   "armScale": 0.0001,
+   "fingerScale": 1e-05,
+   "positionScale": 5e-05,
+   "quaternionScale": 3.051850947599719e-05
+  },
+  "groups": [
+   {
+    "id": "demo",
+    "kind": "demo",
+    "episodes": 6
+   },
+   {
+    "id": "expert",
+    "kind": "expert",
+    "episodes": 50,
+    "success": 50,
+    "outcomes": {
+     "success": 50
+    },
+    "interval95": [
+     0.929,
+     1.0
+    ]
+   },
+   {
+    "id": "n10",
+    "kind": "policy",
+    "demos": 10,
+    "trainFrames": 519,
+    "episodes": 50,
+    "success": 8,
+    "outcomes": {
+     "missed": 41,
+     "success": 8,
+     "dropped": 1
+    },
+    "interval95": [
+     0.083,
+     0.285
+    ]
+   },
+   {
+    "id": "n25",
+    "kind": "policy",
+    "demos": 25,
+    "trainFrames": 1282,
+    "episodes": 50,
+    "success": 30,
+    "outcomes": {
+     "missed": 20,
+     "success": 30
+    },
+    "interval95": [
+     0.462,
+     0.724
+    ]
+   },
+   {
+    "id": "n50",
+    "kind": "policy",
+    "demos": 50,
+    "trainFrames": 2549,
+    "episodes": 50,
+    "success": 46,
+    "outcomes": {
+     "success": 46,
+     "missed": 4
+    },
+    "interval95": [
+     0.812,
+     0.968
+    ]
+   },
+   {
+    "id": "n100",
+    "kind": "policy",
+    "demos": 100,
+    "trainFrames": 5125,
+    "episodes": 50,
+    "success": 46,
+    "outcomes": {
+     "success": 46,
+     "holding": 3,
+     "dropped": 1
+    },
+    "interval95": [
+     0.812,
+     0.968
+    ]
+   },
+   {
+    "id": "n200",
+    "kind": "policy",
+    "demos": 200,
+    "trainFrames": 10193,
+    "episodes": 50,
+    "success": 49,
+    "outcomes": {
+     "success": 49,
+     "missed": 1
+    },
+    "interval95": [
+     0.895,
+     0.996
+    ]
+   }
+  ],
+  "episodes": [
+   {
+    "group": "demo",
+    "seed": 0,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 0,
+    "frames": 76,
+    "start": [
+     0.4394,
+     -0.1193
+    ]
+   },
+   {
+    "group": "demo",
+    "seed": 1,
+    "color": "red",
+    "outcome": "success",
+    "offset": 76,
+    "frames": 82,
+    "start": [
+     0.5891,
+     -0.0925
+    ]
+   },
+   {
+    "group": "demo",
+    "seed": 2,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 158,
+    "frames": 81,
+    "start": [
+     0.4457,
+     0.0817
+    ]
+   },
+   {
+    "group": "demo",
+    "seed": 3,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 239,
+    "frames": 78,
+    "start": [
+     0.4321,
+     0.0783
+    ]
+   },
+   {
+    "group": "demo",
+    "seed": 4,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 317,
+    "frames": 81,
+    "start": [
+     0.4925,
+     0.1238
+    ]
+   },
+   {
+    "group": "demo",
+    "seed": 5,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 398,
+    "frames": 79,
+    "start": [
+     0.5577,
+     0.004
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100000,
+    "color": "red",
+    "outcome": "success",
+    "offset": 477,
+    "frames": 70,
+    "start": [
+     0.4831,
+     0.1294
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100001,
+    "color": "red",
+    "outcome": "success",
+    "offset": 547,
+    "frames": 81,
+    "start": [
+     0.573,
+     -0.1193
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100002,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 628,
+    "frames": 75,
+    "start": [
+     0.528,
+     0.0336
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100003,
+    "color": "red",
+    "outcome": "success",
+    "offset": 703,
+    "frames": 72,
+    "start": [
+     0.5421,
+     0.0245
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100004,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 775,
+    "frames": 72,
+    "start": [
+     0.5201,
+     -0.108
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100005,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 847,
+    "frames": 72,
+    "start": [
+     0.56,
+     -0.1218
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100006,
+    "color": "red",
+    "outcome": "success",
+    "offset": 919,
+    "frames": 78,
+    "start": [
+     0.5109,
+     -0.0765
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100007,
+    "color": "red",
+    "outcome": "success",
+    "offset": 997,
+    "frames": 82,
+    "start": [
+     0.5846,
+     -0.1146
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100008,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 1079,
+    "frames": 72,
+    "start": [
+     0.4901,
+     -0.0358
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100009,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 1151,
+    "frames": 70,
+    "start": [
+     0.5065,
+     -0.083
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100010,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 1221,
+    "frames": 75,
+    "start": [
+     0.4272,
+     0.0886
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100011,
+    "color": "red",
+    "outcome": "success",
+    "offset": 1296,
+    "frames": 79,
+    "start": [
+     0.4944,
+     -0.1089
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100012,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 1375,
+    "frames": 75,
+    "start": [
+     0.3808,
+     0.0348
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100013,
+    "color": "red",
+    "outcome": "success",
+    "offset": 1450,
+    "frames": 73,
+    "start": [
+     0.4393,
+     -0.0115
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100014,
+    "color": "red",
+    "outcome": "success",
+    "offset": 1523,
+    "frames": 70,
+    "start": [
+     0.5166,
+     0.0979
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100015,
+    "color": "red",
+    "outcome": "success",
+    "offset": 1593,
+    "frames": 79,
+    "start": [
+     0.5643,
+     -0.0716
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100016,
+    "color": "red",
+    "outcome": "success",
+    "offset": 1672,
+    "frames": 81,
+    "start": [
+     0.5607,
+     -0.116
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100017,
+    "color": "red",
+    "outcome": "success",
+    "offset": 1753,
+    "frames": 70,
+    "start": [
+     0.4855,
+     0.1006
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100018,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 1823,
+    "frames": 76,
+    "start": [
+     0.5309,
+     0.0471
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100019,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 1899,
+    "frames": 73,
+    "start": [
+     0.4484,
+     0.0511
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100020,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 1972,
+    "frames": 72,
+    "start": [
+     0.4511,
+     -0.0372
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100021,
+    "color": "red",
+    "outcome": "success",
+    "offset": 2044,
+    "frames": 78,
+    "start": [
+     0.4811,
+     -0.0709
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100022,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 2122,
+    "frames": 78,
+    "start": [
+     0.4904,
+     0.1058
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100023,
+    "color": "red",
+    "outcome": "success",
+    "offset": 2200,
+    "frames": 73,
+    "start": [
+     0.4843,
+     -0.0053
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100024,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 2273,
+    "frames": 72,
+    "start": [
+     0.527,
+     -0.068
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100025,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 2345,
+    "frames": 70,
+    "start": [
+     0.3983,
+     -0.0997
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100026,
+    "color": "red",
+    "outcome": "success",
+    "offset": 2415,
+    "frames": 72,
+    "start": [
+     0.4111,
+     0.0157
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100027,
+    "color": "red",
+    "outcome": "success",
+    "offset": 2487,
+    "frames": 75,
+    "start": [
+     0.4362,
+     -0.0824
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100028,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 2562,
+    "frames": 70,
+    "start": [
+     0.4459,
+     -0.0788
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100029,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 2632,
+    "frames": 72,
+    "start": [
+     0.5128,
+     -0.1047
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100030,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 2704,
+    "frames": 81,
+    "start": [
+     0.5153,
+     0.1275
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100031,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 2785,
+    "frames": 72,
+    "start": [
+     0.422,
+     -0.0458
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100032,
+    "color": "red",
+    "outcome": "success",
+    "offset": 2857,
+    "frames": 72,
+    "start": [
+     0.5226,
+     0.079
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100033,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 2929,
+    "frames": 78,
+    "start": [
+     0.4917,
+     0.0662
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100034,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 3007,
+    "frames": 75,
+    "start": [
+     0.501,
+     0.0598
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100035,
+    "color": "red",
+    "outcome": "success",
+    "offset": 3082,
+    "frames": 70,
+    "start": [
+     0.5156,
+     0.125
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100036,
+    "color": "red",
+    "outcome": "success",
+    "offset": 3152,
+    "frames": 72,
+    "start": [
+     0.3877,
+     0.0288
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100037,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 3224,
+    "frames": 78,
+    "start": [
+     0.4068,
+     0.0769
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100038,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 3302,
+    "frames": 73,
+    "start": [
+     0.5796,
+     -0.0451
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100039,
+    "color": "red",
+    "outcome": "success",
+    "offset": 3375,
+    "frames": 73,
+    "start": [
+     0.4721,
+     -0.0062
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100040,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 3448,
+    "frames": 81,
+    "start": [
+     0.5867,
+     0.0693
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100041,
+    "color": "red",
+    "outcome": "success",
+    "offset": 3529,
+    "frames": 70,
+    "start": [
+     0.4252,
+     0.0366
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100042,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 3599,
+    "frames": 79,
+    "start": [
+     0.462,
+     0.1116
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100043,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 3678,
+    "frames": 72,
+    "start": [
+     0.427,
+     -0.0718
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100044,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 3750,
+    "frames": 72,
+    "start": [
+     0.3912,
+     -0.0716
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100045,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 3822,
+    "frames": 70,
+    "start": [
+     0.3942,
+     -0.0736
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100046,
+    "color": "red",
+    "outcome": "success",
+    "offset": 3892,
+    "frames": 76,
+    "start": [
+     0.5638,
+     -0.054
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100047,
+    "color": "red",
+    "outcome": "success",
+    "offset": 3968,
+    "frames": 73,
+    "start": [
+     0.5272,
+     0.0075
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100048,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 4041,
+    "frames": 72,
+    "start": [
+     0.447,
+     -0.0896
+    ]
+   },
+   {
+    "group": "expert",
+    "seed": 100049,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 4113,
+    "frames": 73,
+    "start": [
+     0.4796,
+     -0.0442
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100000,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 4186,
+    "frames": 181,
+    "start": [
+     0.4831,
+     0.1294
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100001,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 4367,
+    "frames": 181,
+    "start": [
+     0.573,
+     -0.1193
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100002,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 4548,
+    "frames": 181,
+    "start": [
+     0.528,
+     0.0336
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100003,
+    "color": "red",
+    "outcome": "success",
+    "offset": 4729,
+    "frames": 81,
+    "start": [
+     0.5421,
+     0.0245
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100004,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 4810,
+    "frames": 181,
+    "start": [
+     0.5201,
+     -0.108
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100005,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 4991,
+    "frames": 181,
+    "start": [
+     0.56,
+     -0.1218
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100006,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 5172,
+    "frames": 181,
+    "start": [
+     0.5109,
+     -0.0765
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100007,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 5353,
+    "frames": 181,
+    "start": [
+     0.5846,
+     -0.1146
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100008,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 5534,
+    "frames": 181,
+    "start": [
+     0.4901,
+     -0.0358
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100009,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 5715,
+    "frames": 181,
+    "start": [
+     0.5065,
+     -0.083
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100010,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 5896,
+    "frames": 79,
+    "start": [
+     0.4272,
+     0.0886
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100011,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 5975,
+    "frames": 181,
+    "start": [
+     0.4944,
+     -0.1089
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100012,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 6156,
+    "frames": 181,
+    "start": [
+     0.3808,
+     0.0348
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100013,
+    "color": "red",
+    "outcome": "success",
+    "offset": 6337,
+    "frames": 73,
+    "start": [
+     0.4393,
+     -0.0115
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100014,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 6410,
+    "frames": 181,
+    "start": [
+     0.5166,
+     0.0979
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100015,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 6591,
+    "frames": 181,
+    "start": [
+     0.5643,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100016,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 6772,
+    "frames": 181,
+    "start": [
+     0.5607,
+     -0.116
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100017,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 6953,
+    "frames": 181,
+    "start": [
+     0.4855,
+     0.1006
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100018,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 7134,
+    "frames": 181,
+    "start": [
+     0.5309,
+     0.0471
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100019,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 7315,
+    "frames": 76,
+    "start": [
+     0.4484,
+     0.0511
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100020,
+    "color": "blue",
+    "outcome": "dropped",
+    "offset": 7391,
+    "frames": 181,
+    "start": [
+     0.4511,
+     -0.0372
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100021,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 7572,
+    "frames": 181,
+    "start": [
+     0.4811,
+     -0.0709
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100022,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 7753,
+    "frames": 79,
+    "start": [
+     0.4904,
+     0.1058
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100023,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 7832,
+    "frames": 181,
+    "start": [
+     0.4843,
+     -0.0053
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100024,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 8013,
+    "frames": 181,
+    "start": [
+     0.527,
+     -0.068
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100025,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 8194,
+    "frames": 181,
+    "start": [
+     0.3983,
+     -0.0997
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100026,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 8375,
+    "frames": 181,
+    "start": [
+     0.4111,
+     0.0157
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100027,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 8556,
+    "frames": 181,
+    "start": [
+     0.4362,
+     -0.0824
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100028,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 8737,
+    "frames": 181,
+    "start": [
+     0.4459,
+     -0.0788
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100029,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 8918,
+    "frames": 181,
+    "start": [
+     0.5128,
+     -0.1047
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100030,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 9099,
+    "frames": 181,
+    "start": [
+     0.5153,
+     0.1275
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100031,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 9280,
+    "frames": 181,
+    "start": [
+     0.422,
+     -0.0458
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100032,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 9461,
+    "frames": 181,
+    "start": [
+     0.5226,
+     0.079
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100033,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 9642,
+    "frames": 181,
+    "start": [
+     0.4917,
+     0.0662
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100034,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 9823,
+    "frames": 181,
+    "start": [
+     0.501,
+     0.0598
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100035,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 10004,
+    "frames": 181,
+    "start": [
+     0.5156,
+     0.125
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100036,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 10185,
+    "frames": 181,
+    "start": [
+     0.3877,
+     0.0288
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100037,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 10366,
+    "frames": 181,
+    "start": [
+     0.4068,
+     0.0769
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100038,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 10547,
+    "frames": 181,
+    "start": [
+     0.5796,
+     -0.0451
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100039,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 10728,
+    "frames": 181,
+    "start": [
+     0.4721,
+     -0.0062
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100040,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 10909,
+    "frames": 181,
+    "start": [
+     0.5867,
+     0.0693
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100041,
+    "color": "red",
+    "outcome": "success",
+    "offset": 11090,
+    "frames": 70,
+    "start": [
+     0.4252,
+     0.0366
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100042,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 11160,
+    "frames": 78,
+    "start": [
+     0.462,
+     0.1116
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100043,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 11238,
+    "frames": 181,
+    "start": [
+     0.427,
+     -0.0718
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100044,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 11419,
+    "frames": 181,
+    "start": [
+     0.3912,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100045,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 11600,
+    "frames": 181,
+    "start": [
+     0.3942,
+     -0.0736
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100046,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 11781,
+    "frames": 181,
+    "start": [
+     0.5638,
+     -0.054
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100047,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 11962,
+    "frames": 181,
+    "start": [
+     0.5272,
+     0.0075
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100048,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 12143,
+    "frames": 76,
+    "start": [
+     0.447,
+     -0.0896
+    ]
+   },
+   {
+    "group": "n10",
+    "seed": 100049,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 12219,
+    "frames": 181,
+    "start": [
+     0.4796,
+     -0.0442
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100000,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 12400,
+    "frames": 181,
+    "start": [
+     0.4831,
+     0.1294
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100001,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 12581,
+    "frames": 181,
+    "start": [
+     0.573,
+     -0.1193
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100002,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 12762,
+    "frames": 181,
+    "start": [
+     0.528,
+     0.0336
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100003,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 12943,
+    "frames": 181,
+    "start": [
+     0.5421,
+     0.0245
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100004,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 13124,
+    "frames": 79,
+    "start": [
+     0.5201,
+     -0.108
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100005,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 13203,
+    "frames": 181,
+    "start": [
+     0.56,
+     -0.1218
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100006,
+    "color": "red",
+    "outcome": "success",
+    "offset": 13384,
+    "frames": 93,
+    "start": [
+     0.5109,
+     -0.0765
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100007,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 13477,
+    "frames": 181,
+    "start": [
+     0.5846,
+     -0.1146
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100008,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 13658,
+    "frames": 73,
+    "start": [
+     0.4901,
+     -0.0358
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100009,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 13731,
+    "frames": 78,
+    "start": [
+     0.5065,
+     -0.083
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100010,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 13809,
+    "frames": 81,
+    "start": [
+     0.4272,
+     0.0886
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100011,
+    "color": "red",
+    "outcome": "success",
+    "offset": 13890,
+    "frames": 87,
+    "start": [
+     0.4944,
+     -0.1089
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100012,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 13977,
+    "frames": 181,
+    "start": [
+     0.3808,
+     0.0348
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100013,
+    "color": "red",
+    "outcome": "success",
+    "offset": 14158,
+    "frames": 79,
+    "start": [
+     0.4393,
+     -0.0115
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100014,
+    "color": "red",
+    "outcome": "success",
+    "offset": 14237,
+    "frames": 75,
+    "start": [
+     0.5166,
+     0.0979
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100015,
+    "color": "red",
+    "outcome": "success",
+    "offset": 14312,
+    "frames": 82,
+    "start": [
+     0.5643,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100016,
+    "color": "red",
+    "outcome": "success",
+    "offset": 14394,
+    "frames": 79,
+    "start": [
+     0.5607,
+     -0.116
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100017,
+    "color": "red",
+    "outcome": "success",
+    "offset": 14473,
+    "frames": 70,
+    "start": [
+     0.4855,
+     0.1006
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100018,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 14543,
+    "frames": 76,
+    "start": [
+     0.5309,
+     0.0471
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100019,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 14619,
+    "frames": 121,
+    "start": [
+     0.4484,
+     0.0511
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100020,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 14740,
+    "frames": 181,
+    "start": [
+     0.4511,
+     -0.0372
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100021,
+    "color": "red",
+    "outcome": "success",
+    "offset": 14921,
+    "frames": 84,
+    "start": [
+     0.4811,
+     -0.0709
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100022,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 15005,
+    "frames": 78,
+    "start": [
+     0.4904,
+     0.1058
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100023,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 15083,
+    "frames": 181,
+    "start": [
+     0.4843,
+     -0.0053
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100024,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 15264,
+    "frames": 181,
+    "start": [
+     0.527,
+     -0.068
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100025,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 15445,
+    "frames": 181,
+    "start": [
+     0.3983,
+     -0.0997
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100026,
+    "color": "red",
+    "outcome": "success",
+    "offset": 15626,
+    "frames": 73,
+    "start": [
+     0.4111,
+     0.0157
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100027,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 15699,
+    "frames": 181,
+    "start": [
+     0.4362,
+     -0.0824
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100028,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 15880,
+    "frames": 78,
+    "start": [
+     0.4459,
+     -0.0788
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100029,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 15958,
+    "frames": 181,
+    "start": [
+     0.5128,
+     -0.1047
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100030,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 16139,
+    "frames": 181,
+    "start": [
+     0.5153,
+     0.1275
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100031,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 16320,
+    "frames": 78,
+    "start": [
+     0.422,
+     -0.0458
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100032,
+    "color": "red",
+    "outcome": "success",
+    "offset": 16398,
+    "frames": 78,
+    "start": [
+     0.5226,
+     0.079
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100033,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 16476,
+    "frames": 82,
+    "start": [
+     0.4917,
+     0.0662
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100034,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 16558,
+    "frames": 94,
+    "start": [
+     0.501,
+     0.0598
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100035,
+    "color": "red",
+    "outcome": "success",
+    "offset": 16652,
+    "frames": 72,
+    "start": [
+     0.5156,
+     0.125
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100036,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 16724,
+    "frames": 181,
+    "start": [
+     0.3877,
+     0.0288
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100037,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 16905,
+    "frames": 181,
+    "start": [
+     0.4068,
+     0.0769
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100038,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 17086,
+    "frames": 73,
+    "start": [
+     0.5796,
+     -0.0451
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100039,
+    "color": "red",
+    "outcome": "success",
+    "offset": 17159,
+    "frames": 81,
+    "start": [
+     0.4721,
+     -0.0062
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100040,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 17240,
+    "frames": 181,
+    "start": [
+     0.5867,
+     0.0693
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100041,
+    "color": "red",
+    "outcome": "success",
+    "offset": 17421,
+    "frames": 70,
+    "start": [
+     0.4252,
+     0.0366
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100042,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 17491,
+    "frames": 79,
+    "start": [
+     0.462,
+     0.1116
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100043,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 17570,
+    "frames": 73,
+    "start": [
+     0.427,
+     -0.0718
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100044,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 17643,
+    "frames": 181,
+    "start": [
+     0.3912,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100045,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 17824,
+    "frames": 181,
+    "start": [
+     0.3942,
+     -0.0736
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100046,
+    "color": "red",
+    "outcome": "success",
+    "offset": 18005,
+    "frames": 78,
+    "start": [
+     0.5638,
+     -0.054
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100047,
+    "color": "red",
+    "outcome": "success",
+    "offset": 18083,
+    "frames": 78,
+    "start": [
+     0.5272,
+     0.0075
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100048,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 18161,
+    "frames": 79,
+    "start": [
+     0.447,
+     -0.0896
+    ]
+   },
+   {
+    "group": "n25",
+    "seed": 100049,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 18240,
+    "frames": 181,
+    "start": [
+     0.4796,
+     -0.0442
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100000,
+    "color": "red",
+    "outcome": "success",
+    "offset": 18421,
+    "frames": 70,
+    "start": [
+     0.4831,
+     0.1294
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100001,
+    "color": "red",
+    "outcome": "success",
+    "offset": 18491,
+    "frames": 76,
+    "start": [
+     0.573,
+     -0.1193
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100002,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 18567,
+    "frames": 100,
+    "start": [
+     0.528,
+     0.0336
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100003,
+    "color": "red",
+    "outcome": "success",
+    "offset": 18667,
+    "frames": 82,
+    "start": [
+     0.5421,
+     0.0245
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100004,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 18749,
+    "frames": 181,
+    "start": [
+     0.5201,
+     -0.108
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100005,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 18930,
+    "frames": 72,
+    "start": [
+     0.56,
+     -0.1218
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100006,
+    "color": "red",
+    "outcome": "success",
+    "offset": 19002,
+    "frames": 75,
+    "start": [
+     0.5109,
+     -0.0765
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100007,
+    "color": "red",
+    "outcome": "success",
+    "offset": 19077,
+    "frames": 79,
+    "start": [
+     0.5846,
+     -0.1146
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100008,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 19156,
+    "frames": 76,
+    "start": [
+     0.4901,
+     -0.0358
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100009,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 19232,
+    "frames": 72,
+    "start": [
+     0.5065,
+     -0.083
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100010,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 19304,
+    "frames": 78,
+    "start": [
+     0.4272,
+     0.0886
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100011,
+    "color": "red",
+    "outcome": "success",
+    "offset": 19382,
+    "frames": 79,
+    "start": [
+     0.4944,
+     -0.1089
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100012,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 19461,
+    "frames": 73,
+    "start": [
+     0.3808,
+     0.0348
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100013,
+    "color": "red",
+    "outcome": "success",
+    "offset": 19534,
+    "frames": 78,
+    "start": [
+     0.4393,
+     -0.0115
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100014,
+    "color": "red",
+    "outcome": "success",
+    "offset": 19612,
+    "frames": 72,
+    "start": [
+     0.5166,
+     0.0979
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100015,
+    "color": "red",
+    "outcome": "success",
+    "offset": 19684,
+    "frames": 76,
+    "start": [
+     0.5643,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100016,
+    "color": "red",
+    "outcome": "success",
+    "offset": 19760,
+    "frames": 76,
+    "start": [
+     0.5607,
+     -0.116
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100017,
+    "color": "red",
+    "outcome": "success",
+    "offset": 19836,
+    "frames": 69,
+    "start": [
+     0.4855,
+     0.1006
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100018,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 19905,
+    "frames": 78,
+    "start": [
+     0.5309,
+     0.0471
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100019,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 19983,
+    "frames": 76,
+    "start": [
+     0.4484,
+     0.0511
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100020,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 20059,
+    "frames": 97,
+    "start": [
+     0.4511,
+     -0.0372
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100021,
+    "color": "red",
+    "outcome": "success",
+    "offset": 20156,
+    "frames": 79,
+    "start": [
+     0.4811,
+     -0.0709
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100022,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 20235,
+    "frames": 79,
+    "start": [
+     0.4904,
+     0.1058
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100023,
+    "color": "red",
+    "outcome": "success",
+    "offset": 20314,
+    "frames": 75,
+    "start": [
+     0.4843,
+     -0.0053
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100024,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 20389,
+    "frames": 75,
+    "start": [
+     0.527,
+     -0.068
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100025,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 20464,
+    "frames": 76,
+    "start": [
+     0.3983,
+     -0.0997
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100026,
+    "color": "red",
+    "outcome": "success",
+    "offset": 20540,
+    "frames": 76,
+    "start": [
+     0.4111,
+     0.0157
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100027,
+    "color": "red",
+    "outcome": "success",
+    "offset": 20616,
+    "frames": 79,
+    "start": [
+     0.4362,
+     -0.0824
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100028,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 20695,
+    "frames": 72,
+    "start": [
+     0.4459,
+     -0.0788
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100029,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 20767,
+    "frames": 73,
+    "start": [
+     0.5128,
+     -0.1047
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100030,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 20840,
+    "frames": 81,
+    "start": [
+     0.5153,
+     0.1275
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100031,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 20921,
+    "frames": 181,
+    "start": [
+     0.422,
+     -0.0458
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100032,
+    "color": "red",
+    "outcome": "success",
+    "offset": 21102,
+    "frames": 73,
+    "start": [
+     0.5226,
+     0.079
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100033,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 21175,
+    "frames": 76,
+    "start": [
+     0.4917,
+     0.0662
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100034,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 21251,
+    "frames": 76,
+    "start": [
+     0.501,
+     0.0598
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100035,
+    "color": "red",
+    "outcome": "success",
+    "offset": 21327,
+    "frames": 75,
+    "start": [
+     0.5156,
+     0.125
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100036,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 21402,
+    "frames": 181,
+    "start": [
+     0.3877,
+     0.0288
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100037,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 21583,
+    "frames": 79,
+    "start": [
+     0.4068,
+     0.0769
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100038,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 21662,
+    "frames": 73,
+    "start": [
+     0.5796,
+     -0.0451
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100039,
+    "color": "red",
+    "outcome": "success",
+    "offset": 21735,
+    "frames": 79,
+    "start": [
+     0.4721,
+     -0.0062
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100040,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 21814,
+    "frames": 90,
+    "start": [
+     0.5867,
+     0.0693
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100041,
+    "color": "red",
+    "outcome": "success",
+    "offset": 21904,
+    "frames": 72,
+    "start": [
+     0.4252,
+     0.0366
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100042,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 21976,
+    "frames": 81,
+    "start": [
+     0.462,
+     0.1116
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100043,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 22057,
+    "frames": 75,
+    "start": [
+     0.427,
+     -0.0718
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100044,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 22132,
+    "frames": 72,
+    "start": [
+     0.3912,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100045,
+    "color": "blue",
+    "outcome": "missed",
+    "offset": 22204,
+    "frames": 181,
+    "start": [
+     0.3942,
+     -0.0736
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100046,
+    "color": "red",
+    "outcome": "success",
+    "offset": 22385,
+    "frames": 81,
+    "start": [
+     0.5638,
+     -0.054
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100047,
+    "color": "red",
+    "outcome": "success",
+    "offset": 22466,
+    "frames": 78,
+    "start": [
+     0.5272,
+     0.0075
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100048,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 22544,
+    "frames": 75,
+    "start": [
+     0.447,
+     -0.0896
+    ]
+   },
+   {
+    "group": "n50",
+    "seed": 100049,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 22619,
+    "frames": 73,
+    "start": [
+     0.4796,
+     -0.0442
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100000,
+    "color": "red",
+    "outcome": "success",
+    "offset": 22692,
+    "frames": 76,
+    "start": [
+     0.4831,
+     0.1294
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100001,
+    "color": "red",
+    "outcome": "success",
+    "offset": 22768,
+    "frames": 91,
+    "start": [
+     0.573,
+     -0.1193
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100002,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 22859,
+    "frames": 78,
+    "start": [
+     0.528,
+     0.0336
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100003,
+    "color": "red",
+    "outcome": "success",
+    "offset": 22937,
+    "frames": 73,
+    "start": [
+     0.5421,
+     0.0245
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100004,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 23010,
+    "frames": 72,
+    "start": [
+     0.5201,
+     -0.108
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100005,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 23082,
+    "frames": 73,
+    "start": [
+     0.56,
+     -0.1218
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100006,
+    "color": "red",
+    "outcome": "holding",
+    "offset": 23155,
+    "frames": 181,
+    "start": [
+     0.5109,
+     -0.0765
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100007,
+    "color": "red",
+    "outcome": "success",
+    "offset": 23336,
+    "frames": 85,
+    "start": [
+     0.5846,
+     -0.1146
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100008,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 23421,
+    "frames": 73,
+    "start": [
+     0.4901,
+     -0.0358
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100009,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 23494,
+    "frames": 72,
+    "start": [
+     0.5065,
+     -0.083
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100010,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 23566,
+    "frames": 79,
+    "start": [
+     0.4272,
+     0.0886
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100011,
+    "color": "red",
+    "outcome": "success",
+    "offset": 23645,
+    "frames": 106,
+    "start": [
+     0.4944,
+     -0.1089
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100012,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 23751,
+    "frames": 82,
+    "start": [
+     0.3808,
+     0.0348
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100013,
+    "color": "red",
+    "outcome": "holding",
+    "offset": 23833,
+    "frames": 181,
+    "start": [
+     0.4393,
+     -0.0115
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100014,
+    "color": "red",
+    "outcome": "success",
+    "offset": 24014,
+    "frames": 75,
+    "start": [
+     0.5166,
+     0.0979
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100015,
+    "color": "red",
+    "outcome": "success",
+    "offset": 24089,
+    "frames": 78,
+    "start": [
+     0.5643,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100016,
+    "color": "red",
+    "outcome": "success",
+    "offset": 24167,
+    "frames": 147,
+    "start": [
+     0.5607,
+     -0.116
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100017,
+    "color": "red",
+    "outcome": "success",
+    "offset": 24314,
+    "frames": 75,
+    "start": [
+     0.4855,
+     0.1006
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100018,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 24389,
+    "frames": 78,
+    "start": [
+     0.5309,
+     0.0471
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100019,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 24467,
+    "frames": 75,
+    "start": [
+     0.4484,
+     0.0511
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100020,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 24542,
+    "frames": 73,
+    "start": [
+     0.4511,
+     -0.0372
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100021,
+    "color": "red",
+    "outcome": "success",
+    "offset": 24615,
+    "frames": 88,
+    "start": [
+     0.4811,
+     -0.0709
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100022,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 24703,
+    "frames": 90,
+    "start": [
+     0.4904,
+     0.1058
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100023,
+    "color": "red",
+    "outcome": "success",
+    "offset": 24793,
+    "frames": 75,
+    "start": [
+     0.4843,
+     -0.0053
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100024,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 24868,
+    "frames": 73,
+    "start": [
+     0.527,
+     -0.068
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100025,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 24941,
+    "frames": 73,
+    "start": [
+     0.3983,
+     -0.0997
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100026,
+    "color": "red",
+    "outcome": "success",
+    "offset": 25014,
+    "frames": 72,
+    "start": [
+     0.4111,
+     0.0157
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100027,
+    "color": "red",
+    "outcome": "success",
+    "offset": 25086,
+    "frames": 90,
+    "start": [
+     0.4362,
+     -0.0824
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100028,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 25176,
+    "frames": 75,
+    "start": [
+     0.4459,
+     -0.0788
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100029,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 25251,
+    "frames": 75,
+    "start": [
+     0.5128,
+     -0.1047
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100030,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 25326,
+    "frames": 82,
+    "start": [
+     0.5153,
+     0.1275
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100031,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 25408,
+    "frames": 75,
+    "start": [
+     0.422,
+     -0.0458
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100032,
+    "color": "red",
+    "outcome": "success",
+    "offset": 25483,
+    "frames": 75,
+    "start": [
+     0.5226,
+     0.079
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100033,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 25558,
+    "frames": 76,
+    "start": [
+     0.4917,
+     0.0662
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100034,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 25634,
+    "frames": 79,
+    "start": [
+     0.501,
+     0.0598
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100035,
+    "color": "red",
+    "outcome": "success",
+    "offset": 25713,
+    "frames": 132,
+    "start": [
+     0.5156,
+     0.125
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100036,
+    "color": "red",
+    "outcome": "dropped",
+    "offset": 25845,
+    "frames": 181,
+    "start": [
+     0.3877,
+     0.0288
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100037,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 26026,
+    "frames": 78,
+    "start": [
+     0.4068,
+     0.0769
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100038,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 26104,
+    "frames": 75,
+    "start": [
+     0.5796,
+     -0.0451
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100039,
+    "color": "red",
+    "outcome": "success",
+    "offset": 26179,
+    "frames": 84,
+    "start": [
+     0.4721,
+     -0.0062
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100040,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 26263,
+    "frames": 81,
+    "start": [
+     0.5867,
+     0.0693
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100041,
+    "color": "red",
+    "outcome": "success",
+    "offset": 26344,
+    "frames": 70,
+    "start": [
+     0.4252,
+     0.0366
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100042,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 26414,
+    "frames": 79,
+    "start": [
+     0.462,
+     0.1116
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100043,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 26493,
+    "frames": 75,
+    "start": [
+     0.427,
+     -0.0718
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100044,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 26568,
+    "frames": 72,
+    "start": [
+     0.3912,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100045,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 26640,
+    "frames": 73,
+    "start": [
+     0.3942,
+     -0.0736
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100046,
+    "color": "red",
+    "outcome": "success",
+    "offset": 26713,
+    "frames": 154,
+    "start": [
+     0.5638,
+     -0.054
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100047,
+    "color": "red",
+    "outcome": "holding",
+    "offset": 26867,
+    "frames": 181,
+    "start": [
+     0.5272,
+     0.0075
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100048,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 27048,
+    "frames": 75,
+    "start": [
+     0.447,
+     -0.0896
+    ]
+   },
+   {
+    "group": "n100",
+    "seed": 100049,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 27123,
+    "frames": 73,
+    "start": [
+     0.4796,
+     -0.0442
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100000,
+    "color": "red",
+    "outcome": "success",
+    "offset": 27196,
+    "frames": 72,
+    "start": [
+     0.4831,
+     0.1294
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100001,
+    "color": "red",
+    "outcome": "success",
+    "offset": 27268,
+    "frames": 84,
+    "start": [
+     0.573,
+     -0.1193
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100002,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 27352,
+    "frames": 76,
+    "start": [
+     0.528,
+     0.0336
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100003,
+    "color": "red",
+    "outcome": "success",
+    "offset": 27428,
+    "frames": 73,
+    "start": [
+     0.5421,
+     0.0245
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100004,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 27501,
+    "frames": 75,
+    "start": [
+     0.5201,
+     -0.108
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100005,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 27576,
+    "frames": 75,
+    "start": [
+     0.56,
+     -0.1218
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100006,
+    "color": "red",
+    "outcome": "success",
+    "offset": 27651,
+    "frames": 79,
+    "start": [
+     0.5109,
+     -0.0765
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100007,
+    "color": "red",
+    "outcome": "success",
+    "offset": 27730,
+    "frames": 82,
+    "start": [
+     0.5846,
+     -0.1146
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100008,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 27812,
+    "frames": 76,
+    "start": [
+     0.4901,
+     -0.0358
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100009,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 27888,
+    "frames": 76,
+    "start": [
+     0.5065,
+     -0.083
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100010,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 27964,
+    "frames": 79,
+    "start": [
+     0.4272,
+     0.0886
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100011,
+    "color": "red",
+    "outcome": "success",
+    "offset": 28043,
+    "frames": 82,
+    "start": [
+     0.4944,
+     -0.1089
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100012,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 28125,
+    "frames": 78,
+    "start": [
+     0.3808,
+     0.0348
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100013,
+    "color": "red",
+    "outcome": "success",
+    "offset": 28203,
+    "frames": 75,
+    "start": [
+     0.4393,
+     -0.0115
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100014,
+    "color": "red",
+    "outcome": "success",
+    "offset": 28278,
+    "frames": 73,
+    "start": [
+     0.5166,
+     0.0979
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100015,
+    "color": "red",
+    "outcome": "success",
+    "offset": 28351,
+    "frames": 79,
+    "start": [
+     0.5643,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100016,
+    "color": "red",
+    "outcome": "success",
+    "offset": 28430,
+    "frames": 96,
+    "start": [
+     0.5607,
+     -0.116
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100017,
+    "color": "red",
+    "outcome": "success",
+    "offset": 28526,
+    "frames": 70,
+    "start": [
+     0.4855,
+     0.1006
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100018,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 28596,
+    "frames": 78,
+    "start": [
+     0.5309,
+     0.0471
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100019,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 28674,
+    "frames": 76,
+    "start": [
+     0.4484,
+     0.0511
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100020,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 28750,
+    "frames": 70,
+    "start": [
+     0.4511,
+     -0.0372
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100021,
+    "color": "red",
+    "outcome": "success",
+    "offset": 28820,
+    "frames": 94,
+    "start": [
+     0.4811,
+     -0.0709
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100022,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 28914,
+    "frames": 79,
+    "start": [
+     0.4904,
+     0.1058
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100023,
+    "color": "red",
+    "outcome": "success",
+    "offset": 28993,
+    "frames": 75,
+    "start": [
+     0.4843,
+     -0.0053
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100024,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 29068,
+    "frames": 75,
+    "start": [
+     0.527,
+     -0.068
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100025,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 29143,
+    "frames": 75,
+    "start": [
+     0.3983,
+     -0.0997
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100026,
+    "color": "red",
+    "outcome": "success",
+    "offset": 29218,
+    "frames": 78,
+    "start": [
+     0.4111,
+     0.0157
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100027,
+    "color": "red",
+    "outcome": "success",
+    "offset": 29296,
+    "frames": 81,
+    "start": [
+     0.4362,
+     -0.0824
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100028,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 29377,
+    "frames": 73,
+    "start": [
+     0.4459,
+     -0.0788
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100029,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 29450,
+    "frames": 75,
+    "start": [
+     0.5128,
+     -0.1047
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100030,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 29525,
+    "frames": 84,
+    "start": [
+     0.5153,
+     0.1275
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100031,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 29609,
+    "frames": 76,
+    "start": [
+     0.422,
+     -0.0458
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100032,
+    "color": "red",
+    "outcome": "success",
+    "offset": 29685,
+    "frames": 73,
+    "start": [
+     0.5226,
+     0.079
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100033,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 29758,
+    "frames": 81,
+    "start": [
+     0.4917,
+     0.0662
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100034,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 29839,
+    "frames": 79,
+    "start": [
+     0.501,
+     0.0598
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100035,
+    "color": "red",
+    "outcome": "missed",
+    "offset": 29918,
+    "frames": 181,
+    "start": [
+     0.5156,
+     0.125
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100036,
+    "color": "red",
+    "outcome": "success",
+    "offset": 30099,
+    "frames": 75,
+    "start": [
+     0.3877,
+     0.0288
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100037,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 30174,
+    "frames": 76,
+    "start": [
+     0.4068,
+     0.0769
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100038,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 30250,
+    "frames": 79,
+    "start": [
+     0.5796,
+     -0.0451
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100039,
+    "color": "red",
+    "outcome": "success",
+    "offset": 30329,
+    "frames": 79,
+    "start": [
+     0.4721,
+     -0.0062
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100040,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 30408,
+    "frames": 87,
+    "start": [
+     0.5867,
+     0.0693
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100041,
+    "color": "red",
+    "outcome": "success",
+    "offset": 30495,
+    "frames": 78,
+    "start": [
+     0.4252,
+     0.0366
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100042,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 30573,
+    "frames": 82,
+    "start": [
+     0.462,
+     0.1116
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100043,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 30655,
+    "frames": 73,
+    "start": [
+     0.427,
+     -0.0718
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100044,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 30728,
+    "frames": 72,
+    "start": [
+     0.3912,
+     -0.0716
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100045,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 30800,
+    "frames": 75,
+    "start": [
+     0.3942,
+     -0.0736
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100046,
+    "color": "red",
+    "outcome": "success",
+    "offset": 30875,
+    "frames": 88,
+    "start": [
+     0.5638,
+     -0.054
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100047,
+    "color": "red",
+    "outcome": "success",
+    "offset": 30963,
+    "frames": 76,
+    "start": [
+     0.5272,
+     0.0075
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100048,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 31039,
+    "frames": 73,
+    "start": [
+     0.447,
+     -0.0896
+    ]
+   },
+   {
+    "group": "n200",
+    "seed": 100049,
+    "color": "blue",
+    "outcome": "success",
+    "offset": 31112,
+    "frames": 72,
+    "start": [
+     0.4796,
+     -0.0442
+    ]
+   }
+  ],
+  "policy": {
+   "controlHz": 10,
+   "chunk": 12,
+   "imageSize": [
+    160,
+    120
+   ],
+   "demonstrationsCollected": 230,
+   "demonstrationsSuccessful": 230,
+   "steps": 6000,
+   "batch": 128,
+   "lr": 0.0005,
+   "parameters": 2005596,
+   "torch": "2.11.0+cu130"
+  }
+ }
+}
