@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'paper-to-excel',
-  order: 7,
+  order: 9,
   category: 'document',
   tags: ['ocr', 'table', 'document', 'excel'],
   technologies: ['PP-OCRv5', 'PP-DocLayout', 'OpenCV', 'Homography', 'write-excel-file'],

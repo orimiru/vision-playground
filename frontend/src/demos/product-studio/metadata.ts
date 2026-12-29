@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'product-studio',
-  order: 4,
+  order: 6,
   category: 'generative',
   tags: ['background-removal', 'matting', 'e-commerce', 'compositing'],
   technologies: ['BiRefNet', 'Alpha Matting', 'Foreground Estimation', 'Canvas 2D'],

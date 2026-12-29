@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'find-anything',
-  order: 9,
+  order: 11,
   category: 'detection',
   tags: ['search', 'open-vocabulary', 'multilingual', 'segmentation'],
   technologies: ['SAM 2.1', 'SigLIP 2', 'Image-Text Embeddings', 'Sigmoid Calibration', 'PCA', 'Canvas'],

@@ -138,3 +138,9 @@ stages a `CUDA_HOME` of symlinks under `.tools/cuda/13.0`. gsplat 1.5.3 also nee
 
 It refuses when either `pipelines/x/` or `frontend/src/demos/x/` exists. Scaffold first,
 or create the missing folder by hand from the template.
+
+## `make infer DEMO=load-rate` reports "blocked: missing evaluation.json"
+
+Run `pipelines/load-rate/generate_scenes.py` and then `evaluate.py` first. The pipeline
+takes the GPU lock only when the SAM mask cache under `data/intermediate/load-rate/` is
+missing.

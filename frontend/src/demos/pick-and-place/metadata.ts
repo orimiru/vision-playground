@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'pick-and-place',
-  order: 5,
+  order: 7,
   category: 'geometry',
   tags: ['robot-arm', 'pick-and-place', 'depth-camera', 'point-cloud', 'simulation', 'physical-ai'],
   technologies: ['NVIDIA Isaac Sim', 'PhysX', 'RGB-D', 'Point Cloud', 'RANSAC', 'Inverse Kinematics', 'Three.js'],

@@ -80,7 +80,8 @@ test('switching the background changes the canvas pixels', async ({ page }) => {
   await ready(page)
   const studio = await pixel(page, 0.03, 0.03)
   await afterRender(page, () => page.getByTestId('bg-white').click())
-  expect(await pixel(page, 0.03, 0.03)).toEqual([255, 255, 255, 255])
+  // Polled: under a fully parallel run the canvas was once read a frame before the repaint.
+  await expect.poll(() => pixel(page, 0.03, 0.03)).toEqual([255, 255, 255, 255])
   await afterRender(page, () => page.getByTestId('bg-dark').click())
   const dark = await pixel(page, 0.03, 0.03)
   expect(Math.max(dark[0]!, dark[1]!, dark[2]!)).toBeLessThan(90)

@@ -36,6 +36,7 @@ the licence statement was read at the source named in the registry on the date g
 | VisA dataset photos (4 categories, 120 photos published, downsized) | dataset images | CC BY 4.0 | allowed with attribution | allowed with attribution + changes indicated (manifests, page) | 2026-12-29, publisher's GitHub README + NOTICE + LICENSE-DATASET, AWS Open Data registry page |
 | TUM RGB-D sequences (2) → room-3d splats, 24 photo thumbnails, depth previews | dataset frames + derived 3D | CC BY 4.0 | allowed with attribution | allowed with attribution + changes indicated (in manifests) | 2026-12-29, official dataset page |
 | gsplat 1.5.3 | library used offline (fitted Gaussians published) | Apache-2.0 | allowed | not redistributed | 2026-12-29, repo page |
+| load-rate scenes (4) | self-made renders and simulated depth | own work / CC0 1.0 | allowed | allowed | n/a |
 | nvidia-cuda-nvcc / -crt / -nvvm / -cccl 13.0.x | build tools used offline to compile gsplat | NVIDIA proprietary | n/a | not redistributed | 2026-12-29, PyPI |
 
 Remaining demos: added as they land.
