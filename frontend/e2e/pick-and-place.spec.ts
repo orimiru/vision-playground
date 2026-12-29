@@ -168,6 +168,8 @@ test('sample switching loads another recording and survives reload', async ({ pa
 })
 
 test('a failed recording download shows the error state with retry', async ({ page }) => {
+  // Software-rendered WebKit can need most of the default 30 s here when the whole suite runs at once.
+  test.setTimeout(90_000)
   let fail = true
   await page.route('**/pick-and-place/sort-by-color/poses.f32', (route) => (fail ? route.abort() : route.continue()))
   await page.goto(DEMO)
