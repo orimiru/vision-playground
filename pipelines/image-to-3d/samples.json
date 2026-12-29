@@ -54,5 +54,39 @@
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
+  },
+  {
+    "id": "microscope",
+    "title": {
+      "ja": "顕微鏡",
+      "en": "Microscope"
+    },
+    "file": "microscope.jpg",
+    "url": "https://openaccess-cdn.clevelandart.org/1974.15/1974.15_web.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Microscope, c. 1745–1765, France; gilt bronze mounts; maker not recorded. The Cleveland Museum of Art, Purchase from the J. H. Wade Fund, 1974.15 (Open Access image)",
+      "url": "https://clevelandart.org/art/1974.15",
+      "author": "The Cleveland Museum of Art (Open Access)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "candelabrum",
+    "title": {
+      "ja": "燭台（オウム）",
+      "en": "Candelabrum with parrot"
+    },
+    "file": "candelabrum.jpg",
+    "url": "https://openaccess-cdn.clevelandart.org/1938.305.1/1938.305.1_web.jpg",
+    "source": {
+      "origin": "public-image",
+      "description": "Candelabrum with Parrot, c. 1740, Meissen Porcelain Factory, model by Johann Joachim Kändler (1706–1768); porcelain mounted in gilt bronze. The Cleveland Museum of Art, Dudley P. Allen Fund, 1938.305.1 (Open Access image)",
+      "url": "https://clevelandart.org/art/1938.305.1",
+      "author": "The Cleveland Museum of Art (Open Access)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
   }
 ]

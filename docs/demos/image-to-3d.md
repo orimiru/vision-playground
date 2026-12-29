@@ -130,6 +130,8 @@ VRAM because the runner process itself does not load torch.
 | teapot | 23.5 s | 6.7 + 11.0 s | 6.9 / 10.4 / 10.8 GB | 21.3 s | 48.2 s |
 | toy-truck | 28.0 s | 9.2 + 11.4 s | 6.5 / 8.4 / 8.7 GB | 28.6 s | 59.9 s |
 | shoe | 30.7 s | 9.5 + 11.2 s | 6.5 / 8.7 / 9.0 GB | 21.2 s | 56.8 s |
+| candelabrum (2026-12-29) | 20.6 s | 5.7 + 8.7 s | 6.6 / 8.8 / 9.2 GB | 15.8 s | 43.8 s |
+| microscope (2026-12-29) | 20.6 s | 8.2 + 6.0 s | 6.2 / 8.2 / 8.6 GB | 15.0 s | 40.1 s |
 
 Other agents were using the CPU during this run. An earlier run of the same code on a
 quieter machine took 15.8–17.2 s per sample for the GPU stage (25.5 s for the very first,
@@ -144,20 +146,33 @@ VRAM stayed ≤ 10.8 GB (< 14 GB target). A second `make infer` reports all four
 | teapot | 660 212 / 330 082 | 0 / 0 | 26 000 / 16 087 | 920 kB | 1.34 MB |
 | toy-truck | 519 312 / 259 628 | 1 / 6 596 | 26 000 / 17 486 | 954 kB | 1.36 MB |
 | shoe | 407 508 / 203 750 | 4 / 6 136 | 26 000 / 17 039 | 973 kB | 1.40 MB |
+| candelabrum | 472 744 / 236 360 | 31 / 34 072 | 26 000 / 20 825 | 1 155 kB | 1.66 MB |
+| microscope | 286 040 / 142 996 | 4 / 5 924 | 26 000 / 18 098 | 999 kB | 1.44 MB |
 
-Demo total: **5.47 MB** (`make assets-check` reports 5.20 MiB). All raw and reduced
-meshes are closed (0 boundary edges); decimation leaves 1–9 non-manifold edges per mesh.
-Per sample: `model.glb` ≈ 0.92–0.97 MB, `points.i16` 240 kB, `colors.u8` 120 kB,
+Demo total (six samples): **8.56 MB** (`make assets-check` reports 8.16 MiB). All raw and
+reduced meshes are closed (0 boundary edges); decimation leaves 1–17 non-manifold edges per
+mesh. The candelabrum's GLB is the largest (1.15 MB): its many thin branches need more UV
+seams (20 825 vertices) and its texture compresses less (331 kB).
+Per sample: `model.glb` ≈ 0.92–1.15 MB, `points.i16` 240 kB, `colors.u8` 120 kB,
 `input.webp` 15–25 kB, `cutout.webp` 17–29 kB, `thumb.webp` 4–7 kB.
 
 ## Samples
 
-All four input photos are Open Access images of the Cleveland Museum of Art, published by
+All six input photos are Open Access images of the Cleveland Museum of Art, published by
 the museum under **CC0 1.0** (`share_license_status: "CC0"` in its Open Access API, checked
-per object on 2026-12-28). `pipelines/image-to-3d/samples.json` + `fetch_samples.py`.
+per object on 2026-12-28; the two samples added on 2026-12-29 were checked the same way
+that day). `pipelines/image-to-3d/samples.json` + `fetch_samples.py`.
+
+Display order (first = default sample and card thumbnail; `sampleOrder` in
+`frontend/src/demos/image-to-3d/metadata.ts`, same order in `pipeline.py`):
+candelabrum, microscope, toy-truck, teapot, armchair, shoe. The demo opens on the
+hardest-looking input on purpose; the everyday objects that match the business use cases
+follow. There is no "hidden" state: every sample folder in `public/` is listed.
 
 | id | Object | Museum record | Notes |
 |---|---|---|---|
+| `candelabrum` | Candelabrum with Parrot, c. 1740, Meissen Porcelain Factory, model by Johann Joachim Kändler (1706–1768) | https://clevelandart.org/art/1938.305.1 | **default sample**; thin branches, flowers, openwork base, mixed materials |
+| `microscope` | Microscope, c. 1745–65, France, maker not recorded | https://clevelandart.org/art/1974.15 | instrument with thin rods and overhangs |
 | `armchair` | Armchair, c. 1891–93, Louis Comfort Tiffany / Tiffany Glass & Decorating Co. | https://clevelandart.org/art/1990.91 | furniture |
 | `teapot` | Teapot with Bamboo, 1914–46, Seifū Yohei IV (1872–1951) | https://clevelandart.org/art/2022.203 | household object |
 | `toy-truck` | Wooden toy truck ("Boysen Toys (truck)"), Denmark, 1900s, maker not recorded | https://clevelandart.org/art/1939.696.1 | a plain wooden toy, no character, no logo |
@@ -166,13 +181,38 @@ per object on 2026-12-28). `pipelines/image-to-3d/samples.json` + `fetch_samples
 Considered and dropped before running: a c. 1900 pitcher designed by Richard Riemerschmid
 (d. 1957 — the design may still be protected in life+70 countries although the museum
 marks its image CC0), an armchair by Hans Vollmer (death date not recorded), a pair of
-shoes (two objects in one photo), silver teapots (mirror-like surfaces). No sample that
-was generated was dropped: all four results were judged publishable.
+shoes (two objects in one photo), silver teapots (mirror-like surfaces). None of
+the first four generated results was dropped.
+
+"Harder-looking" candidates generated on 2026-12-29 (all CMA Open Access, CC0, seed 42, one
+run each; review renders are in `outputs/image-to-3d/<id>-turntable.jpg`):
+
+| id | Object (museum record) | Verdict from the turntable | Published |
+|---|---|---|---|
+| `candelabrum` | Candelabrum with Parrot (1938.305.1) | best: parrot, flowers, three cups and the openwork base hold up from every side | yes, first |
+| `microscope` | Microscope (1974.15) | good: tube, pillar, stage, mirror cup and base are all separate and sound | yes |
+| `mantel-clock` | Mantel Clock, c. 1780–90, Paris (2011.204) | front is good; from the side it is a thin slab, the dial numerals are smeared, the back shows an empty dark ring | no (kept out to stay at six samples; a reasonable seventh) |
+| `incense-burner` | Incense Burner and Stand for an Altar Cross, 1150–75 (1926.555) | geometry good from all sides; hard for a lay visitor to recognise | no |
+| `armor` | Field Armor in Maximilian Style, c. 1510–15 (2012.38) | shape over-smoothed into a mannequin (fluting lost, beak-like visor), texture dark | no |
+| `helmet` | Close Helmet in Maximilian Style, c. 1520 (1916.1855) | geometry good, but the texture is black on half of the front and on the whole unseen side (mirror-like steel) | no |
+
+The four unpublished candidates were removed from `samples.json` and `public/`; their raw
+outputs remain in the git-ignored `data/intermediate/image-to-3d/`.
 
 Generated geometry/texture/point clouds are published as CC0 1.0.
 
 ## Honest quality assessment (turntables and browser screenshots were looked at)
 
+- **candelabrum** — the most complex input and a convincing result: the parrot, the
+  porcelain flowers, the three candle cups and the pierced gilt base are all there, with no
+  holes or floating pieces from any side. Differences from the photo: the thin stems are
+  thicker and some leaves merge into lumps; flowers are simplified (petals blur); the gilt
+  bronze reads as matte yellow-brown rather than metal; the back of the parrot and the far
+  branches are invented and darker. 31 small floaters (7 % of the raw faces) were removed.
+- **microscope** — tube, pillar with its rack, the leaf-shaped stage, mirror cup and the
+  ebonised base are reconstructed as separate parts. The chased gilt ornament is reduced
+  to a mottled texture and looks duller/browner than the polished original; the stage arm
+  is thicker than in the photo.
 - **armchair** — the visible side is faithful (frame, cushion, legs with casters). The
   back is a plain dark-green upholstered panel: plausible, invented. The inlay pattern on
   the frame is reduced to blotches. Legs are slightly thicker than in the photo.
@@ -186,6 +226,7 @@ Generated geometry/texture/point clouds are published as CC0 1.0.
   yellow/saturated than the photo.
 - **shoe** — overall shape, heel and buckle are right. The gold filigree is simplified
   into blobs and the stone's speckle is lost; the inside of the shoe is plain.
+- Polished metal remains the weak spot (see the unpublished helmet and armour above).
 - All: colours carry the photo's lighting (baked highlights/shadows), fine patterns blur,
   dimensions are arbitrary. The input-view estimate is good for three samples and only
   approximate for the shoe (the photo looks down more steeply than the search grid
@@ -226,6 +267,18 @@ Verified (2026-12-28/29):
   WebKit, 390×844 and 1440×900) pass; headless WebKit had WebGL, so the canvas assertions
   ran there too. Screenshots in `outputs/image-to-3d/shot_*.png` were read.
 
+Re-verified after adding `candelabrum` and `microscope` (2026-12-29): only the new sample
+ids were run (`make infer DEMO=image-to-3d SAMPLE=<id>`); the files of the four earlier
+samples are byte-identical (sha256 compared before/after). Their `.cache-key` is now stale
+because `samples.json`/`pipeline.py` changed, so a full `make infer DEMO=image-to-3d` will
+redo their CPU stage from the kept raw output; that stage was re-run on a copy of the
+armchair work folder and reproduced `model.glb` and the point cloud bit-for-bit, so only
+`manifest.json` (timestamp, config hash, duration) and `.cache-key` would change.
+pytest 22 passed, isolated GLB test 6 passed, ruff clean for this demo, `tsc -b`, Vitest 14,
+`E2E_PORT=4186 make e2e ARGS="image-to-3d"` 20 passed / 4 skipped (the opt-in screenshot
+test) on all four projects, `make assets-check` ok; 390×844 (WebKit) and 1440×900
+(Chromium) screenshots were read.
+
 Not verified:
 - A real iPhone/Android device (touch gestures, memory, fullscreen behaviour). Pinch and
   two-finger pan were not exercised by the e2e tests (OrbitControls defaults).
@@ -234,7 +287,8 @@ Not verified:
   model, and any comparison against upstream TRELLIS' own GLB export.
 - TripoSR, TRELLIS.2 and the other rejected models were not run; the quality ranking
   between them is from their papers/cards, not from experiments here.
-- Only seed 42 was generated; no cherry-picking across seeds, but also no variance study.
+- Only seed 42 was generated (also for the 2026-12-29 candidates; the choice among
+  candidates is a choice of input photos, not of seeds); no cherry-picking across seeds, but also no variance study.
 
 ## Reproduce
 

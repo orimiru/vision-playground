@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
 const DEMO = './playground/image-to-3d'
+/** The default sample: first in metadata.ts `sampleOrder`. */
+const FIRST = 'candelabrum'
 const SHOTS = resolve(import.meta.dirname, '../../outputs/image-to-3d')
 
 interface ManifestData {
@@ -46,12 +48,13 @@ test('the GLB loads, renders, and its counts match the manifest; views, auto-rot
   const errors = collectErrors(page)
   await page.goto(DEMO)
   await expect(page.getByRole('heading', { level: 1, name: 'Image to 3D' })).toBeVisible()
+  await expect(page.getByTestId(`sample-${FIRST}`)).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByTestId('mode-precomputed')).toBeVisible()
   await expect(page.getByTestId('mode-interactive')).toBeVisible()
   await expect(page.getByTestId('guess-note')).toContainText('AIの推測')
   await expect(page.getByTestId('input-photo')).toBeVisible()
 
-  const data = await manifestData(page, 'armchair')
+  const data = await manifestData(page, FIRST)
   await expect(page.getByTestId('stat-faces')).toHaveText(data.exportedFaces.toLocaleString('en-US'))
   await expect(page.getByTestId('stat-vertices')).toHaveText(data.exportedVertices.toLocaleString('en-US'))
 
@@ -126,7 +129,7 @@ test('sample switching loads another model and survives reload', async ({ page }
   }
   await page.reload()
   await expect(page.getByTestId('sample-toy-truck')).toHaveAttribute('aria-checked', 'true')
-  for (const id of ['teapot', 'shoe', 'armchair']) {
+  for (const id of ['teapot', 'shoe', 'armchair', 'microscope', FIRST]) {
     await page.getByTestId(`sample-${id}`).click()
     await expect(page.getByTestId(`sample-${id}`)).toHaveAttribute('aria-checked', 'true')
     if (webgl) await viewerReady(page)
@@ -136,7 +139,7 @@ test('sample switching loads another model and survives reload', async ({ page }
 
 test('a failed model download shows the error state with retry', async ({ page }) => {
   let fail = true
-  await page.route('**/image-to-3d/armchair/model.glb', (route) => (fail ? route.abort() : route.continue()))
+  await page.route(`**/image-to-3d/${FIRST}/model.glb`, (route) => (fail ? route.abort() : route.continue()))
   await page.goto(DEMO)
   const viewer = page.getByTestId('viewer')
   await expect(page.getByRole('alert').or(viewer)).toBeVisible()
@@ -181,7 +184,7 @@ test('screenshots for visual review', async ({ page }, testInfo) => {
     await page.getByTestId('viewer-stage').screenshot({ path: resolve(SHOTS, `shot_${testInfo.project.name}_mode-${file}.png`) })
   }
   await page.getByRole('radio', { name: 'カラー', exact: true }).click()
-  for (const id of ['teapot', 'toy-truck', 'shoe']) {
+  for (const id of ['microscope', 'toy-truck', 'teapot', 'armchair', 'shoe']) {
     await page.getByTestId(`sample-${id}`).click()
     await viewerReady(page)
     await page.waitForTimeout(500)

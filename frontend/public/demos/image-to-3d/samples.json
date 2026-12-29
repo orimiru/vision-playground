@@ -3,10 +3,26 @@
  "demoId": "image-to-3d",
  "samples": [
   {
-   "id": "armchair",
+   "id": "candelabrum",
    "title": {
-    "ja": "ひじ掛け椅子",
-    "en": "Armchair"
+    "ja": "燭台（オウム）",
+    "en": "Candelabrum with parrot"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "microscope",
+   "title": {
+    "ja": "顕微鏡",
+    "en": "Microscope"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "toy-truck",
+   "title": {
+    "ja": "木のおもちゃ",
+    "en": "Wooden toy truck"
    },
    "thumbnail": "thumb.webp"
   },
@@ -19,10 +35,10 @@
    "thumbnail": "thumb.webp"
   },
   {
-   "id": "toy-truck",
+   "id": "armchair",
    "title": {
-    "ja": "木のおもちゃ",
-    "en": "Wooden toy truck"
+    "ja": "ひじ掛け椅子",
+    "en": "Armchair"
    },
    "thumbnail": "thumb.webp"
   },

@@ -4,6 +4,11 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ## Unreleased
 
+### 2026-12-29 — First impressions, on `dev`
+
+- Demo order changed so the most striking, complete demos come first (Empty Room AI opens the list; Count Anything is 11th; the two beta demos are last).
+- Image to 3D opens on a harder object, a Meissen candelabrum with a parrot (thin branches, holes, mixed materials); a microscope was added too. The four earlier samples are byte-identical.
+
 ### 2026-12-29 — Learning by trial and error (demo 12), on `dev`
 
 - `robot-rl`: a Franka arm learns to grasp and lift a cube with PPO on 4096 GPU-simulated environments in Isaac Sim; seven training stages replay as a grid of 16 arms or a single arm, tied to the learning curve (final policy 98/100, 992/1000 on a stress set; a failure is shown).

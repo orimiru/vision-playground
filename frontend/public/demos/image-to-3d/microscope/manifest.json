@@ -1,0 +1,205 @@
+{
+ "schemaVersion": 1,
+ "demoId": "image-to-3d",
+ "sampleId": "microscope",
+ "title": {
+  "ja": "顕微鏡",
+  "en": "Microscope"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-image",
+  "description": "Microscope, c. 1745–1765, France; gilt bronze mounts; maker not recorded. The Cleveland Museum of Art, Purchase from the J. H. Wade Fund, 1974.15 (Open Access image)",
+  "url": "https://clevelandart.org/art/1974.15",
+  "author": "The Cleveland Museum of Art (Open Access)",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "models": [
+  {
+   "name": "microsoft/TRELLIS-image-large",
+   "role": "image → 3D generation (sparse-structure flow, structured-latent flow, mesh and Gaussian decoders)",
+   "revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+   "license": "MIT",
+   "url": "https://huggingface.co/microsoft/TRELLIS-image-large"
+  },
+  {
+   "name": "facebook/dinov2-with-registers-large",
+   "role": "image features that condition the generator",
+   "revision": "e4c89a4e05589de9b3e188688a303d0f3c04d0f3",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/dinov2-with-registers-large"
+  },
+  {
+   "name": "ZhengPeng7/BiRefNet",
+   "role": "background removal",
+   "revision": "ee8863f3d5a45cee9a24359528309b5b8b8ced06",
+   "license": "MIT",
+   "url": "https://huggingface.co/ZhengPeng7/BiRefNet"
+  }
+ ],
+ "generation": {
+  "pipeline": "image-to-3d",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-29T13:17:09+00:00",
+  "configHash": "41f6197e5024d07a",
+  "dataKind": "model-output",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 16.5
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 636,
+  "imageHeight": 893,
+  "notes": {
+   "axes": "Right-handed, y up (glTF). The model places the object in its own canonical pose, so which side faces +z differs per sample; see inputView.",
+   "inputView": "Estimated orbit position from which the result looks most like the photo (silhouette + colour search over rendered views; an estimate, used for the initial camera). azimuthDeg 0 = camera on +z looking at the origin, positive towards +x; elevationDeg positive = camera above.",
+   "units": "Not metric. Normalised so the longest side of the bounding box is 1.0 and the box is centred on the origin. A single photo carries no scale.",
+   "model": "model.glb: one mesh, POSITION/NORMAL/TEXCOORD_0 float32, uint16 or uint32 indices, one embedded JPEG base-colour texture, no extensions.",
+   "uv": "glTF convention: origin at the top-left of the texture, v down.",
+   "points": "points.i16 is [pointCount, 3] int16; position = value / 32767 * pointHalfExtent, same frame as the mesh. colors.u8 is [pointCount, 3] sRGB.",
+   "stats": "raw = mesh as decoded by the model; cleaned = after removing floaters; reduced = after quadric decimation (before UV seams duplicate vertices; exportedVertices counts those).",
+   "unseen": "Everything not visible in the photo (back, underside, inside) is invented by the generative model.",
+   "timing": "data.generation.* was measured in the GPU worker process when the raw output was generated; generation.durationSec of this manifest may be shorter when that raw output was reused."
+  }
+ },
+ "assets": {
+  "input": {
+   "path": "input.webp",
+   "kind": "image",
+   "description": "Input photo",
+   "bytes": 29500
+  },
+  "cutout": {
+   "path": "cutout.webp",
+   "kind": "image",
+   "description": "Input with the background removed (alpha)",
+   "bytes": 39758
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 3602
+  },
+  "model": {
+   "path": "model.glb",
+   "kind": "model3d",
+   "description": "Generated mesh: y-up, unit size, embedded JPEG texture",
+   "bytes": 999448
+  },
+  "points": {
+   "path": "points.i16",
+   "kind": "binary",
+   "dtype": "int16",
+   "shape": [
+    40000,
+    3
+   ],
+   "description": "Surface samples, int16: value / 32767 * 0.5 = position",
+   "bytes": 240000
+  },
+  "colors": {
+   "path": "colors.u8",
+   "kind": "binary",
+   "dtype": "uint8",
+   "shape": [
+    40000,
+    3
+   ],
+   "description": "sRGB colour per surface sample",
+   "bytes": 120000
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 (input photo as published by its source; the generated 3D model, texture and point cloud are dedicated to the public domain)",
+  "notes": "Input photos: Cleveland Museum of Art Open Access, CC0 1.0. Generated geometry and texture are outputs of MIT-licensed models (TRELLIS-image-large, BiRefNet) and an Apache-2.0 model (DINOv2); published here under CC0 1.0."
+ },
+ "data": {
+  "version": 1,
+  "stats": {
+   "raw": {
+    "vertices": 142996,
+    "faces": 286040,
+    "components": 6,
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "area": 1.70244,
+    "size": [
+     0.3733,
+     0.4886,
+     0.9988
+    ]
+   },
+   "cleaned": {
+    "vertices": 140026,
+    "faces": 280116,
+    "components": 2,
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "area": 1.6615,
+    "size": [
+     0.3738,
+     1.0,
+     0.4892
+    ]
+   },
+   "reduced": {
+    "vertices": 12968,
+    "faces": 26000,
+    "components": 2,
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 7,
+    "area": 1.66687,
+    "size": [
+     0.3736,
+     0.9998,
+     0.489
+    ]
+   }
+  },
+  "floaters": {
+   "components": 6,
+   "componentsKept": 2,
+   "facesRemoved": 5924,
+   "windingFlipped": false
+  },
+  "exportedVertices": 18098,
+  "exportedFaces": 26000,
+  "textureSize": 1024,
+  "colorSource": "gaussians",
+  "pointCount": 40000,
+  "pointHalfExtent": 0.5,
+  "inputView": {
+   "azimuthDeg": 330.0,
+   "elevationDeg": 10.0
+  },
+  "generation": {
+   "seed": 42,
+   "occupiedVoxels": 5774,
+   "gaussians": 184768,
+   "timingSec": {
+    "mattingSec": 3.7,
+    "imageEncoderSec": 0.36,
+    "importSec": 0.0,
+    "sparseStructureSec": 8.21,
+    "structuredLatentSec": 5.96,
+    "meshDecoderSec": 1.19,
+    "gaussianDecoderSec": 1.05,
+    "totalSec": 20.61
+   },
+   "vramMb": {
+    "peakTorchAllocatedMb": 6236.0,
+    "peakTorchReservedMb": 8240.0,
+    "peakDeviceUsedMb": 8595.1,
+    "deviceUsedBeforeMb": 287.1
+   },
+   "postprocessSec": 15.02,
+   "versions": {
+    "torch": "2.14.1+cu130",
+    "spconv": "2.3.8",
+    "cuda": "13.0",
+    "trellisCommit": "193e0502b5cb3eb5997ec457d5340e95d09b158e"
+   }
+  }
+ }
+}

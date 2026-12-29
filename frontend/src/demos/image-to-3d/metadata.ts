@@ -7,7 +7,9 @@ const metadata: DemoMetadata = {
   tags: ['3d-generation', 'mesh', 'single-image', 'glb'],
   technologies: ['TRELLIS', 'DINOv2', 'BiRefNet', 'FlexiCubes', 'Quadric Decimation', 'glTF', 'Three.js'],
   inferenceModes: ['precomputed', 'interactive'],
-  thumbnail: 'demos/image-to-3d/armchair/thumb.webp',
+  thumbnail: 'demos/image-to-3d/candelabrum/thumb.webp',
+  // hardest-looking good result first; everyday objects (the business use cases) follow
+  sampleOrder: ['candelabrum', 'microscope', 'toy-truck', 'teapot', 'armchair', 'shoe'],
   hasSamples: true,
   status: 'ready',
   supportedDevices: ['mobile', 'desktop'],

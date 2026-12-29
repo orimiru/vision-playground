@@ -29,7 +29,7 @@ NEED_FREE_MB = 12000
 HERE = Path(__file__).resolve().parent
 _SPECS = json.loads((HERE / "models.json").read_text())
 MODELS = [{k: m[k] for k in ("name", "role", "revision", "license", "url")} for m in _SPECS["models"]]
-SAMPLE_ORDER = ["armchair", "teapot", "toy-truck", "shoe"]
+SAMPLE_ORDER = ["candelabrum", "microscope", "toy-truck", "teapot", "armchair", "shoe"]
 
 RAW = DATA_RAW / "image-to-3d"
 OUT_DEBUG = REPO_ROOT / "outputs" / "image-to-3d"
