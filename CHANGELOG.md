@@ -8,7 +8,8 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 - Fixed: the ImageStage zoom buttons sat over the image and, at phone width, hid objects and swallowed taps (a Count Anything tap zoomed instead of counting). They now sit in a row below the image.
 - Review specs: `review-count` scrolls the stage into view and names screenshots per browser profile; new `review-motion` captures the in-browser pose result.
-- Full run with every review switch on: e2e 478 passed / 6 skipped; `make check` green. Report written to `outputs/verification/index.html` (git-ignored).
+- Samples are ordered for first-time visitors (`sampleOrder` in each demo's `metadata.ts`, clearest result first): count-anything opens on `tools`, paper-to-excel on `order-form`, find-anything on `tool-wall`; the weak `slicing-steak`, `office` (empty-room) and `work-desk` samples are shown last. The count-anything `push-pins` sample was removed.
+- Full run with every review switch on (before the reordering): e2e 478 passed / 6 skipped; `make check` green. Report written to `outputs/verification/index.html` (git-ignored).
 
 ### 2026-12-29 — All ten demos landed
 

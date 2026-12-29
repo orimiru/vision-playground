@@ -16,6 +16,8 @@ export interface DemoMetadata {
   inferenceModes: InferenceMode[]
   /** Path relative to public/, e.g. "demos/count-anything/thumb.webp". */
   thumbnail?: string
+  /** Display order of samples, clearest result first; unlisted samples follow in index order. The first one is the default. */
+  sampleOrder?: string[]
   /** True when public/demos/<id>/samples.json exists (pipeline-generated). */
   hasSamples: boolean
   status: DemoStatus

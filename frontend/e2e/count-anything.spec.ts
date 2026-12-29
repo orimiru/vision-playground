@@ -37,7 +37,7 @@ test('tap an object → similar objects are counted; slider, views and reset wor
   await expect(page.getByTestId('hint')).toBeVisible()
   await expect(page.getByTestId('count')).toHaveText('–')
 
-  await tapCandidate(page, 'vegetable-stand', biggest)
+  await tapCandidate(page, 'tools', biggest)
   const count = page.getByTestId('count')
   await expect(count).not.toHaveText('–')
   const initial = Number(await count.textContent())
@@ -63,24 +63,24 @@ test('tap an object → similar objects are counted; slider, views and reset wor
 
 test('sample switching loads another image and survives reload', async ({ page }) => {
   await page.goto(DEMO)
-  await page.getByTestId('sample-push-pins').click()
-  await expect(page).toHaveURL(/sample=push-pins/)
-  await expect(page.getByTestId('sample-push-pins')).toHaveAttribute('aria-checked', 'true')
-  await tapCandidate(page, 'push-pins', biggest)
+  await page.getByTestId('sample-vegetable-stand').click()
+  await expect(page).toHaveURL(/sample=vegetable-stand/)
+  await expect(page.getByTestId('sample-vegetable-stand')).toHaveAttribute('aria-checked', 'true')
+  await tapCandidate(page, 'vegetable-stand', biggest)
   await expect(page.getByTestId('count')).not.toHaveText('–')
   await page.reload()
-  await expect(page.getByTestId('sample-push-pins')).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByTestId('sample-vegetable-stand')).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByTestId('count')).toHaveText('–')
 })
 
 test('an unknown sample id falls back to the first sample', async ({ page }) => {
   await page.goto(`${DEMO}?sample=nope`)
-  await expect(page.getByTestId('sample-vegetable-stand')).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByTestId('sample-tools')).toHaveAttribute('aria-checked', 'true')
 })
 
 test('a failed asset request shows the error state with retry', async ({ page }) => {
   let fail = true
-  await page.route('**/count-anything/vegetable-stand/features.f16', (route) => (fail ? route.abort() : route.continue()))
+  await page.route('**/count-anything/tools/features.f16', (route) => (fail ? route.abort() : route.continue()))
   await page.goto(DEMO)
   await expect(page.getByRole('alert')).toContainText('データを読み込めませんでした')
   fail = false

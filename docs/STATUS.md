@@ -8,7 +8,7 @@ Nothing is marked done on the strength of "the code exists".
 
 | Demo | UI | Pipeline | Assets | Test | Mobile | License | Status |
 |---|---|---|---|---|---|---|---|
-| 01 count-anything | VERIFIED | VERIFIED | READY (2 strong samples: vegetable-stand, tools; push-pins is weak) | VERIFIED (unit + e2e ×4 profiles) | READY (emulated 390 px; real iPhone not tested) | READY (see audit open points) | READY |
+| 01 count-anything | VERIFIED | VERIFIED | READY (2 samples: tools first, then vegetable-stand; the weak push-pins sample was removed) | VERIFIED (unit + e2e ×4 profiles) | READY (emulated 390 px; real iPhone not tested) | READY (see audit open points) | READY |
 | 02 change-detection | VERIFIED | VERIFIED | READY (4 partly synthetic pairs — real CC0 photo + scripted edits; no real two-shot pair) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated) | READY (trademarks in photos, see audit) | READY |
 | 03 empty-room | VERIFIED | VERIFIED (Grounding DINO → SAM 2.1 → LaMa / SDXL inpainting with hallucination check; 5 labels and 1 candidate hand-curated, flagged in the data) | READY (living-room and bedroom good; office offers only 3 pieces — shelf and trunk were dropped because removal looked bad; some mixed selections show small artefacts) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated; pinch zoom untested on a device) | READY (SDXL is Open RAIL++-M, see audit) | READY |
 | 04 video-manual | VERIFIED | VERIFIED (runs; **text quality is draft-level** — roughly a third of steps wrong or vague) | READY (3 clips: coffee good, steak weak, chip mixed; no packing/assembly clip) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated; iPhone video/print untested) | VERIFIED (CC BY attribution shown) | IN_PROGRESS (shown as beta) |
@@ -57,7 +57,7 @@ TROUBLESHOOTING; a reboot ends every session on the machine).
 
 - `make check`: passed — ruff and oxlint clean, `tsc -b` clean, pytest 220 passed /
   1 skipped, Vitest 356 passed, assets-check ok (49.8 MB published), production build ok
-- `make e2e`: 478 passed, 6 skipped with every review-screenshot switch on (a plain run
+- `make e2e`: 470 passed, 6 skipped with every review-screenshot switch on (a plain run
   skips the opt-in screenshot tests; the 6 are Chromium-only camera and screenshot tests) — desktop/mobile Chromium and WebKit, Pages-like server with the CSP
 - Not run: real Safari / real iPhone; GPU-marked pytest in CI
 

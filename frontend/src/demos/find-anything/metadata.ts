@@ -9,6 +9,7 @@ const metadata: DemoMetadata = {
   // The text encoder does not run in the browser: only precomputed words can be searched.
   inferenceModes: ['precomputed', 'interactive'],
   thumbnail: 'demos/find-anything/tool-wall/thumb.webp',
+  sampleOrder: ['tool-wall', 'kitchen', 'office', 'work-desk'],
   hasSamples: true,
   status: 'ready',
   supportedDevices: ['mobile', 'desktop'],

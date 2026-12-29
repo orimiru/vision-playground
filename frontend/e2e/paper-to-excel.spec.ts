@@ -4,7 +4,8 @@ import { expect, test, type Page } from '@playwright/test'
 const URL = './playground/paper-to-excel'
 
 async function open(page: Page, sample?: string) {
-  await page.goto(sample ? `${URL}?sample=${sample}` : URL)
+  // The tests were written against the invoice; it is no longer the default sample.
+  await page.goto(`${URL}?sample=${sample ?? 'invoice'}`)
   await expect(page.getByTestId('paper-to-excel')).toBeVisible()
   await expect(page.getByTestId('image-photo')).toBeVisible()
 }
@@ -155,7 +156,7 @@ test('XLSX and JSON downloads are produced in the browser', async ({ page }) => 
 test('a failing table asset shows the error state and can be retried', async ({ page }) => {
   let fail = true
   await page.route('**/demos/paper-to-excel/invoice/table.json', (route) => (fail ? route.abort() : route.continue()))
-  await page.goto(URL)
+  await page.goto(`${URL}?sample=invoice`)
   const alert = page.getByRole('alert')
   await expect(alert).toBeVisible()
   await expect(alert).toContainText('table.json')
@@ -169,12 +170,12 @@ test('a malformed table asset is rejected by the schema, not rendered', async ({
   await page.route('**/demos/paper-to-excel/invoice/table.json', (route) =>
     route.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: 1, table: { cells: [] } }) }),
   )
-  await page.goto(URL)
+  await page.goto(`${URL}?sample=invoice`)
   await expect(page.getByRole('alert')).toContainText('table.json')
 })
 
 test('english strings are present', async ({ page }) => {
-  await page.goto(`${URL}?lang=en`)
+  await page.goto(`${URL}?sample=invoice&lang=en`)
   await expect(page.getByRole('button', { name: 'Show low-confidence cells' })).toBeVisible()
   await expect(page.getByText('Column totals (automatic)')).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Corrected' })).toBeVisible()

@@ -21,7 +21,7 @@ async function overlayHasHighlight(page: Page) {
 }
 
 test('pick a word → regions are highlighted and ranked; threshold, views and reset work', async ({ page }) => {
-  await page.goto(DEMO)
+  await page.goto(`${DEMO}?sample=work-desk`)
   await expect(page.getByRole('heading', { level: 1, name: 'Find Anything' })).toBeVisible()
   await expect(page.getByTestId('mode-precomputed')).toBeVisible()
   await expect(page.getByTestId('mode-interactive')).toBeVisible()
@@ -74,7 +74,7 @@ test('a word that is not in the photo gives an honest empty result', async ({ pa
 })
 
 test('the search box only filters the precomputed words', async ({ page }) => {
-  await page.goto(DEMO)
+  await page.goto(`${DEMO}?sample=work-desk`)
   const input = page.getByTestId('query-input')
   await input.fill('とけ') // kana reading of 時計
   await expect(page.getByTestId('query-clock')).toBeVisible()
@@ -90,7 +90,7 @@ test('the search box only filters the precomputed words', async ({ page }) => {
 })
 
 test('switching language changes the word labels and keeps the selection', async ({ page }) => {
-  await page.goto(DEMO)
+  await page.goto(`${DEMO}?sample=work-desk`)
   await expect(page.getByTestId('query-clock')).toHaveText('時計')
   await page.getByTestId('query-clock').click()
   await expect(count(page)).not.toHaveText('–')
@@ -153,7 +153,7 @@ test('sample switching loads another image with its own words and survives reloa
 test('a failed asset request shows the error state with retry', async ({ page }) => {
   let fail = true
   await page.route('**/find-anything/work-desk/regions.f16', (route) => (fail ? route.abort() : route.continue()))
-  await page.goto(DEMO)
+  await page.goto(`${DEMO}?sample=work-desk`)
   await expect(page.getByRole('alert')).toContainText('データを読み込めませんでした')
   fail = false
   await page.getByRole('button', { name: '再試行' }).click()

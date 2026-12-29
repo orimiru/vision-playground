@@ -7,7 +7,7 @@ const metadata: DemoMetadata = {
   tags: ['change detection', 'registration', 'inspection'],
   technologies: ['SIFT', 'RANSAC Homography', 'Photometric Normalization', 'DINOv2', 'Connected Components', 'Canvas'],
   inferenceModes: ['precomputed', 'interactive'],
-  thumbnail: 'demos/change-detection/tools/thumb.webp',
+  thumbnail: 'demos/change-detection/shelf/thumb.webp',
   hasSamples: true,
   status: 'ready',
   supportedDevices: ['mobile', 'desktop'],

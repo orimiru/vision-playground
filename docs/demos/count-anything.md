@@ -32,7 +32,6 @@ Tap one object; every similar object is found and counted.
 | id | Source | Licence | Candidates |
 |---|---|---|---|
 | `vegetable-stand` | USDA (Flickr `USDAgov`) | Public Domain Mark 1.0 | 163 |
-| `push-pins` | rawpixel 6052622 | CC0 1.0 | 65 |
 | `tools` | Wikimedia Commons `Tools 66.jpg` (Wilfredo Rodríguez) | CC0 1.0 | 71 |
 
 ## What was checked (2026-12-28)
@@ -64,3 +63,11 @@ uv run python pipelines/count-anything/fetch_samples.py
 make infer DEMO=count-anything
 REVIEW=1 make e2e ARGS="review-count --project=desktop-chromium"   # visual check
 ```
+
+## Sample order (2026-12-29)
+
+`tools` is shown first: tapping a wrench selects exactly the six wrenches, which is the
+clearest result for a first-time visitor. `vegetable-stand` is second (striped squash and
+pattypan are clean; a zucchini tap also picks up two striped squash). `push-pins` was
+removed from the published samples because a tap selected pins of other colours.
+Mentions of `push-pins` above describe the removed sample.

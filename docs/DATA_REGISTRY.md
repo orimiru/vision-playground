@@ -6,8 +6,7 @@ Every input image, video or dataset behind a published sample. Raw files live in
 | Demo / sample | What | Origin | Author | Licence | Fetch / generate |
 |---|---|---|---|---|---|
 | count-anything / vegetable-stand | farmers-market produce photo | [Flickr USDAgov 19047618349](https://www.flickr.com/photos/41284017@N08/19047618349) | U.S. Department of Agriculture | Public Domain Mark 1.0 (US federal government work) | `pipelines/count-anything/fetch_samples.py` |
-| count-anything / push-pins | push pins photo | [rawpixel 6052622](https://www.rawpixel.com/image/6052622/free-public-domain-cc0-photo) | rawpixel public-domain collection | CC0 1.0 | 〃 |
-| count-anything / tools | tool flat-lay photo | [Commons: Tools 66.jpg](https://commons.wikimedia.org/wiki/File:Tools_66.jpg) | Wilfredo Rodríguez (Wilfredor) | CC0 1.0 | 〃 |
+| count-anything / tools | tool flat-lay photo | [Commons: Tools 66.jpg](https://commons.wikimedia.org/wiki/File:Tools_66.jpg) | Wilfredo Rodríguez (Wilfredor) | CC0 1.0 | `pipelines/count-anything/fetch_samples.py` |
 | motion-coach / half-squat | CDC "Muscle Strengthening at Home – Half squat", excerpt 16.75–32.65 s | [Commons file](https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Half_squat.webm) (SHA-1 `ae93e0db…`) | Centers for Disease Control and Prevention | Public domain (PD-USGov-HHS-CDC, per Commons) | `pipelines/motion-coach/fetch_sample.py` |
 | motion-coach / overhead-press | CDC "… – Overhead Press", excerpt 24.2–36.4 s, cropped | [Commons file](https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Overhead_Press.webm) (SHA-1 `dc06e551…`) | 〃 | 〃 | 〃 |
 | measure-anything / rgbd-cabinet | TUM RGB-D `freiburg3_cabinet`, RGB 1341841297.474593 | [TUM RGB-D benchmark](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) (Sturm et al., IROS 2012) | TUM Computer Vision Group | CC BY 4.0 | `pipelines/measure-anything/fetch_data.py` |

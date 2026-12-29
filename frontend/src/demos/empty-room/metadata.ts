@@ -8,6 +8,7 @@ const metadata: DemoMetadata = {
   technologies: ['Grounding DINO', 'SAM 2.1', 'LaMa', 'Shadow heuristic', 'Canvas compositing'],
   inferenceModes: ['precomputed', 'interactive'],
   thumbnail: 'demos/empty-room/living-room/thumb.webp',
+  sampleOrder: ['living-room', 'bedroom', 'office'],
   hasSamples: true,
   status: 'ready',
   supportedDevices: ['mobile', 'desktop'],

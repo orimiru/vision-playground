@@ -9,7 +9,7 @@ the licence statement was read at the source named in the registry on the date g
 |---|---|---|---|---|---|
 | SAM 2.1 Hiera-L | model (outputs published) | Apache-2.0 | allowed | masks/polygons derived from it: allowed | 2026-12-28, HF model card metadata |
 | DINOv2 ViT-B/14 | model (outputs published) | Apache-2.0 | allowed | feature vectors derived from it: allowed | 2026-12-28, HF model card metadata |
-| count-anything images (3) | photos | Public Domain Mark / CC0 | allowed | allowed | 2026-12-28, via Openverse licence metadata + landing page URL recorded |
+| count-anything images (2) | photos | Public Domain Mark / CC0 | allowed | allowed | 2026-12-28, via Openverse licence metadata + landing page URL recorded |
 | MediaPipe Pose Landmarker lite/full + tasks-vision wasm | model + runtime **shipped to visitors** | Apache-2.0 | allowed | allowed with licence text (`wasm/LICENSE.txt` shipped) | 2026-12-28, model card PDF + npm package |
 | CDC exercise clips (2) | video | Public domain (US federal work) | allowed | allowed | 2026-12-28, Commons API metadata of the exact files |
 | TUM RGB-D frames (2) | dataset frames | CC BY 4.0 | allowed with attribution | allowed with attribution + changes indicated (in manifests) | 2026-12-28, official dataset page |
@@ -33,9 +33,6 @@ Remaining demos: added as they land.
 
 ## Open points for the owner
 
-- **rawpixel CC0 images**: licence metadata comes from Openverse and the landing pages
-  are titled "public domain / CC0"; the landing pages themselves were not opened in a
-  browser during this audit. Re-check before publishing, or replace with own photos.
 - **Public Domain Mark** (USDA photo) is a statement that a work is free of known
   copyright, not a licence grant; US federal government works are public domain in the
   US. Low risk, but own photos remove the question.

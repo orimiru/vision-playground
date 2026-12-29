@@ -31,3 +31,10 @@ export function loadDemoComponent(id: string): Promise<{ default: DemoComponent 
   if (!load) return Promise.reject(new Error(`demo "${id}" has no Demo.tsx`))
   return load()
 }
+
+/** Samples named in `order` first (in that order), the rest as they come. */
+export function orderSamples<T extends { id: string }>(samples: T[], order?: string[]): T[] {
+  if (!order?.length) return samples
+  const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length)
+  return samples.map((s, i) => [s, i] as const).sort((a, b) => rank(a[0].id) - rank(b[0].id) || a[1] - b[1]).map(([s]) => s)
+}

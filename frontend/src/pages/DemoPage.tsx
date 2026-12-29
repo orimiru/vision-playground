@@ -6,7 +6,7 @@ import { SampleSelector } from '@/components/SampleSelector'
 import { ErrorBoundary, ErrorState, LoadingState } from '@/components/States'
 import { demoAssetBase } from '@/lib/assets'
 import { loadManifest, loadSamplesIndex, type Manifest } from '@/lib/manifest'
-import { getDemo, loadDemoComponent } from '@/lib/registry'
+import { getDemo, loadDemoComponent, orderSamples } from '@/lib/registry'
 import type { DemoComponent, DemoMetadata, SampleEntry } from '@/types/demo'
 import { NotFound } from './NotFound'
 
@@ -36,7 +36,7 @@ function useSampleData(demo: DemoMetadata, requested: string | null) {
     const ac = new AbortController()
     setData((d) => (d.state === 'ready' ? d : { state: 'loading' }))
     ;(async () => {
-      const samples = await loadSamplesIndex(demoAssetBase(demo.id), ac.signal)
+      const samples = orderSamples(await loadSamplesIndex(demoAssetBase(demo.id), ac.signal), demo.sampleOrder)
       // Unknown ?sample= values fall back to the first sample instead of erroring.
       const sampleId = samples.find((s) => s.id === requested)?.id ?? samples[0]?.id
       if (!sampleId) throw new Error('no samples')

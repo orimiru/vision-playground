@@ -16,7 +16,7 @@ Open work only. Completed items move to `CHANGELOG.md`. IDs are stable.
 | P1-06 | Real iPhone Safari pass over every demo | notes per demo in STATUS "Mobile" column | deployed preview or LAN dev server |
 | P1-08 | Replace find-anything `work-desk` (private person's desk) and add a brand-free product shelf sample | own photos in place, pipeline re-run | photos |
 | P1-09 | Empty Room: replace the `office` sample with a less cluttered room (only 3 removable pieces now); detect the bedroom sofa separately | "remove all" empties every sample | photos |
-| P1-10 | Weak samples: count-anything `push-pins`, video-manual `slicing-steak` | replaced with own footage/photos | photos |
+| P1-10 | Weak samples: video-manual `slicing-steak`, empty-room `office`, find-anything `work-desk` (all shown last) and a third count-anything sample (push-pins was removed) | replaced with own footage/photos | photos |
 | P1-07 | Contact channel in `frontend/src/config/site.ts` | owner-provided address/form set | owner |
 
 ## P2 — quality
