@@ -1,0 +1,82 @@
+{
+  "name": "Visual Anomaly (VisA) dataset",
+  "authors": "Yang Zou, Jongheon Jeong, Latha Pemula, Dongqing Zhang, Onkar Dabeer (Amazon)",
+  "paper": "SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation, ECCV 2022, arXiv:2207.14315",
+  "homepage": "https://github.com/amazon-science/spot-diff",
+  "registry": "https://registry.opendata.aws/visa/",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseStatements": [
+    {
+      "url": "https://github.com/amazon-science/spot-diff (README, section 'Data License')",
+      "quote": "The data is released under the CC BY 4.0 license.",
+      "readOn": "2026-12-29"
+    },
+    {
+      "url": "https://github.com/amazon-science/spot-diff/blob/main/NOTICE",
+      "quote": "The dataset is made available under the Creative Common Attribution 4.0 license. See the LICENSE-DATASET file.",
+      "readOn": "2026-12-29"
+    },
+    {
+      "url": "https://registry.opendata.aws/visa/",
+      "quote": "License: https://creativecommons.org/licenses/by/4.0/",
+      "readOn": "2026-12-29"
+    }
+  ],
+  "attribution": "Images: Visual Anomaly (VisA) dataset by Zou et al. (Amazon), CC BY 4.0 — resized and re-encoded; heat maps and scores added by this project.",
+  "download": {
+    "note": "The publisher's own download is https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar (an S3 bucket; not contacted — project rule). The archive below is a third-party copy on the Hugging Face Hub; it contains the publisher's LICENSE-DATASET file, and its split_csv/1cls.csv is byte-identical to the one in the publisher's GitHub repository (checked by fetch_samples.py).",
+    "url": "https://huggingface.co/datasets/hdtech/visual_anomaly_dataset/resolve/aea1f3af8b80b22e9437e02e88c11f87630c9091/visual_anomaly_(visa)_dataset.zip",
+    "sha256": "b8ec5809854cc2da917715517a181a50d201d828210e6e866f921b2914fd1950",
+    "bytes": 1908228921,
+    "root": "visual_anomaly_(visa)_dataset",
+    "splitCsv": "https://raw.githubusercontent.com/amazon-science/spot-diff/2a692ab575001cbde74d402d897a7286086c6199/split_csv/1cls.csv"
+  },
+  "categories": [
+    {
+      "id": "pcb4",
+      "title": { "ja": "電子基板", "en": "Circuit board" },
+      "description": "VisA category 'pcb4': a small charger circuit board photographed from above"
+    },
+    {
+      "id": "cashew",
+      "title": { "ja": "カシューナッツ", "en": "Cashew nut" },
+      "description": "VisA category 'cashew': a single cashew nut on a dark mat"
+    },
+    {
+      "id": "chewinggum",
+      "title": { "ja": "ガム", "en": "Chewing gum" },
+      "description": "VisA category 'chewinggum': a single piece of chewing gum on a dark mat"
+    },
+    {
+      "id": "capsules",
+      "title": { "ja": "カプセル", "en": "Capsules" },
+      "description": "VisA category 'capsules': about twenty soft capsules scattered at random"
+    }
+  ],
+  "defectTypes": {
+    "missing": { "ja": "部品の欠落", "en": "missing part" },
+    "extra": { "ja": "余分な部品", "en": "extra part" },
+    "dirt": { "ja": "汚れ", "en": "dirt" },
+    "wrong place": { "ja": "位置ずれ", "en": "wrong place" },
+    "damage": { "ja": "破損", "en": "damage" },
+    "burnt": { "ja": "焦げ", "en": "burnt" },
+    "scratch": { "ja": "傷", "en": "scratch" },
+    "small holes": { "ja": "小さな穴", "en": "small holes" },
+    "small scratches": { "ja": "小さな傷", "en": "small scratches" },
+    "corner or edge breakage": { "ja": "端の欠け", "en": "corner or edge breakage" },
+    "same colour spot": { "ja": "同系色の斑点", "en": "same-colour spot" },
+    "different colour spot": { "ja": "変色した斑点", "en": "different-colour spot" },
+    "middle breakage": { "ja": "中央の割れ", "en": "middle breakage" },
+    "stuck together": { "ja": "くっつき", "en": "stuck together" },
+    "similar colour spot": { "ja": "同系色の斑点", "en": "similar-colour spot" },
+    "chunk of gum missing": { "ja": "欠け", "en": "chunk missing" },
+    "small cracks": { "ja": "小さなひび", "en": "small cracks" },
+    "corner missing": { "ja": "角の欠け", "en": "corner missing" },
+    "scratches": { "ja": "傷", "en": "scratches" },
+    "bubble": { "ja": "気泡", "en": "bubble" },
+    "discolor": { "ja": "変色", "en": "discolouration" },
+    "leak": { "ja": "漏れ", "en": "leak" },
+    "misshape": { "ja": "変形", "en": "misshapen" }
+  }
+}

@@ -52,6 +52,7 @@ invalidate caches — bump `VERSION` if a shared change alters outputs.
 | pick-and-place | Isaac Sim 6.2 (PhysX on CPU, RTX rendering on the GPU; child process) | not published | not published — see `docs/demos/pick-and-place.md`, "Numbers kept internal" |
 | robot-il | Isaac Sim 6.2 (PhysX CPU + RTX camera; child process) → own PyTorch behaviour-cloning training | not published | not published — see `docs/demos/robot-il.md`, "Numbers kept internal" |
 | robot-rl | Isaac Sim 6.2 PhysX on the GPU (4096 environments) + PPO (rsl_rl), run by `pipelines/robot-rl/run_gpu.py`; export is CPU | not published | not published — see `docs/demos/robot-rl.md`, "Numbers kept internal" |
+| anomaly-inspect | DINOv2 ViT-B/14 (fp16) + exact nearest-neighbour on a 1.0–2.3 M-patch memory kept on the GPU | 21–60 s / category | 2.9–5.0 GB |
 | paper-to-excel | PP-OCRv5 (CPU) | 23–38 s | 0 |
 
 Pipelines whose model runs in a child process report their own peak through `Result.peak_vram_mb`.

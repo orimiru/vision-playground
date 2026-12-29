@@ -1,0 +1,235 @@
+{
+ "schemaVersion": 1,
+ "demoId": "anomaly-inspect",
+ "sampleId": "cashew",
+ "title": {
+  "ja": "カシューナッツ",
+  "en": "Cashew nut"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-dataset",
+  "description": "VisA category 'cashew': a single cashew nut on a dark mat. Visual Anomaly (VisA) dataset — SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation, ECCV 2022, arXiv:2207.14315. Changes: resized, re-encoded as WebP, tiled into contact sheets.",
+  "url": "https://github.com/amazon-science/spot-diff",
+  "author": "Yang Zou, Jongheon Jeong, Latha Pemula, Dongqing Zhang, Onkar Dabeer (Amazon)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "models": [
+  {
+   "name": "facebook/dinov2-base",
+   "role": "frozen feature extractor (patch tokens); the only learned component — never trained on these products",
+   "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/dinov2-base"
+  }
+ ],
+ "generation": {
+  "pipeline": "anomaly-inspect",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-29T13:24:11+00:00",
+  "configHash": "c505fce1e1307423",
+  "dataKind": "model-output",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 20.74,
+  "peakVramMb": 2935.73193359375
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 512,
+  "imageHeight": 473,
+  "notes": {
+   "score": "image score = mean of the top 1 % patch distances, divided by the calibrated threshold and multiplied by 50; so 50 is the default threshold. flagged when score >= threshold",
+   "threshold": "calibrated on held-out GOOD training photos only: mean + 3 standard deviations of their scores",
+   "heat": "uint8 [numPublished, gridH, gridW], row-major, same order as items.json; value / 2 is on the score scale; cell (0,0) is the top-left patch",
+   "truth": "defect outlines from the dataset's masks: list of polygons, each flat [x0, y0, x1, y1, ...] in published-image pixels",
+   "all": "display scores and labels (true = defective per the dataset) of EVERY test image of the category, published or not",
+   "metrics": "imageAuroc over all test images; pixelAuroc over all pixels of all test images at 256 px short side",
+   "items": "published subset: per class, evenly spaced by score rank including the lowest and highest; sorted by score, highest first"
+  }
+ },
+ "assets": {
+  "img00": {
+   "path": "t00.webp",
+   "kind": "image",
+   "bytes": 44658
+  },
+  "img01": {
+   "path": "t01.webp",
+   "kind": "image",
+   "bytes": 53400
+  },
+  "img02": {
+   "path": "t02.webp",
+   "kind": "image",
+   "bytes": 57268
+  },
+  "img03": {
+   "path": "t03.webp",
+   "kind": "image",
+   "bytes": 57034
+  },
+  "img04": {
+   "path": "t04.webp",
+   "kind": "image",
+   "bytes": 52692
+  },
+  "img05": {
+   "path": "t05.webp",
+   "kind": "image",
+   "bytes": 57502
+  },
+  "img06": {
+   "path": "t06.webp",
+   "kind": "image",
+   "bytes": 54998
+  },
+  "img07": {
+   "path": "t07.webp",
+   "kind": "image",
+   "bytes": 57354
+  },
+  "img08": {
+   "path": "t08.webp",
+   "kind": "image",
+   "bytes": 51892
+  },
+  "img09": {
+   "path": "t09.webp",
+   "kind": "image",
+   "bytes": 46262
+  },
+  "img10": {
+   "path": "t10.webp",
+   "kind": "image",
+   "bytes": 59188
+  },
+  "img11": {
+   "path": "t11.webp",
+   "kind": "image",
+   "bytes": 46962
+  },
+  "img12": {
+   "path": "t12.webp",
+   "kind": "image",
+   "bytes": 49034
+  },
+  "img13": {
+   "path": "t13.webp",
+   "kind": "image",
+   "bytes": 49596
+  },
+  "img14": {
+   "path": "t14.webp",
+   "kind": "image",
+   "bytes": 55690
+  },
+  "img15": {
+   "path": "t15.webp",
+   "kind": "image",
+   "bytes": 57604
+  },
+  "img16": {
+   "path": "t16.webp",
+   "kind": "image",
+   "bytes": 54644
+  },
+  "img17": {
+   "path": "t17.webp",
+   "kind": "image",
+   "bytes": 46320
+  },
+  "img18": {
+   "path": "t18.webp",
+   "kind": "image",
+   "bytes": 49782
+  },
+  "img19": {
+   "path": "t19.webp",
+   "kind": "image",
+   "bytes": 47044
+  },
+  "img20": {
+   "path": "t20.webp",
+   "kind": "image",
+   "bytes": 50946
+  },
+  "img21": {
+   "path": "t21.webp",
+   "kind": "image",
+   "bytes": 47888
+  },
+  "img22": {
+   "path": "t22.webp",
+   "kind": "image",
+   "bytes": 50620
+  },
+  "img23": {
+   "path": "t23.webp",
+   "kind": "image",
+   "bytes": 48094
+  },
+  "thumbs": {
+   "path": "thumbs.webp",
+   "kind": "image",
+   "bytes": 40882
+  },
+  "heat": {
+   "path": "heat.u8",
+   "kind": "binary",
+   "dtype": "uint8",
+   "shape": [
+    24,
+    48,
+    52
+   ],
+   "description": "per published test image, patch-grid anomaly map; value = 2 × display score scale (100 = default threshold)",
+   "bytes": 59904
+  },
+  "good": {
+   "path": "good.webp",
+   "kind": "image",
+   "bytes": 45022
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 7926
+  },
+  "card": {
+   "path": "card.webp",
+   "kind": "image",
+   "bytes": 36916
+  },
+  "items": {
+   "path": "items.json",
+   "kind": "json",
+   "bytes": 9876
+  }
+ },
+ "license": {
+  "assets": "CC BY 4.0 (photos: VisA dataset, resized and re-encoded; heat maps, scores and outlines derived by this project)",
+  "notes": "Images: Visual Anomaly (VisA) dataset by Zou et al. (Amazon), CC BY 4.0 — resized and re-encoded; heat maps and scores added by this project."
+ },
+ "data": {
+  "trainGood": 450,
+  "memoryImages": 405,
+  "calibrationImages": 45,
+  "memoryPatches": 1010880,
+  "testGood": 50,
+  "testDefect": 100,
+  "imageAuroc": 0.98,
+  "pixelAuroc": 0.997,
+  "defaultThreshold": 50,
+  "grid": [
+   52,
+   48
+  ],
+  "thumb": {
+   "width": 104,
+   "height": 96,
+   "columns": 6
+  },
+  "attribution": "Images: Visual Anomaly (VisA) dataset by Zou et al. (Amazon), CC BY 4.0 — resized and re-encoded; heat maps and scores added by this project."
+ }
+}

@@ -33,6 +33,7 @@ the licence statement was read at the source named in the registry on the date g
 | rsl_rl 6.1.0 (`rsl-rl-lib`) | PPO library used offline for training (robot-rl) | BSD-3-Clause | allowed | not redistributed | 2026-12-29, PyPI metadata |
 | Isaac Lab "lift" task design (reward terms, PPO settings) | re-implemented from the published task definition for robot-rl; no code copied, Isaac Lab not installed | BSD-3-Clause (source) | allowed | n/a | 2026-12-29, SPDX headers on the docs site only |
 | robot-il policy and recordings | own code and weights (no pretrained backbone, no third-party dataset); RTX-rendered camera frames of own primitives + the Apache-licensed robot | own work / CC0 | allowed | allowed (same reading of the NVIDIA terms as pick-and-place) | 2026-12-29 |
+| VisA dataset photos (4 categories, 120 photos published, downsized) | dataset images | CC BY 4.0 | allowed with attribution | allowed with attribution + changes indicated (manifests, page) | 2026-12-29, publisher's GitHub README + NOTICE + LICENSE-DATASET, AWS Open Data registry page |
 
 Remaining demos: added as they land.
 
@@ -57,6 +58,7 @@ Remaining demos: added as they land.
 - **pick-and-place / Isaac Sim**: the owner accepted NVIDIA's terms on 2026-12-29. The agreements were not read in full by the tooling. Published: joint recordings, RTX-rendered camera images of our own scene (Apache-licensed robot + own primitives), simulated time and our own code's timings. Kept internal: Isaac runtime and memory (benchmark clause). The owner should confirm this reading.
 - **robot-rl / robot-il**: both publish counts of training steps and "time inside the simulation" (robot-rl: ≈ 819 simulated hours), never wall-clock time, speed or memory. This was judged to describe the experiment, not the performance of NVIDIA software; the owner should confirm that reading of the benchmark clause.
 - **image-to-3d, added 2026-12-29**: `candelabrum` (Candelabrum with Parrot, c. 1740, Meissen; CMA 1938.305.1) and `microscope` (c. 1745–65, France; CMA 1974.15) — both CC0 per the museum's Open Access API; 18th-century objects, no logo, person or character. Four other CMA CC0 candidates were generated for comparison and not published.
+- **anomaly-inspect**: the VisA bytes came from a third-party Hugging Face copy, not the publisher's S3 bucket (not contacted, rule 2). The licence file and split file match the publisher's; image bytes were not compared. The circuit-board photos show part markings (FC-75 / HW-168, chip numbers) — incidental.
 - **Repository code licence**: not chosen yet.
 - **Third-party npm/PyPI packages**: permissive licences expected (MIT/Apache/BSD); a
   full dependency licence report has not been generated yet (TASKS).

@@ -1,0 +1,84 @@
+{
+  "title": "Inspection that learns from good products only",
+  "tagline": "An AI that has only ever seen good products finds scratches, chips and stains it was never shown.",
+  "howToUse": [
+    "Tap a photo in the list: the places the AI finds “not like the usual” light up in red.",
+    "“With answer” overlays the defect location recorded in the dataset (cyan line) so you can compare.",
+    "Drag the threshold: verdicts and totals update instantly. Lower catches more defects and raises more false alarms.",
+    "Switch products with the buttons at the top."
+  ],
+  "howItWorks": [
+    { "title": "Remember good products only", "body": "A few hundred photos of good products go through a vision model (DINOv2). The features of every small patch of every photo are stored as a “memory of good”. No photo of a defect is used, and the model itself is not trained further." },
+    { "title": "Compare with the memory", "body": "For each patch of a photo under inspection, the most similar patch in the memory is looked up. Where nothing similar exists, the patch is likely anomalous and is painted red. Everything up to here is computed ahead of time." },
+    { "title": "Decide with a threshold", "body": "The strength of the most anomalous parts becomes the photo's score; at or above the threshold it is flagged. The default threshold is also set automatically from good products only. Verdicts and totals are computed on this device." }
+  ],
+  "useCases": [
+    { "industry": "Manufacturing inspection", "body": "Scratches, dents, missing parts, contamination — start inspecting with photos of good parts only, even where defect examples are too rare to collect." },
+    { "industry": "Electronics & circuit boards", "body": "First-pass screening for missing or misplaced components and solder problems, narrowing down the boards a person must look at." },
+    { "industry": "Food & pharmaceuticals", "body": "Check for chips, burns, discolouration and foreign matter by photographing good items of each product." },
+    { "industry": "Incoming goods & packaging", "body": "Get alerted when delivered parts or outgoing packages do not look the way they usually do." }
+  ],
+  "tech": [
+    "Features: DINOv2 ViT-B/14, frozen, FP16. Input at 672 px on the short side; last-layer patch tokens (768-d), L2-normalised.",
+    "Memory: every patch of 90 % of the good training photos (about 1.0–2.3 million per product). The other 10 % of good photos are used to set the threshold.",
+    "Anomaly: cosine distance from each patch to its nearest neighbour in the memory. Image score = mean of the top 1 % of patches.",
+    "Default threshold: mean + 3σ of the held-out good scores. Scores are rescaled linearly so that this value reads 50.",
+    "Evaluation: every test image of the VisA dataset's official split (1cls). The AUROC shown is threshold-free and is computed on all test images, not only the published ones.",
+    "Browser: receives the scores of all test images and patch-level anomaly maps (uint8) of the published photos; does verdicts, totals and heat-map rendering."
+  ],
+  "limits": [
+    "The photos are fixed samples from a public dataset. Your own photos cannot be inspected on this page — that needs GPU pre-computation.",
+    "There are misses and false alarms. For cashews and capsules in particular, 20–30 % of defects — holes and bubbles a few pixels wide — are missed at the default threshold. The totals and the list show this as it is.",
+    "It reacts to anything unusual. Stains on the background mat or a change in lighting also turn red, and that is the main cause of false alarms.",
+    "It assumes photos taken with consistent lighting, position and background. If the setup changes, the good photos must be retaken.",
+    "The photos in the list are evenly spaced by score rank within good and defective products (the hardest and easiest cases are always included).",
+    "It does not name the defect type. It tells where, and how strongly, something differs from the usual."
+  ],
+  "ui": {
+    "trainEyebrow": "Training data",
+    "trainTitle": "The AI only ever saw {{n}} good products",
+    "trainBody": "It was never shown a defective one. These are a few of them.",
+    "trainAlt": "Examples of the good-product photos used for training",
+    "stageLabel": "Photo under inspection. Red marks where the AI finds something unusual",
+    "view": "View",
+    "viewHeat": "AI attention",
+    "viewAnswer": "With answer",
+    "viewPhoto": "Photo only",
+    "answerNote": "Cyan line: the defect location recorded in the dataset",
+    "answerNoteGood": "This is a good product, so no defect is recorded",
+    "galleryTitle": "{{n}} test photos (highest score first)",
+    "galleryNote": "{{shown}} of all {{total}} test photos are shown. A corner mark means the AI is wrong at the current threshold.",
+    "itemLabel": "score {{score}}, verdict {{verdict}}, actually {{truth}}",
+    "verdict": "AI verdict",
+    "flag": "Suspected defect",
+    "pass": "Good",
+    "flagShort": "NG",
+    "passShort": "OK",
+    "missShort": "miss",
+    "falseShort": "false",
+    "score": "Anomaly score",
+    "truth": "Actually",
+    "truthDefect": "defective",
+    "truthGood": "good",
+    "outcome": {
+      "caught": "correctly caught",
+      "passed": "correctly passed",
+      "missed": "missed",
+      "falseAlarm": "false alarm"
+    },
+    "threshold": "Threshold (at or above = defect)",
+    "thresholdNote": "The default, 50, was set automatically from {{n}} held-out good products only.",
+    "tallyTitle": "All {{total}} test photos",
+    "caught": "Caught, of {{n}} defective",
+    "missed": "Missed",
+    "passed": "Passed, of {{n}} good",
+    "falseAlarm": "False alarms",
+    "hardNote": "For this product, many small defects are missed at the default threshold. Lowering it catches more of them and raises more false alarms.",
+    "plotLabel": "Scores of all test photos. Top row: defective; bottom row: good; vertical line: threshold",
+    "legendDefect": "defective (top)",
+    "legendGood": "good (bottom)",
+    "legendThreshold": "threshold",
+    "metrics": "Threshold-free: image-level AUROC {{auroc}}, pixel-level AUROC {{pixel}} (all test photos; 1.0 is perfect, 0.5 is guessing)",
+    "attribution": "Photos: Visual Anomaly (VisA) dataset (Zou et al., Amazon), CC BY 4.0 — resized and re-encoded. Heat maps and scores added by this project."
+  }
+}

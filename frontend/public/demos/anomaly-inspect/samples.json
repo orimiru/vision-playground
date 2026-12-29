@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "demoId": "anomaly-inspect",
+ "samples": [
+  {
+   "id": "chewinggum",
+   "title": {
+    "ja": "ガム",
+    "en": "Chewing gum"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "pcb4",
+   "title": {
+    "ja": "電子基板",
+    "en": "Circuit board"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "capsules",
+   "title": {
+    "ja": "カプセル",
+    "en": "Capsules"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "cashew",
+   "title": {
+    "ja": "カシューナッツ",
+    "en": "Cashew nut"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}
