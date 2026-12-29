@@ -86,7 +86,7 @@ docs/         project documentation
 
 ## Documentation
 
-Start with [AGENTS.md](AGENTS.md) (project rules) and [docs/HANDOVER.md](docs/HANDOVER.md)
+Start with [AGENTS.md](AGENTS.md) (project rules) and [docs/STATUS.md](docs/STATUS.md)
 (where work stands). Then: [ARCHITECTURE](docs/ARCHITECTURE.md) ·
 [ADDING_A_DEMO](docs/ADDING_A_DEMO.md) · [DEVELOPMENT](docs/DEVELOPMENT.md) ·
 [GPU_GUIDE](docs/GPU_GUIDE.md) · [MODEL_REGISTRY](docs/MODEL_REGISTRY.md) ·

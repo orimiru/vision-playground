@@ -5,4 +5,4 @@ copy and this file intentionally adds nothing that could drift from it.
 
 @AGENTS.md
 
-Then read [docs/HANDOVER.md](docs/HANDOVER.md) for where work stopped.
+Then read [docs/STATUS.md](docs/STATUS.md) and [docs/TASKS.md](docs/TASKS.md) for where work stopped.

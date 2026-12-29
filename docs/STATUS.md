@@ -39,3 +39,28 @@ Nothing is marked done on the strength of "the code exists".
 |---|---|
 | RTX 5080 usable from torch | yes, through the user-space override (driver upgraded without reboot) |
 | Forbidden environments | none contacted; no cloud credentials read |
+
+## Repository and owner decisions
+
+`main` is pushed to `origin` (first push 2026-12-29, at the owner's instruction, with a
+repo-only SSH key set through `core.sshCommand` in the local git config). GitHub Pages is
+not published. Each further push, and publishing Pages, needs an explicit instruction.
+The CI workflow has not been confirmed green yet. Nothing is running in the background.
+
+Settled: this PC is the owner's personal equipment. Open: contact details for
+`frontend/src/config/site.ts`, the code licence, the sample choices listed in
+`docs/LICENSE_AUDIT.md`, and an optional reboot (the running NVIDIA kernel module is
+older than the installed libraries; the project works through `.tools/nvidia/`, see
+TROUBLESHOOTING; a reboot ends every session on the machine).
+
+## Last test results (2026-12-29, all demos present)
+
+- `make check`: passed — ruff and oxlint clean, `tsc -b` clean, pytest 220 passed /
+  1 skipped, Vitest 356 passed, assets-check ok (49.8 MB published), production build ok
+- `make e2e`: 324 passed, 156 skipped (opt-in screenshot tests; Chromium-only camera
+  tests on WebKit) — desktop/mobile Chromium and WebKit, Pages-like server with the CSP
+- Not run: real Safari / real iPhone; GPU-marked pytest in CI
+
+Shared files with one editor at a time: `frontend/package.json`, lockfiles,
+`pyproject.toml`, `uv.lock`, `pipelines/common/orimiru_common/*`,
+`frontend/src/{lib,components,pages}`.

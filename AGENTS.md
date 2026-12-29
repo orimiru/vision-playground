@@ -1,7 +1,7 @@
 # Orimiru — rules for coding agents (canonical)
 
 This file is the single source of truth for project rules. `CLAUDE.md` only points here.
-Read it at the start of every session, then `docs/HANDOVER.md`.
+Read it at the start of every session, then `docs/STATUS.md` and `docs/TASKS.md`.
 
 ## What this is
 
@@ -99,15 +99,14 @@ renders in `outputs/`), not just produced. Real-device Safari status is tracked 
 
 ## Session start
 
-1. Read this file and `docs/HANDOVER.md`; skim `docs/STATUS.md` and `docs/TASKS.md`.
+1. Read this file, `docs/STATUS.md` and `docs/TASKS.md`.
 2. `make doctor` and `make gpu-status`.
 3. Pick the top unblocked task from `docs/TASKS.md`.
 
 ## Session end (or before a long pause / context compaction)
 
 1. `make check` (and `make e2e` if UI changed); record the result.
-2. Update `docs/STATUS.md` (state), `docs/TASKS.md` (open work), `docs/HANDOVER.md`
-   (what to do next), `CHANGELOG.md` (what was completed). One fact lives in one file.
+2. Update `docs/STATUS.md` (state, last test results), `docs/TASKS.md` (open work, next steps), `CHANGELOG.md` (what was completed). One fact lives in one file.
 3. Commit locally in small feature-sized commits. Do not push.
 
 ## Where things are documented
@@ -123,7 +122,7 @@ renders in `outputs/`), not just produced. Real-device Safari status is tracked 
 | Models / data / licenses | `docs/MODEL_REGISTRY.md`, `docs/DATA_REGISTRY.md`, `docs/LICENSE_AUDIT.md` |
 | Design tokens and components | `docs/DESIGN_SYSTEM.md` |
 | Deploy to GitHub Pages | `docs/DEPLOYMENT.md` |
-| Current state / open tasks / next steps | `docs/STATUS.md`, `docs/TASKS.md`, `docs/HANDOVER.md` |
+| Current state / open tasks / next steps | `docs/STATUS.md`, `docs/TASKS.md` |
 | Plans | `docs/ROADMAP.md` |
 | Decisions and their reasons | `docs/decisions/` |
 | Known problems and fixes | `docs/TROUBLESHOOTING.md` |

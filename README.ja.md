@@ -86,7 +86,7 @@ docs/         ドキュメント
 
 ## ドキュメント
 
-まず [AGENTS.md](AGENTS.md)（プロジェクトのルール）と [docs/HANDOVER.md](docs/HANDOVER.md)
+まず [AGENTS.md](AGENTS.md)（プロジェクトのルール）と [docs/STATUS.md](docs/STATUS.md)
 （現在の作業状況）を読んでください。続いて
 [ARCHITECTURE](docs/ARCHITECTURE.md)・[ADDING_A_DEMO](docs/ADDING_A_DEMO.md)・
 [DEVELOPMENT](docs/DEVELOPMENT.md)・[GPU_GUIDE](docs/GPU_GUIDE.md)・
