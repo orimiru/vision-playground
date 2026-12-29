@@ -1,7 +1,7 @@
 # Handover
 
 **Last updated:** 2026-12-29 (end of the first build session)
-**Phase:** 6 (integration) — all ten demos are in the tree; committed locally, not pushed or published.
+**Phase:** 6 (integration) — all ten demos are in the tree; pushed to `origin/main` (2026-12-29); Pages is not published.
 
 ## State in one paragraph
 
@@ -18,8 +18,10 @@ Nothing. No background agents, GPU lock free.
 
 Settled 2026-12-29: this PC is the owner's personal equipment (a second OS account on it
 is used by other people; it cannot read this home directory). A repo-local git identity
-is set and the tree is committed locally. **Nothing is pushed; push only on an explicit
-instruction.**
+is set, and `main` was pushed to `orimiru/vision-playground` on 2026-12-29 at the owner's
+instruction, with a repo-only SSH key (`core.sshCommand` in the local git config; the
+existing SSH config is untouched). **Each further push, and publishing Pages, still needs
+an explicit instruction.** The CI workflow has not been confirmed green yet.
 
 Open:
 
