@@ -118,7 +118,7 @@
     "nameTitle": "The name",
     "nameBody": "Orimiru joins two Japanese verbs: oru (織る, to weave) and miru (見る, to see). Weave multiple observations and viewpoints together, and what was invisible comes into view.",
     "originTitle": "Background",
-    "originBody": "The developer is a researcher in computer vision and robotics. In graduate school the topic was burst super-resolution: recovering a high-resolution image from several slightly shifted low-resolution frames — detail no single frame contains. Combining what separate observations each know reveals what none shows alone. Orimiru extends that idea to combining human experience, field knowledge and AI.",
+    "originBody": "The developer is a researcher in computer vision and robotics. At university the topic was burst super-resolution: recovering a high-resolution image from several slightly shifted low-resolution frames — detail no single frame contains. Combining what separate observations each know reveals what none shows alone. Orimiru extends that idea to combining human experience, field knowledge and AI.",
     "missionTitle": "Mission",
     "missionBody": "Make AI — computer vision above all — something anyone can experience intuitively.",
     "policyTitle": "Principles of this site",
