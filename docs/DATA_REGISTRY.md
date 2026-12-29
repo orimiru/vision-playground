@@ -27,6 +27,8 @@ Every input image, video or dataset behind a published sample. Raw files live in
 | empty-room / living-room | furnished living room | [Commons: Living room (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg) | Jarosław Ceborski | CC0 1.0 (Unsplash, 2017-05-03) | `pipelines/empty-room/fetch_samples.py` |
 | empty-room / office | home office corner | [Commons: My working space (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:My_working_space_(Unsplash).jpg) | Vadim Sherbakov | CC0 1.0 (Unsplash, 2017-06-05) | 〃 |
 | empty-room / bedroom | bedroom with a window seat | [Commons: Double bedroom in the Zengin Cafe.jpg](https://commons.wikimedia.org/wiki/File:Double_bedroom_in_the_Zengin_Cafe.jpg) | Moran Tsai | CC0 1.0 (per the Commons record of the Flickr licence) | 〃 |
+| pick-and-place / all | Franka Research 3 + Franka Hand description (URDF, meshes) | [frankarobotics/franka_description](https://github.com/frankarobotics/franka_description) @ `7aeeddc4` | Franka Robotics GmbH | Apache-2.0 (LICENSE + NOTICE shipped as `robot-license.txt`) | `pipelines/pick-and-place/fetch_robot.py` |
+| pick-and-place / sort-by-color, sort-by-size, mixed-shapes | simulated scenes (primitive objects, table, trays), camera image, depth, recording | generated here | this project | CC0 1.0 | `make infer DEMO=pick-and-place` (twice: simulate, then export) |
 
 Rows for the remaining demos are added when their samples land — see `docs/demos/<id>.md`.
 

@@ -4,6 +4,12 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ## Unreleased
 
+### 2026-12-29 — Pick and Place (demo 11), on `dev`
+
+- Vision-guided pick and place simulated in NVIDIA Isaac Sim 6.2 (Franka arm, depth camera → point cloud → detection → grasp → sort into trays), replayed in the browser in 3D; three scenes, 20/20 objects placed correctly.
+- New result-type badge `simulation` ("Precomputed Simulation Results") so a demo without a learned model is not labelled as AI results.
+- Isaac runs without a reboot through matching driver libraries staged under `.tools/nvidia/`.
+
 ### 2026-12-29 — Published
 
 - Site live on GitHub Pages; README links to it with a QR code (`docs/assets/qr-site.png`).

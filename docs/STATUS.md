@@ -18,6 +18,7 @@ Nothing is marked done on the strength of "the code exists".
 | 08 product-studio | VERIFIED | VERIFIED (BiRefNet_HR, child process) | VERIFIED (4 CC0 photos; quality judged by eye only) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated; real-phone frame rate and Safari PNG-only fallback untested) | READY | READY |
 | 09 motion-coach | VERIFIED (sample video) / READY (live camera: fake device only) | n/a (on-device) | VERIFIED (2 public-domain clips, self-hosted model + wasm) | VERIFIED (unit + e2e re-run by lead) | **TODO — never run on a real phone; the flagship use case** | READY (see audit open points) | IN_PROGRESS (shown as beta) |
 | 10 image-to-3d | VERIFIED | VERIFIED (TRELLIS, child process) | VERIFIED (4 samples, ~1 MB GLB each) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated; pinch/pan untested on a device) | READY | READY |
+| 11 pick-and-place | VERIFIED | VERIFIED (Isaac Sim 6.2: PhysX on CPU, RTX camera render; perception/IK/planning are our own classical code — **no learned model**) | VERIFIED (3 scenes, 20/20 objects in the right tray; simulated depth has no sensor noise) | VERIFIED (unit + e2e ×4 profiles re-run by lead) | READY (emulated; 3D frame rate on a real phone untested) | READY (NVIDIA terms accepted by the owner; not read in full, see audit) | READY |
 
 ## Foundation
 
@@ -55,12 +56,13 @@ Settled: this PC is the owner's personal equipment. Open: contact details for
 older than the installed libraries; the project works through `.tools/nvidia/`, see
 TROUBLESHOOTING; a reboot ends every session on the machine).
 
-## Last test results (2026-12-29, all demos present)
+## Last test results (2026-12-29)
 
-- `make check`: passed — ruff and oxlint clean, `tsc -b` clean, pytest 220 passed /
-  1 skipped, Vitest 356 passed, assets-check ok (49.8 MB published), production build ok
-- `make e2e`: 470 passed, 6 skipped with every review-screenshot switch on (a plain run
-  skips the opt-in screenshot tests; the 6 are Chromium-only camera and screenshot tests) — desktop/mobile Chromium and WebKit, Pages-like server with the CSP
+- `make check` (on `dev`, eleven demos): passed — ruff and oxlint clean, `tsc -b` clean,
+  pytest 243 passed / 1 skipped, Vitest 370 passed, assets-check ok (56.9 MB published),
+  production build ok
+- `make e2e` (plain run): 348 passed, 152 skipped (opt-in screenshot tests; Chromium-only
+  camera tests on WebKit) — desktop/mobile Chromium and WebKit, Pages-like server with the CSP
 - Not run: real Safari / real iPhone; GPU-marked pytest in CI
 
 Shared files with one editor at a time: `frontend/package.json`, lockfiles,

@@ -28,6 +28,8 @@ the licence statement was read at the source named in the registry on the date g
 | Grounding DINO base, LaMa big-lama | models (outputs published) | Apache-2.0 | allowed | allowed | 2026-12-29, HF model card; LICENSE files of advimman/lama and Sanster/IOPaint |
 | SDXL 1.0 inpainting 0.1 | model (inpainted pixels published) | CreativeML Open RAIL++-M | allowed within Attachment A use restrictions | outputs: licensor claims no rights; weights not redistributed | 2026-12-29, licence text read in full (developer's reading, not legal advice) |
 | empty-room photos (3) | photos, partly AI-inpainted | CC0 1.0 | allowed | allowed (inpainted regions labelled as AI-generated) | 2026-12-28, Commons API per exact file |
+| franka_description meshes → `robot.glb` | 3D meshes shipped to visitors (reduced) | Apache-2.0 | allowed | allowed with licence, NOTICE and change statement (shipped in every scene folder) | 2026-12-29, repo LICENSE, NOTICE and `.dae` headers at the pinned commit |
+| NVIDIA Isaac Sim 6.2.0.0 | simulator (recordings and renders of our own scene published) | NVIDIA Software License Agreement + product terms | allowed | no NVIDIA asset and no performance data about the software is published | 2026-12-29, licensing pages read by keyword search, **not in full**; no clause on output ownership was found |
 
 Remaining demos: added as they land.
 
@@ -49,6 +51,7 @@ Remaining demos: added as they land.
 - **product-studio**: the fetch script submits StockSnap's own download form (low volume, but scraping-like and fragile). The sneaker silhouette resembles a well-known style even without a logo. BiRefNet loads with `trust_remote_code` at a pinned revision.
 - **find-anything `work-desk`**: licence is fine (PD-self) but the photo shows a private individual's home desk and the Commons title names them. Recommended: replace with the owner's own desk photo before publishing (TASKS P1-08). Small product logos are visible in the other samples.
 - **empty-room**: SDXL's Open RAIL++-M licence carries use restrictions that follow the model; labelled empty-room estimates were judged to be outside them, but this is not legal advice. The `office` photo shows printed crate labels and a wall sign; the `bedroom` CC0 status rests on the Commons record (the Flickr page was not opened).
+- **pick-and-place / Isaac Sim**: the owner accepted NVIDIA's terms on 2026-12-29. The agreements were not read in full by the tooling. Published: joint recordings, RTX-rendered camera images of our own scene (Apache-licensed robot + own primitives), simulated time and our own code's timings. Kept internal: Isaac runtime and memory (benchmark clause). The owner should confirm this reading.
 - **Repository code licence**: not chosen yet.
 - **Third-party npm/PyPI packages**: permissive licences expected (MIT/Apache/BSD); a
   full dependency licence report has not been generated yet (TASKS).

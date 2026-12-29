@@ -83,3 +83,20 @@ skipping hidden folders (`.venv`), or point `UV_PROJECT_ENVIRONMENT` at
 
 Editing a pipeline file while its `make infer` is running stores the cache key of the
 old code, so the next run is not `cached`. Run it once more; the second run is.
+
+## WebKit e2e tests all time out on one port
+
+WebKit refuses some ports ("Not allowed to use restricted network port 4190"). Pick
+another `E2E_PORT` (4181–4189 and 4191 have worked).
+
+## Isaac Sim finds no GPU ("No device could be created", CUDA error 804)
+
+Same cause as the `nvidia-smi` mismatch above. Run
+`pipelines/pick-and-place/stage_nvidia_userspace.sh` once: it stages the CUDA and Vulkan
+libraries matching the loaded kernel module under `.tools/nvidia/<version>-full/`, and
+`isaac_env.driver_env()` points Kit at them. Nothing is installed system-wide.
+
+## `make infer DEMO=pick-and-place` stops with "simulation finished and cached"
+
+Intended: pass 1 simulates, pass 2 exports, so that Isaac's runtime does not land in the
+published manifest (`generation.durationSec`). Run it again. (TASKS P2-09.)
