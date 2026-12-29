@@ -4,6 +4,12 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ## Unreleased
 
+### 2026-12-29 — Pre-publish verification
+
+- Fixed: the ImageStage zoom buttons sat over the image and, at phone width, hid objects and swallowed taps (a Count Anything tap zoomed instead of counting). They now sit in a row below the image.
+- Review specs: `review-count` scrolls the stage into view and names screenshots per browser profile; new `review-motion` captures the in-browser pose result.
+- Full run with every review switch on: e2e 478 passed / 6 skipped; `make check` green. Report written to `outputs/verification/index.html` (git-ignored).
+
 ### 2026-12-29 — All ten demos landed
 
 - Measure Anything (ArUco/homography + RGB-D samples), Paper to Excel (PP-OCRv5, xlsx/csv export), Motion Coach (MediaPipe pose in the browser, beta), Spot the Difference (SIFT alignment + DINOv2 feature diff)

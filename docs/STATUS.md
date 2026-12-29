@@ -57,8 +57,8 @@ TROUBLESHOOTING; a reboot ends every session on the machine).
 
 - `make check`: passed — ruff and oxlint clean, `tsc -b` clean, pytest 220 passed /
   1 skipped, Vitest 356 passed, assets-check ok (49.8 MB published), production build ok
-- `make e2e`: 324 passed, 156 skipped (opt-in screenshot tests; Chromium-only camera
-  tests on WebKit) — desktop/mobile Chromium and WebKit, Pages-like server with the CSP
+- `make e2e`: 478 passed, 6 skipped with every review-screenshot switch on (a plain run
+  skips the opt-in screenshot tests; the 6 are Chromium-only camera and screenshot tests) — desktop/mobile Chromium and WebKit, Pages-like server with the CSP
 - Not run: real Safari / real iPhone; GPU-marked pytest in CI
 
 Shared files with one editor at a time: `frontend/package.json`, lockfiles,

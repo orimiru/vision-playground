@@ -16,17 +16,20 @@ const TAPS: Array<[string, string, number, number]> = [
 ]
 
 for (const [sample, label, x, y] of TAPS)
-  test(`review ${sample} ${label}`, async ({ page }) => {
+  test(`review ${sample} ${label}`, async ({ page }, info) => {
     await page.goto(`./playground/count-anything?sample=${sample}`)
     const stage = page.getByTestId('image-stage')
     await stage.waitFor()
     await page.getByTestId('hint').waitFor()
     const [w, h] = await page.locator('[data-testid=overlay]').evaluate((c: HTMLCanvasElement) => [c.width, c.height])
+    await stage.scrollIntoViewIfNeeded()
     const box = (await stage.boundingBox())!
+    const vp = page.viewportSize()!
+    console.log(`  stage box y=${Math.round(box.y)}..${Math.round(box.y + box.height)} viewport h=${vp.height} tap y=${Math.round(box.y + (y / h!) * box.height)}`)
     await page.mouse.click(box.x + (x / w!) * box.width, box.y + (y / h!) * box.height)
     await page.waitForTimeout(200)
     const count = await page.getByTestId('count').textContent()
     const thr = await page.getByRole('slider').inputValue()
     console.log(`${sample}/${label}: count=${count} threshold=${thr}`)
-    await stage.screenshot({ path: `../outputs/count-anything/review-${sample}-${label}.png` })
+    await stage.screenshot({ path: `../outputs/count-anything/review-${info.project.name}-${sample}-${label}.png` })
   })

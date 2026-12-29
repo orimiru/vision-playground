@@ -147,16 +147,17 @@ export function ImageStage({
           {children}
         </div>
       </div>
-      <div className="absolute bottom-2 right-2 flex gap-1">
+      {/* Below the image, not over it: on a phone an overlay hid objects and swallowed taps meant for them. */}
+      <div className="flex justify-end gap-1 border-t border-line p-1.5">
         {zoomed && (
-          <button type="button" aria-label="Reset zoom" className="btn !min-h-10 !px-3 bg-ink/80 backdrop-blur" onClick={() => setView(IDENTITY)}>
+          <button type="button" aria-label="Reset zoom" className="btn !min-h-11 !px-3" onClick={() => setView(IDENTITY)}>
             1×
           </button>
         )}
-        <button type="button" aria-label="Zoom out" className="btn !min-h-10 !w-10 !px-0 bg-ink/80 backdrop-blur" onClick={() => zoomAt(1 / 1.6)} disabled={!zoomed}>
+        <button type="button" aria-label="Zoom out" className="btn !min-h-11 !w-11 !px-0" onClick={() => zoomAt(1 / 1.6)} disabled={!zoomed}>
           −
         </button>
-        <button type="button" aria-label="Zoom in" className="btn !min-h-10 !w-10 !px-0 bg-ink/80 backdrop-blur" onClick={() => zoomAt(1.6)}>
+        <button type="button" aria-label="Zoom in" className="btn !min-h-11 !w-11 !px-0" onClick={() => zoomAt(1.6)}>
           +
         </button>
       </div>
