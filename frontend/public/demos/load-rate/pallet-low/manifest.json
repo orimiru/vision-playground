@@ -1,0 +1,584 @@
+{
+ "schemaVersion": 1,
+ "demoId": "load-rate",
+ "sampleId": "pallet-low",
+ "title": {
+  "ja": "パレット（3割ほど）",
+  "en": "Pallet, about 30 % full"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "author": "Orimiru (own ray caster and depth-sensor model, pipelines/load-rate/lr_render.py; no third-party asset)",
+  "description": "Simulated pallet (1.1 x 1.1 m, load limit 1.5 m) loaded with cartons of known size, captured by three simulated depth cameras with sensor noise; the true fill rate is known exactly."
+ },
+ "models": [
+  {
+   "name": "facebook/sam2.1-hiera-large",
+   "role": "class-agnostic object regions (automatic mask generation) on the colour image; one region = one visible carton",
+   "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/sam2.1-hiera-large"
+  }
+ ],
+ "generation": {
+  "pipeline": "load-rate",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-29T14:20:35+00:00",
+  "configHash": "47592e6f374c3bc4",
+  "dataKind": "model-output",
+  "device": "cpu",
+  "durationSec": 0.73
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "notes": {
+   "frame": "container frame: origin at a floor corner, x along the length, y along the width, z up, metres; z = 0 is the load floor",
+   "heightMap": "uint16 millimetres, [ny, nx] row-major; cell (j, i) covers x in [i*cell, (i+1)*cell), y in [j*cell, (j+1)*cell)",
+   "projection": "3x4 row-major; [u, v, w] = P [x, y, z, 1], pixel = (u/w, v/w) in continuous coordinates of image.webp",
+   "segments": "polygon: flat [x0, y0, x1, y1, ...] in pixels of image.webp; est/truth sizes in metres, yaw in radians about z",
+   "boxes": "truth.boxes rows: [cx, cy, yaw, l, w, z0, z1], metres/radians",
+   "fill": "volumeFill = sum(min(height, limit)) * cell^2 / (length * width * limit); floorFill = share of cells higher than floorThreshold",
+   "whatIsAI": "segments[].polygon come from SAM 2.1; every number (heights, fill rates, sizes) is geometry from simulated depth; truth is the scene definition"
+  }
+ },
+ "assets": {
+  "image": {
+   "path": "image.webp",
+   "kind": "image",
+   "description": "Colour image of camera A (simulated)",
+   "bytes": 23532
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 2694
+  },
+  "height": {
+   "path": "height.u16",
+   "kind": "binary",
+   "dtype": "uint16",
+   "shape": [
+    55,
+    55
+   ],
+   "description": "Estimated height map, mm above the load floor, [ny, nx]",
+   "bytes": 6050
+  },
+  "truthHeight": {
+   "path": "truth.u16",
+   "kind": "binary",
+   "dtype": "uint16",
+   "shape": [
+    55,
+    55
+   ],
+   "description": "True height map (cell mean), mm, [ny, nx]",
+   "bytes": 6050
+  },
+  "seen": {
+   "path": "seen.u8",
+   "kind": "binary",
+   "dtype": "uint8",
+   "shape": [
+    55,
+    55
+   ],
+   "description": "1 where a camera measured the cell, 0 where the height was inferred",
+   "bytes": 3025
+  },
+  "pixelHeight": {
+   "path": "pixel-height.u16",
+   "kind": "binary",
+   "dtype": "uint16",
+   "shape": [
+    240,
+    320
+   ],
+   "description": "For each pixel of camera A (every 2nd): measured height of the stack it shows (height-map value), mm; 65535 = outside the container or no depth",
+   "bytes": 153600
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0",
+  "notes": "Rendered and simulated by this project; released as CC0 1.0."
+ },
+ "data": {
+  "container": {
+   "kind": "pallet",
+   "length": 1.1,
+   "width": 1.1,
+   "limit": 1.5,
+   "cell": 0.02
+  },
+  "grid": {
+   "nx": 55,
+   "ny": 55
+  },
+  "floorThreshold": 0.05,
+  "projection": [
+   1369.92362,
+   -103.997051,
+   -400.616886,
+   1621.02404,
+   -184.744313,
+   -385.477589,
+   -1298.49011,
+   2597.75335,
+   0.337378932,
+   0.702798722,
+   -0.626298182,
+   3.04439243
+  ],
+  "pixelHeight": {
+   "width": 320,
+   "height": 240,
+   "noData": 65535
+  },
+  "estimate": {
+   "volumeFill": 0.311,
+   "floorFill": 0.7402,
+   "seenFraction": 0.9458
+  },
+  "truth": {
+   "volumeFill": 0.303,
+   "floorFill": 0.7501,
+   "boxVolume": 0.55,
+   "capacity": 1.815,
+   "boxCount": 14,
+   "boxes": [
+    [
+     0.1659,
+     0.2728,
+     1.5709,
+     0.45,
+     0.3,
+     0.0,
+     0.3
+    ],
+    [
+     0.1659,
+     0.2728,
+     1.5709,
+     0.45,
+     0.3,
+     0.3,
+     0.6
+    ],
+    [
+     0.1659,
+     0.2728,
+     1.5709,
+     0.45,
+     0.3,
+     0.6,
+     0.9
+    ],
+    [
+     0.1659,
+     0.7278,
+     1.5724,
+     0.45,
+     0.3,
+     0.0,
+     0.3
+    ],
+    [
+     0.1659,
+     0.7278,
+     1.5724,
+     0.45,
+     0.3,
+     0.3,
+     0.6
+    ],
+    [
+     0.4952,
+     0.2729,
+     1.5723,
+     0.5,
+     0.35,
+     0.0,
+     0.3
+    ],
+    [
+     0.4952,
+     0.2729,
+     1.5723,
+     0.5,
+     0.35,
+     0.3,
+     0.6
+    ],
+    [
+     0.4952,
+     0.7779,
+     1.5692,
+     0.5,
+     0.35,
+     0.0,
+     0.3
+    ],
+    [
+     0.4952,
+     0.7779,
+     1.5692,
+     0.5,
+     0.35,
+     0.3,
+     0.6
+    ],
+    [
+     0.5077,
+     0.7293,
+     1.5692,
+     0.35,
+     0.25,
+     0.6,
+     0.8
+    ],
+    [
+     0.8248,
+     0.2662,
+     1.5701,
+     0.4,
+     0.3,
+     0.0,
+     0.25
+    ],
+    [
+     0.8248,
+     0.2662,
+     1.5701,
+     0.4,
+     0.3,
+     0.25,
+     0.5
+    ],
+    [
+     0.8248,
+     0.6712,
+     1.571,
+     0.4,
+     0.3,
+     0.0,
+     0.25
+    ],
+    [
+     0.8248,
+     0.6712,
+     1.571,
+     0.4,
+     0.3,
+     0.25,
+     0.5
+    ]
+   ]
+  },
+  "segments": [
+   {
+    "id": 0,
+    "polygon": [
+     559.5,
+     404.5,
+     551.5,
+     404.5,
+     536.5,
+     410.5,
+     524.5,
+     411.5,
+     510.5,
+     418.5,
+     492.5,
+     419.5,
+     486.5,
+     423.5,
+     447.5,
+     434.5,
+     439.5,
+     434.5,
+     434.5,
+     437.5,
+     438.5,
+     483.5,
+     442.5,
+     502.5,
+     443.5,
+     529.5,
+     446.5,
+     537.5,
+     449.5,
+     573.5,
+     453.5,
+     590.5,
+     453.5,
+     614.5,
+     458.5,
+     640.5,
+     461.5,
+     645.5,
+     462.5,
+     676.5,
+     458.5,
+     681.5,
+     466.5,
+     690.5,
+     469.5,
+     708.5,
+     475.5,
+     715.5,
+     476.5,
+     722.5,
+     482.5,
+     729.5,
+     489.5,
+     745.5,
+     491.5,
+     755.5,
+     502.5,
+     771.5,
+     522.5,
+     817.5,
+     532.5,
+     832.5,
+     573.5,
+     818.5,
+     577.5,
+     814.5,
+     585.5,
+     813.5,
+     597.5,
+     806.5,
+     613.5,
+     802.5,
+     618.5,
+     798.5,
+     626.5,
+     798.5,
+     641.5,
+     790.5,
+     642.5,
+     722.5,
+     640.5,
+     714.5,
+     642.5,
+     676.5,
+     642.5,
+     518.5
+    ],
+    "est": {
+     "cx": 0.17,
+     "cy": 0.25,
+     "l": 0.46,
+     "w": 0.3,
+     "yaw": -1.5708,
+     "top": 0.9047
+    },
+    "truth": {
+     "l": 0.45,
+     "w": 0.3,
+     "top": 0.8999999999999999
+    }
+   },
+   {
+    "id": 1,
+    "polygon": [
+     795.5,
+     470.5,
+     720.5,
+     495.5,
+     721.5,
+     500.5,
+     788.5,
+     581.5,
+     781.5,
+     633.5,
+     780.5,
+     672.5,
+     774.5,
+     708.5,
+     773.5,
+     730.5,
+     776.5,
+     731.5,
+     826.5,
+     713.5,
+     835.5,
+     707.5,
+     841.5,
+     707.5,
+     860.5,
+     698.5,
+     863.5,
+     691.5,
+     866.5,
+     655.5,
+     869.5,
+     650.5,
+     882.5,
+     571.5,
+     880.5,
+     559.5,
+     811.5,
+     486.5,
+     803.5,
+     475.5
+    ],
+    "est": {
+     "cx": 0.82,
+     "cy": 0.25,
+     "l": 0.42,
+     "w": 0.28,
+     "yaw": -1.5708,
+     "top": 0.5082
+    },
+    "truth": {
+     "l": 0.4,
+     "w": 0.3,
+     "top": 0.5
+    }
+   },
+   {
+    "id": 2,
+    "polygon": [
+     671.5,
+     408.5,
+     670.5,
+     433.5,
+     673.5,
+     441.5,
+     716.5,
+     493.5,
+     720.5,
+     494.5,
+     730.5,
+     489.5,
+     795.5,
+     469.5,
+     794.5,
+     465.5,
+     726.5,
+     393.5,
+     707.5,
+     396.5,
+     688.5,
+     404.5,
+     678.5,
+     404.5
+    ],
+    "est": {
+     "cx": 0.84,
+     "cy": 0.65,
+     "l": 0.42,
+     "w": 0.24,
+     "yaw": -1.5708,
+     "top": 0.5092
+    },
+    "truth": {
+     "l": 0.4,
+     "w": 0.3,
+     "top": 0.5
+    }
+   },
+   {
+    "id": 3,
+    "polygon": [
+     526.5,
+     345.5,
+     523.5,
+     349.5,
+     528.5,
+     407.5,
+     533.5,
+     408.5,
+     547.5,
+     403.5,
+     559.5,
+     402.5,
+     611.5,
+     471.5,
+     653.5,
+     459.5,
+     666.5,
+     452.5,
+     668.5,
+     441.5,
+     668.5,
+     390.5,
+     611.5,
+     325.5,
+     591.5,
+     328.5,
+     574.5,
+     334.5
+    ],
+    "est": {
+     "cx": 0.5,
+     "cy": 0.72,
+     "l": 0.32,
+     "w": 0.24,
+     "yaw": -1.5708,
+     "top": 0.8062
+    },
+    "truth": {
+     "l": 0.35,
+     "w": 0.25,
+     "top": 0.8
+    }
+   }
+  ],
+  "cameras": [
+   {
+    "name": "A",
+    "role": "overview",
+    "position": [
+     -0.556,
+     -1.749,
+     2.599
+    ],
+    "references": 4,
+    "floorRmsMm": 14.9
+   },
+   {
+    "name": "B",
+    "role": "measure",
+    "position": [
+     0.2,
+     0.098,
+     3.3
+    ],
+    "references": 4,
+    "floorRmsMm": 17.4
+   },
+   {
+    "name": "C",
+    "role": "measure",
+    "position": [
+     0.899,
+     0.997,
+     3.3
+    ],
+    "references": 4,
+    "floorRmsMm": 17.2
+   }
+  ],
+  "sensor": {
+   "depthWidth": 640,
+   "depthHeight": 480,
+   "axialSigmaA": 0.0012,
+   "axialSigmaB": 0.0019,
+   "axialSigmaZ0": 0.4,
+   "edgeDropProbability": 0.5
+  },
+  "evaluation": {
+   "scenes": 60,
+   "meanAbsErrorPt": 0.67,
+   "maxAbsErrorPt": 3.36,
+   "biasPt": 0.63
+  }
+ }
+}

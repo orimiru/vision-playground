@@ -1,0 +1,134 @@
+{
+  "title": "Load Rate",
+  "tagline": "How full is the truck bed or roll cage? Measured by camera, as a number.",
+  "howToUse": [
+    "The big number is the fill rate measured by the cameras. Right below it are the true value and the difference (these are simulated scenes, so the truth is known).",
+    "Switch between “Volume” and “Floor area” to compare how full the space is in three dimensions with how much of the floor is covered.",
+    "Drag the “Usable height” slider: the fill rate and the free volume are recomputed on the spot.",
+    "Tap a box in the photo to see its size (estimate and truth). “Top” and “3D” show the measured height map and the load as a solid."
+  ],
+  "howItWorks": [
+    {
+      "title": "Depth cameras look down at the load",
+      "body": "A depth camera measures the distance from the camera for every pixel. Two of them sit above the load space and cover each other's blind spots. A third one looks from the side and takes the photo."
+    },
+    {
+      "title": "Show it the empty container once",
+      "body": "The depth image of the empty container gives the floor plane; a few known points such as the corners of the bed give the camera position. From then on every point has a height above the floor."
+    },
+    {
+      "title": "Divide the floor into cells and find the height of each",
+      "body": "The floor is split into 2–2.5 cm cells and the height of the cargo is found for each. Points on box sides and walls are removed, and box edges are handled by the share of the cell they cover."
+    },
+    {
+      "title": "Add the heights up",
+      "body": "Height × cell area, summed, is the cargo volume. Divided by floor area × usable height, that is the fill rate. This calculation runs in your browser."
+    },
+    {
+      "title": "AI separates the boxes",
+      "body": "A segmentation model (SAM 2.1) splits the photo into regions; each region is matched to floor cells to get the size of that box. The size itself is geometry from depth."
+    }
+  ],
+  "useCases": [
+    {
+      "industry": "Trucking and delivery",
+      "body": "Record the fill rate of every truck and roll cage before departure; find the runs that carry air and the ones that will leave cargo behind."
+    },
+    {
+      "industry": "Warehouses and distribution centres",
+      "body": "Track how full pallets and racks are with fixed cameras, and use it to free up space and plan inbound goods."
+    },
+    {
+      "industry": "Manufacturing",
+      "body": "See the fill level of returnable crates and carts and catch overflowing work-in-progress areas, to time the next transport."
+    },
+    {
+      "industry": "Retail",
+      "body": "Log stock volume in the back room and gaps on shelves as numbers, at regular intervals."
+    },
+    {
+      "industry": "Waste and recycling",
+      "body": "Measure how full containers and bins are, and decide the order and frequency of collection."
+    }
+  ],
+  "tech": [
+    "Input: three depth cameras (640×480). The two overhead ones (B, C) measure; the oblique one (A) provides the colour photo, the colour overlay and box picking.",
+    "Calibration per camera: PnP on 4–8 points with known positions (corners of the bed), then the floor plane by RANSAC from the empty capture is moved to z = 0, then the in-plane rotation and position are refitted.",
+    "Clean-up: mixed pixels at depth steps (flying pixels) are dropped; pixels that still show the empty container's walls and posts are dropped (background subtraction); surfaces whose normal is far from vertical (box sides) are dropped.",
+    "Height map: per cell, the mean height weighted by the horizontal area each point stands for (z²/(fx·fy·|up·ray|)); per cell, the camera that sees more of the cell wins.",
+    "Cells no camera sees take the height of the first seen surface when walking away from a camera (the lower one with several cameras); if the walk leaves the footprint, the cell counts as floor.",
+    "Fill rate (volume) = Σ min(height, limit) × cell area ÷ (floor area × limit). Fill rate (floor) = share of cells higher than the threshold.",
+    "Box regions: SAM 2.1 Hiera-L (automatic mask generation). The region's top height comes from depth; a minimum-area rectangle is fitted to the cells at that height that project into the region.",
+    "All scenes are simulated by this project: boxes of known size, rendered to depth and colour with our own ray caster. Depth has range-dependent noise (σ = 1.2 mm + 1.9 mm × (range[m] − 0.4)²), dropouts and mixed pixels at depth steps, and 1 mm quantisation. No third-party 3-D asset is used.",
+    "Truth: summed volume of the placed boxes ÷ capacity. The “true value” on screen is computed with the same formula from the true height map on the same grid."
+  ],
+  "limits": [
+    "The scenes are simulated. With a real camera and real cargo, reflections, missing depth on dark items, mounting errors and vibration add error.",
+    "Everything below a visible surface counts as full. Gaps between boxes and voids under the load are counted as cargo, so the result reads high. In these scenes the boxes are stacked almost touching (2–5 mm gaps). In a check on 30 scenes stacked with 2–4 cm gaps the result was 4.8 points too high on average and 9.4 at most.",
+    "The error figures are for neatly stacked boxes. Bags, bulk material and irregular cargo have not been tested.",
+    "The floor-area fill rate tends to count the cells right inside walls and posts as free; in a container packed up to its walls it reads several points low (−8 points in the roll-cage scene).",
+    "Installation needs one capture of the empty container and a few marked reference points. If the camera or the container moves, this must be repeated.",
+    "Depth cameras are required. Estimating depth from a single ordinary photo with AI is not used in this demo.",
+    "Box sizes are given only for boxes whose top is visible with nothing on it. Boxes the segmentation merged or missed are not shown.",
+    "If the height slider is set below the cargo, both truth and estimate come out slightly high at box edges (cell-mean heights are used).",
+    "“How many more boxes” is free volume divided by one box's volume — a rough guide, not the number that would actually fit."
+  ],
+  "ui": {
+    "fillVolume": "Fill rate (volume) — measured by camera",
+    "fillFloor": "Fill rate (floor area) — measured by camera",
+    "modeLabel": "Kind of fill rate",
+    "modeVolume": "Volume",
+    "modeFloor": "Floor area",
+    "barLabel": "Estimate {{est}} %, truth {{truth}} %",
+    "truth": "Truth",
+    "error": "difference",
+    "points": "pt",
+    "truthNote": "(truth from the boxes placed in the simulation)",
+    "used": "Cargo",
+    "free": "Free",
+    "boxes": "Free space as {{l}}×{{w}}×{{h}} cm boxes (by volume only)",
+    "boxesValue": "about {{n}}",
+    "viewLabel": "View",
+    "viewPhoto": "Photo",
+    "viewTop": "Top",
+    "view3d": "3D",
+    "tint": "Colour by height",
+    "layerLabel": "Which height map",
+    "layerEstimate": "Estimate",
+    "layerTruth": "Truth",
+    "layerDiff": "Difference",
+    "truthBoxes": "Overlay the true boxes",
+    "photoLabel": "Photo of the load (simulated). Tap a box to see its size",
+    "topLabel": "Height map seen from above",
+    "label3d": "The measured heights as a solid",
+    "loading3d": "Preparing the 3D view…",
+    "noWebgl": "3D (WebGL) is not available on this device. “Photo” and “Top” still work.",
+    "legendEmpty": "Free floor",
+    "legendCargo": "Cargo (low → limit {{limit}} m)",
+    "legendAbove": "Cargo above the limit",
+    "legendUnseen": "Dot = not seen directly, filled in from its surroundings (seen: {{seen}} %)",
+    "legendOver": "Estimate higher than truth",
+    "legendUnder": "Estimate lower than truth",
+    "hintPhoto": "Photo and depth are simulated. The dashed frame is the usable space. Tap a box to see its size.",
+    "hintTop": "The floor is divided into small cells; colour shows the cargo height in each. Tap a box to see its size.",
+    "hint3d": "Drag to rotate, pinch or scroll to zoom. Each column is the height measured for one cell.",
+    "cartonTitle": "Selected box",
+    "cartonClose": "Close",
+    "cartonSize": "Top face",
+    "cartonTop": "Top height above the floor",
+    "cartonEst": "Estimate",
+    "cartonTruth": "Truth",
+    "cartonNote": "AI decides which pixels are this box; size and height are computed from depth.",
+    "cartonNoTruth": "This region did not correspond to the top of exactly one box, so no true value is shown.",
+    "limit": "Usable height",
+    "limitNote": "Cargo above the limit is not counted. Lowering the limit raises the fill rate for the same load.",
+    "threshold": "Counts as cargo above",
+    "thresholdNote": "The floor-area fill rate is the share of floor cells carrying something taller than this.",
+    "geoTitle": "Geometry",
+    "geoBody": "Fill rate, volume and box sizes are computed from the distance data of {{cameras}} overhead depth cameras. No AI guess is involved.",
+    "aiTitle": "AI",
+    "aiBody": "Only splitting the photo into regions, so that single boxes can be picked, is AI (SAM 2.1). It separated {{n}} boxes in this scene.",
+    "accTitle": "Accuracy check",
+    "accBody": "Checked on {{scenes}} other, randomly generated scenes: the volume fill rate is off by {{mean}} pt on average, {{max}} pt at most."
+  }
+}

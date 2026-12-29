@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "demoId": "load-rate",
+ "samples": [
+  {
+   "id": "truck-mid",
+   "title": {
+    "ja": "トラックの荷台（6割ほど）",
+    "en": "Truck bed, about 60 % full"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "cage-full",
+   "title": {
+    "ja": "カゴ台車（ほぼ満載）",
+    "en": "Roll cage, nearly full"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "pallet-low",
+   "title": {
+    "ja": "パレット（3割ほど）",
+    "en": "Pallet, about 30 % full"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "truck-low",
+   "title": {
+    "ja": "トラックの荷台（3割ほど）",
+    "en": "Truck bed, about 30 % full"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}
