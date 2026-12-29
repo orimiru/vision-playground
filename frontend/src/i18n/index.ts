@@ -52,6 +52,9 @@ export function initI18n(lang: Lang = detectLang()) {
     fallbackLng: 'en',
     interpolation: { escapeValue: false },
     returnObjects: true,
+    // An empty string is a real translation (English needs no counter word where Japanese
+    // says 個 / か所). Without this, i18next treats '' as missing and prints the key.
+    returnEmptyString: true,
   })
   if (typeof document !== 'undefined') document.documentElement.lang = lang
   return i18n
