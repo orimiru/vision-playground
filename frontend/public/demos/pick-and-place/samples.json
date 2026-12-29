@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "demoId": "pick-and-place",
+ "samples": [
+  {
+   "id": "sort-by-color",
+   "title": {
+    "ja": "色で仕分け",
+    "en": "Sort by colour"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "sort-by-size",
+   "title": {
+    "ja": "大きさで仕分け",
+    "en": "Sort by size"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "mixed-shapes",
+   "title": {
+    "ja": "形で仕分け（箱と円柱）",
+    "en": "Sort by shape (boxes and cylinders)"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

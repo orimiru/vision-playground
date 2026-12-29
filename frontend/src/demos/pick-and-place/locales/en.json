@@ -1,0 +1,96 @@
+{
+  "title": "Pick and Place",
+  "tagline": "A camera finds objects and measures their size and orientation; a robot arm picks them up and sorts them — replayed from a recorded simulation.",
+  "howToUse": [
+    "Choose a sorting rule (colour, size or shape) from the samples above.",
+    "Press Play: the arm picks the objects one by one and carries them to a tray. Drag the slider to any moment.",
+    "Drag the 3D view with a finger or the mouse to rotate it; use two fingers to zoom and pan.",
+    "The See → Locate → Grasp → Move → Place buttons jump to that part of the cycle.",
+    "\"Robot's eyes\" switches between the camera image, depth, the objects found and the grasp positions."
+  ],
+  "howItWorks": [
+    { "title": "See: capture colour and distance", "body": "A camera above the table takes one colour image and one depth image (a distance for every pixel). In this demo the camera is the simulator's." },
+    { "title": "Turn it into points", "body": "Using the camera's position and orientation, the depth image becomes a cloud of 3D points. \"Overlay point cloud\" shows those points lying on the actual objects." },
+    { "title": "Locate: separate table and objects", "body": "The table plane is found in the point cloud and only points above it are kept. Grouping points of similar height and colour separates the objects from one another." },
+    { "title": "Measure: size, orientation, shape, colour", "body": "For each object the tightest rectangle around its top face gives the centre, length, width, height and orientation, whether it is a box or a cylinder, and its colour." },
+    { "title": "Decide the grasp and the destination", "body": "The fingers close across the narrow side. The sorting rule picks the tray and the slot; joint angles (inverse kinematics) and a smooth trajectory are then computed." },
+    { "title": "Execute in a physics simulation", "body": "Inside NVIDIA Isaac Sim's physics engine the arm follows the plan, squeezes the object between its fingers and lifts it by friction. Nothing is glued to the arm or teleported." },
+    { "title": "Replay in the browser", "body": "Your device loads the recorded position and orientation of every part (15 frames per second) and draws them in 3D. It is not simulating anything now." }
+  ],
+  "useCases": [
+    { "industry": "Logistics and warehouses", "body": "Evaluating camera-guided picking from totes and sorting by destination before automating it." },
+    { "industry": "Manufacturing", "body": "Kitting parts into trays by type or size; separating good and rejected parts after inspection." },
+    { "industry": "Food and consumer goods", "body": "Checking the motion for packing items of varying shape and size, or stacking cartons on pallets." },
+    { "industry": "Pre-purchase validation", "body": "Testing camera placement, cell layout, time per item and reach in simulation before buying hardware." }
+  ],
+  "tech": [
+    "Simulator: NVIDIA Isaac Sim 6.2 (PhysX rigid-body physics at 240 Hz on the CPU; the camera's colour and depth images come from the RTX renderer). Run in advance on the development PC.",
+    "Robot: the published Franka Research 3 model with its parallel gripper (franka_description, Apache-2.0), imported from URDF. Table, trays and objects are simple shapes authored for this demo; no NVIDIA 3D asset is used.",
+    "Perception (no learning, geometry only): depth back-projection → RANSAC plane fit → segmentation by height and colour continuity → minimum-area rectangle of the top face → position, dimensions, orientation, shape, colour.",
+    "Grasping: top-down parallel-jaw grasp across the short side, with fingertip depth and table clearance respected.",
+    "Motion planning (no learning): damped-least-squares inverse kinematics with joint limits, straight-line vertical moves, minimum-jerk joint trajectories. The physics engine's joint drives track the position targets.",
+    "Recording: position and orientation of every part at 15 frames per second (about 0.3–0.5 MB per scene); a point cloud of about 77,000 points; robot meshes reduced to about 60,000 triangles in one GLB (about 1.2 MB).",
+    "Display: Three.js, linear interpolation between frames, drawn only when the time or the viewpoint changes."
+  ],
+  "limits": [
+    "This is a recorded simulation, not a real robot. Reality adds camera noise, lighting, slippery surfaces and mechanical error.",
+    "The simulator's depth image has no noise. The position error shown (about 0.7 mm) holds for those ideal conditions.",
+    "No trained AI model is used. It handles only simple shapes (boxes, cylinders) that fit the gripper (about 8 cm), placed apart on a flat table.",
+    "Objects that overlap or touch, are transparent, shiny or soft are not handled; those cases call for learned perception and grasp planning.",
+    "The arm's path is not planned around obstacles; it follows a fixed routine of lifting to a set height before moving.",
+    "These are three precomputed scenes. You cannot rearrange the objects and try again here."
+  ],
+  "ui": {
+    "simNote": "You are watching the replay of a simulation run in advance in NVIDIA Isaac Sim. It is not a real robot, and nothing is being computed now.",
+    "noAiNote": "This demo uses no trained AI model. Objects are found by geometry on the camera's distance data, and the arm follows a routine written in advance.",
+    "sceneLabel": "3D view of the robot arm and the table. Drag to rotate",
+    "loading3d": "Loading the 3D view…",
+    "noWebgl": "3D display (WebGL) is not available in this browser. Please try another browser.",
+    "contextLost": "The 3D display was interrupted (for example, low memory).",
+    "reload3d": "Reload 3D",
+    "gestureHint": "Drag to rotate · two fingers to zoom and pan",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "timeline": "Playback position",
+    "speed": "Playback speed",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view",
+    "stepsTitle": "What the robot does",
+    "progress": "Placed {{done}} / {{total}}",
+    "step": { "see": "See", "locate": "Locate", "grasp": "Grasp", "move": "Move", "place": "Place" },
+    "stepText": {
+      "see": "The camera photographs the table and captures colour and distance.",
+      "locate": "Each object is found in the distance image and its position, size and orientation are measured.",
+      "grasp": "The arm moves above the object, comes straight down and closes its fingers.",
+      "move": "It lifts the object and carries it above the destination tray.",
+      "place": "It lowers the object into the tray and opens its fingers.",
+      "done": "Everything is sorted and the arm is back in its starting pose."
+    },
+    "currentObject": "Current object: no. {{id}} ({{what}}, {{size}} mm) → {{bin}}",
+    "bin": "tray {{letter}}",
+    "class": { "red": "red", "blue": "blue", "yellow": "yellow", "green": "green", "box": "box", "cylinder": "cylinder", "large": "large", "small": "small" },
+    "eyesTitle": "Robot's eyes",
+    "eyes": { "camera": "Camera", "depth": "Depth", "objects": "Objects", "grasp": "Grasp" },
+    "eyesHint": {
+      "camera": "The colour image from the camera above the table (rendered by the simulator).",
+      "depth": "Distance from the camera for every pixel. Brighter is closer, so objects stand out from the table.",
+      "objects": "Outlines of the top faces that were found, with their destination tray (A or B). Green is the object being handled now.",
+      "grasp": "The ends of each green line are where the fingertips close, across the narrow side."
+    },
+    "cameraAlt": "Camera image of the table from above",
+    "depthAlt": "Depth image with distance shown as colour",
+    "showCloud": "Overlay point cloud",
+    "showDetections": "Overlay detections",
+    "rule": "Sorting rule: {{rule}}",
+    "resultsTitle": "Result of this scene",
+    "statPlaced": "Placed in the right tray",
+    "statPosition": "Position error (mean)",
+    "statPerception": "Perception time",
+    "statPlanning": "Motion planning time",
+    "seconds": "s",
+    "resultsNote": "Errors are measured against the simulator's ground-truth positions (noise-free depth). Times are for this project's own perception and planning code (CPU) and do not include the simulator's runtime.",
+    "robotCredit": "Robot meshes: {{name}} ({{license}}, Franka Robotics GmbH), reduced in triangle count."
+  }
+}

@@ -3,6 +3,7 @@ import type { InferenceMode } from '@/types/demo'
 
 const DOT: Record<InferenceMode, string> = {
   precomputed: 'bg-accent-soft',
+  simulation: 'bg-accent-soft',
   interactive: 'bg-accent',
   'on-device': 'bg-positive',
 }

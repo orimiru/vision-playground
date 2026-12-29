@@ -1,0 +1,1069 @@
+{
+ "schemaVersion": 1,
+ "demoId": "pick-and-place",
+ "sampleId": "sort-by-size",
+ "title": {
+  "ja": "大きさで仕分け",
+  "en": "Sort by size"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Simulated scene authored for this demo: primitive objects, table and bins defined in pipelines/pick-and-place; robot arm from the franka_description URDF.",
+  "license": "CC0 1.0 (scene); robot meshes Apache-2.0",
+  "url": "https://github.com/frankarobotics/franka_description",
+  "author": "Franka Robotics GmbH (robot description)",
+  "licenseUrl": "https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE"
+ },
+ "models": [
+  {
+   "name": "NVIDIA Isaac Sim (PhysX rigid-body physics, RTX camera renderer)",
+   "role": "simulator — not a learned model; no model weights are involved in this demo",
+   "revision": "6.2.0.0 (pip, pypi.nvidia.com)",
+   "license": "NVIDIA Software License Agreement + Product Specific Terms for NVIDIA AI Products (code on GitHub: Apache-2.0)",
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/"
+  }
+ ],
+ "generation": {
+  "pipeline": "pick-and-place",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-29T04:06:51+00:00",
+  "configHash": "a8d4aa328964a8ce",
+  "dataKind": "classical-cv",
+  "device": "NVIDIA GeForce RTX 5080",
+  "durationSec": 0.35
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 640,
+  "imageHeight": 480,
+  "notes": {
+   "world": "Right-handed, metres, z up. Origin at the robot base on the table top; x forward (away from the robot), y to the robot's left.",
+   "poses": "poses.f32 is [frameCount, bodies, 7] float32: position x y z, then unit quaternion x y z w (three.js order) of each body's frame in the world. Links use their URDF link frames; objects their centre.",
+   "robot": "robot.glb has one node per link named as in data.bodies, mesh in the link frame, identity node transform; the viewer sets the node transforms from poses.f32. Link poses were computed by forward kinematics from the joint positions recorded in the simulator.",
+   "time": "times.f32 gives the simulated time of each frame (15 per second). data.steps use the same clock.",
+   "camera": "data.camera.k is the 3×3 pinhole matrix in pixels; camToWorld is the 4×4 pose of the camera frame (x right, y down, z forward) in the world, row-major. The depth the pipeline used is the distance along the camera z axis; depth.webp is only a coloured picture of it.",
+   "points": "points.i16 is [pointCount, 3] int16; world position = value × pointScale. One point per every 2nd pixel in u and v. point-labels.u8: 0 = table/background, n = detection id n − 1 (for display, an object's edge pixels and its shadow take the label of the nearest detected pixel).",
+   "detections": "center = estimated object centre (world), size = [length, width, height] with length ≥ width, yaw = direction of the long side from world x (radians), corners = top rectangle (world). bbox = [u0, v0, u1, v1] pixels.",
+   "grasps": "position = tool-centre point between the fingertips (world); yaw = closing direction of the fingers from world x; opening = object extent between the fingers.",
+   "results": "Errors compare the vision estimate with the simulator's ground-truth object pose before the robot moved. The simulated depth image has no sensor noise.",
+   "timing": "ownCodeTimingMs measures only this project's own perception and planning code (CPU). Simulator runtime, simulation speed and simulator memory use are intentionally not published."
+  }
+ },
+ "assets": {
+  "robot": {
+   "path": "robot.glb",
+   "kind": "model3d",
+   "description": "Robot arm meshes, one node per link, link frames (z up, metres), vertex colours",
+   "bytes": 1245492
+  },
+  "robotLicense": {
+   "path": "robot-license.txt",
+   "kind": "binary",
+   "description": "Licence, NOTICE and change statement for robot.glb",
+   "bytes": 13982
+  },
+  "poses": {
+   "path": "poses.f32",
+   "kind": "binary",
+   "dtype": "float32",
+   "shape": [
+    841,
+    17,
+    7
+   ],
+   "description": "[frame, body, 7] world pose x y z qx qy qz qw; bodies = data.bodies",
+   "bytes": 400316
+  },
+  "times": {
+   "path": "times.f32",
+   "kind": "binary",
+   "dtype": "float32",
+   "shape": [
+    841
+   ],
+   "description": "[frame] simulated time in seconds",
+   "bytes": 3364
+  },
+  "gripper": {
+   "path": "gripper.f32",
+   "kind": "binary",
+   "dtype": "float32",
+   "shape": [
+    841
+   ],
+   "description": "[frame] finger opening in metres",
+   "bytes": 3364
+  },
+  "camera": {
+   "path": "camera.webp",
+   "kind": "image",
+   "description": "RGB image of the simulated camera",
+   "bytes": 7760
+  },
+  "depth": {
+   "path": "depth.webp",
+   "kind": "image",
+   "description": "Depth image, coloured (near = warm)",
+   "bytes": 6940
+  },
+  "points": {
+   "path": "points.i16",
+   "kind": "binary",
+   "dtype": "int16",
+   "shape": [
+    76800,
+    3
+   ],
+   "description": "Point cloud from the depth image: value × pointScale = world metres",
+   "bytes": 460800
+  },
+  "pointColors": {
+   "path": "point-colors.u8",
+   "kind": "binary",
+   "dtype": "uint8",
+   "shape": [
+    76800,
+    3
+   ],
+   "description": "sRGB per point",
+   "bytes": 230400
+  },
+  "pointLabels": {
+   "path": "point-labels.u8",
+   "kind": "binary",
+   "dtype": "uint8",
+   "shape": [
+    76800
+   ],
+   "description": "0 = background, n = detection n − 1",
+   "bytes": 76800
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 3822
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 for the simulation recording, camera image, point cloud and scene; robot.glb is a reduced copy of Franka Robotics' meshes under Apache-2.0 (see data.robot)",
+  "notes": "Robot meshes: Franka Research 3 with Franka Hand (franka_description), https://github.com/frankarobotics/franka_description at commit 7aeeddc449edf8d62b594f9e36a81da53e7796f9, Apache-2.0. Copyright 2023 Franka Robotics GmbH. Licensed under the Apache License, Version 2.0. Meshes were reduced in triangle count and converted to glTF for this site. Table, bins and objects are primitives authored for this demo. No NVIDIA asset is used or shown."
+ },
+ "data": {
+  "version": 1,
+  "robot": {
+   "name": "Franka Research 3 with Franka Hand (franka_description)",
+   "url": "https://github.com/frankarobotics/franka_description",
+   "commit": "7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE",
+   "notice": "Copyright 2023 Franka Robotics GmbH. Licensed under the Apache License, Version 2.0. Meshes were reduced in triangle count and converted to glTF for this site."
+  },
+  "simulator": {
+   "name": "NVIDIA Isaac Sim 6.2.0.0",
+   "physics": "PhysX rigid-body simulation, TGS solver, CPU",
+   "physicsHz": 240,
+   "rendering": "RTX renderer (camera RGB + depth), GPU"
+  },
+  "bodies": [
+   {
+    "name": "fr3_link0",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_link1",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_link2",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_link3",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_link4",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_link5",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_link6",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_link7",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_hand",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_leftfinger",
+    "kind": "link"
+   },
+   {
+    "name": "fr3_rightfinger",
+    "kind": "link"
+   },
+   {
+    "name": "obj0",
+    "kind": "object",
+    "shape": "box",
+    "size": [
+     0.09,
+     0.045,
+     0.04
+    ],
+    "color": [
+     0.16,
+     0.62,
+     0.3
+    ],
+    "colorName": "green",
+    "detection": 2
+   },
+   {
+    "name": "obj1",
+    "kind": "object",
+    "shape": "box",
+    "size": [
+     0.045,
+     0.045,
+     0.04
+    ],
+    "color": [
+     0.16,
+     0.62,
+     0.3
+    ],
+    "colorName": "green",
+    "detection": 5
+   },
+   {
+    "name": "obj2",
+    "kind": "object",
+    "shape": "box",
+    "size": [
+     0.09,
+     0.045,
+     0.04
+    ],
+    "color": [
+     0.16,
+     0.62,
+     0.3
+    ],
+    "colorName": "green",
+    "detection": 1
+   },
+   {
+    "name": "obj3",
+    "kind": "object",
+    "shape": "box",
+    "size": [
+     0.045,
+     0.045,
+     0.04
+    ],
+    "color": [
+     0.16,
+     0.62,
+     0.3
+    ],
+    "colorName": "green",
+    "detection": 3
+   },
+   {
+    "name": "obj4",
+    "kind": "object",
+    "shape": "box",
+    "size": [
+     0.09,
+     0.045,
+     0.04
+    ],
+    "color": [
+     0.16,
+     0.62,
+     0.3
+    ],
+    "colorName": "green",
+    "detection": 0
+   },
+   {
+    "name": "obj5",
+    "kind": "object",
+    "shape": "box",
+    "size": [
+     0.045,
+     0.045,
+     0.04
+    ],
+    "color": [
+     0.16,
+     0.62,
+     0.3
+    ],
+    "colorName": "green",
+    "detection": 4
+   }
+  ],
+  "frameCount": 841,
+  "duration": 55.93333435058594,
+  "pointScale": 5e-05,
+  "pointCount": 76800,
+  "scene": {
+   "table": {
+    "center": [
+     0.38,
+     0.0,
+     -0.02
+    ],
+    "size": [
+     1.1,
+     1.3,
+     0.04
+    ]
+   },
+   "bins": [
+    {
+     "name": "left",
+     "slabs": [
+      {
+       "center": [
+        0.45,
+        0.43,
+        0.003
+       ],
+       "size": [
+        0.276,
+        0.276,
+        0.006
+       ]
+      },
+      {
+       "center": [
+        0.5840000000000001,
+        0.43,
+        0.0225
+       ],
+       "size": [
+        0.008,
+        0.276,
+        0.045
+       ]
+      },
+      {
+       "center": [
+        0.316,
+        0.43,
+        0.0225
+       ],
+       "size": [
+        0.008,
+        0.276,
+        0.045
+       ]
+      },
+      {
+       "center": [
+        0.45,
+        0.5640000000000001,
+        0.0225
+       ],
+       "size": [
+        0.26,
+        0.008,
+        0.045
+       ]
+      },
+      {
+       "center": [
+        0.45,
+        0.296,
+        0.0225
+       ],
+       "size": [
+        0.26,
+        0.008,
+        0.045
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right",
+     "slabs": [
+      {
+       "center": [
+        0.45,
+        -0.43,
+        0.003
+       ],
+       "size": [
+        0.276,
+        0.276,
+        0.006
+       ]
+      },
+      {
+       "center": [
+        0.5840000000000001,
+        -0.43,
+        0.0225
+       ],
+       "size": [
+        0.008,
+        0.276,
+        0.045
+       ]
+      },
+      {
+       "center": [
+        0.316,
+        -0.43,
+        0.0225
+       ],
+       "size": [
+        0.008,
+        0.276,
+        0.045
+       ]
+      },
+      {
+       "center": [
+        0.45,
+        -0.296,
+        0.0225
+       ],
+       "size": [
+        0.26,
+        0.008,
+        0.045
+       ]
+      },
+      {
+       "center": [
+        0.45,
+        -0.5640000000000001,
+        0.0225
+       ],
+       "size": [
+        0.26,
+        0.008,
+        0.045
+       ]
+      }
+     ]
+    }
+   ],
+   "workspace": [
+    0.34,
+    0.68,
+    -0.23,
+    0.23
+   ]
+  },
+  "camera": {
+   "k": [
+    [
+     900.0,
+     0.0,
+     320.0
+    ],
+    [
+     0.0,
+     900.0,
+     240.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "camToWorld": [
+    [
+     0.0,
+     0.9588967651541396,
+     -0.283755165198674,
+     0.8
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.283755165198674,
+     -0.9588967651541396,
+     0.98
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "width": 640,
+   "height": 480
+  },
+  "rule": {
+   "by": "size",
+   "threshold": 0.068,
+   "bins": {
+    "large": "left",
+    "small": "right"
+   }
+  },
+  "detections": [
+   {
+    "id": 0,
+    "center": [
+     0.5895070603114513,
+     -0.0005458007367172246,
+     0.02015849514410098
+    ],
+    "size": [
+     0.0904921632154582,
+     0.04553106162511208,
+     0.039985893610684886
+    ],
+    "yaw": -0.9598965183018588,
+    "shape": "box",
+    "color": "green",
+    "rgb": [
+     122,
+     200,
+     159
+    ],
+    "pixels": 3869,
+    "bbox": [
+     273,
+     262,
+     366,
+     346
+    ],
+    "corners": [
+     [
+      0.63410840751898,
+      -0.0245499070792619,
+      0.04015144194944342
+     ],
+     [
+      0.5822016724684314,
+      0.049575139023963405,
+      0.04015144194944342
+     ],
+     [
+      0.5449057131039226,
+      0.023458305605827443,
+      0.04015144194944342
+     ],
+     [
+      0.5968124481544712,
+      -0.05066674049739786,
+      0.04015144194944342
+     ]
+    ],
+    "class": "large",
+    "bin": "left"
+   },
+   {
+    "id": 1,
+    "center": [
+     0.4494747793142598,
+     0.13943884192122336,
+     0.0201651302650314
+    ],
+    "size": [
+     0.0905596892347408,
+     0.045549234357066384,
+     0.0399851004318779
+    ],
+    "yaw": 1.3963055365101344,
+    "shape": "box",
+    "color": "green",
+    "rgb": [
+     117,
+     199,
+     156
+    ],
+    "pixels": 3798,
+    "bbox": [
+     401,
+     153,
+     489,
+     211
+    ],
+    "corners": [
+     [
+      0.4349068767491322,
+      0.18798494095147392,
+      0.04015768048097035
+     ],
+     [
+      0.41918510951273924,
+      0.09880039436823727,
+      0.04015768048097035
+     ],
+     [
+      0.46404268187938735,
+      0.09089274289097278,
+      0.04015768048097035
+     ],
+     [
+      0.4797644491157803,
+      0.18007728947420945,
+      0.04015768048097035
+     ]
+    ],
+    "class": "large",
+    "bin": "left"
+   },
+   {
+    "id": 2,
+    "center": [
+     0.4394729050137724,
+     -0.13055516029835268,
+     0.020164262357895642
+    ],
+    "size": [
+     0.09055942954486514,
+     0.04555592887201544,
+     0.03998764864903193
+    ],
+    "yaw": 0.4363864656453429,
+    "shape": "box",
+    "color": "green",
+    "rgb": [
+     129,
+     201,
+     164
+    ],
+    "pixels": 3398,
+    "bbox": [
+     170,
+     128,
+     240,
+     220
+    ],
+    "corners": [
+     [
+      0.47088172513899595,
+      -0.09077357847884439,
+      0.04015808668241161
+     ],
+     [
+      0.3888090816070462,
+      -0.12905009168431947,
+      0.04015808668241161
+     ],
+     [
+      0.40806408488854884,
+      -0.17033674211786098,
+      0.04015808668241161
+     ],
+     [
+      0.4901367284204986,
+      -0.13206022891238592,
+      0.04015808668241161
+     ]
+    ],
+    "class": "large",
+    "bin": "left"
+   },
+   {
+    "id": 3,
+    "center": [
+     0.5795012546148752,
+     -0.13052037537220534,
+     0.020158272606221394
+    ],
+    "size": [
+     0.045513363953105596,
+     0.04551008267828782,
+     0.03998703772083865
+    ],
+    "yaw": -1.396261773040039,
+    "shape": "box",
+    "color": "green",
+    "rgb": [
+     129,
+     201,
+     165
+    ],
+    "pixels": 2037,
+    "bbox": [
+     175,
+     269,
+     225,
+     321
+    ],
+    "corners": [
+     [
+      0.6058622821631746,
+      -0.14897991782389977,
+      0.04015179146664072
+     ],
+     [
+      0.5979588964582659,
+      -0.10415801700825726,
+      0.04015179146664072
+     ],
+     [
+      0.5531402270665758,
+      -0.1120608329205109,
+      0.04015179146664072
+     ],
+     [
+      0.5610436127714845,
+      -0.15688273373615344,
+      0.04015179146664072
+     ]
+    ],
+    "class": "small",
+    "bin": "right"
+   },
+   {
+    "id": 4,
+    "center": [
+     0.5794792672015591,
+     0.13945189985794845,
+     0.020159630763749603
+    ],
+    "size": [
+     0.0455279418836381,
+     0.04550545973144363,
+     0.03998448696649182
+    ],
+    "yaw": -0.7853954831170258,
+    "shape": "box",
+    "color": "green",
+    "rgb": [
+     117,
+     199,
+     156
+    ],
+    "pixels": 1981,
+    "bbox": [
+     419,
+     263,
+     480,
+     326
+    ],
+    "corners": [
+     [
+      0.6116644350209993,
+      0.13944403748208745,
+      0.04015187424699551
+     ],
+     [
+      0.5794712322951477,
+      0.1716370676347796,
+      0.04015187424699551
+     ],
+     [
+      0.5472940993821188,
+      0.13945976223380946,
+      0.04015187424699551
+     ],
+     [
+      0.5794873021079704,
+      0.1072667320811173,
+      0.04015187424699551
+     ]
+    ],
+    "class": "small",
+    "bin": "right"
+   },
+   {
+    "id": 5,
+    "center": [
+     0.43947781940025493,
+     0.0094543133327332,
+     0.0201649817198965
+    ],
+    "size": [
+     0.045549705987391303,
+     0.0455358056509349,
+     0.039986201192414146
+    ],
+    "yaw": -0.5236253834252977,
+    "shape": "box",
+    "color": "green",
+    "rgb": [
+     123,
+     200,
+     160
+    ],
+    "pixels": 1955,
+    "bbox": [
+     302,
+     144,
+     356,
+     204
+    ],
+    "corners": [
+     [
+      0.47058559370931624,
+      0.01778364136630713,
+      0.04015808231610357
+     ],
+     [
+      0.43113899719263543,
+      0.04055954395628087,
+      0.04015808231610357
+     ],
+     [
+      0.4083700450911936,
+      0.0011249852991592688,
+      0.04015808231610357
+     ],
+     [
+      0.44781664160787443,
+      -0.021650917290814472,
+      0.04015808231610357
+     ]
+    ],
+    "class": "small",
+    "bin": "right"
+   }
+  ],
+  "grasps": [
+   {
+    "position": [
+     0.5895070603114513,
+     -0.0005458007367172246,
+     0.012
+    ],
+    "yaw": 0.6108998084930377,
+    "opening": 0.04553106162511208,
+    "feasible": true,
+    "reason": "ok"
+   },
+   {
+    "position": [
+     0.4494747793142598,
+     0.13943884192122336,
+     0.012
+    ],
+    "yaw": -0.17449079028476255,
+    "opening": 0.045549234357066384,
+    "feasible": true,
+    "reason": "ok"
+   },
+   {
+    "position": [
+     0.4394729050137724,
+     -0.13055516029835268,
+     0.012
+    ],
+    "yaw": -1.1344098611495537,
+    "opening": 0.04555592887201544,
+    "feasible": true,
+    "reason": "ok"
+   },
+   {
+    "position": [
+     0.5795012546148752,
+     -0.13052037537220534,
+     0.012
+    ],
+    "yaw": 0.1745345537548575,
+    "opening": 0.04551008267828782,
+    "feasible": true,
+    "reason": "ok"
+   },
+   {
+    "position": [
+     0.5794792672015591,
+     0.13945189985794845,
+     0.012
+    ],
+    "yaw": 0.7854008436778708,
+    "opening": 0.04550545973144363,
+    "feasible": true,
+    "reason": "ok"
+   },
+   {
+    "position": [
+     0.43947781940025493,
+     0.0094543133327332,
+     0.012
+    ],
+    "yaw": 1.0471709433695988,
+    "opening": 0.0455358056509349,
+    "feasible": true,
+    "reason": "ok"
+   }
+  ],
+  "order": [
+   4,
+   1,
+   5,
+   0,
+   3,
+   2
+  ],
+  "steps": [
+   {
+    "step": "see",
+    "object": null,
+    "t0": 0.0,
+    "t1": 0.6
+   },
+   {
+    "step": "locate",
+    "object": null,
+    "t0": 0.6,
+    "t1": 1.2
+   },
+   {
+    "step": "grasp",
+    "object": 4,
+    "t0": 1.2,
+    "t1": 5.275
+   },
+   {
+    "step": "move",
+    "object": 4,
+    "t0": 5.275,
+    "t1": 8.192
+   },
+   {
+    "step": "place",
+    "object": 4,
+    "t0": 8.192,
+    "t1": 10.292
+   },
+   {
+    "step": "grasp",
+    "object": 1,
+    "t0": 10.292,
+    "t1": 14.188
+   },
+   {
+    "step": "move",
+    "object": 1,
+    "t0": 14.188,
+    "t1": 17.517
+   },
+   {
+    "step": "place",
+    "object": 1,
+    "t0": 17.517,
+    "t1": 19.617
+   },
+   {
+    "step": "grasp",
+    "object": 5,
+    "t0": 19.617,
+    "t1": 22.604
+   },
+   {
+    "step": "move",
+    "object": 5,
+    "t0": 22.604,
+    "t1": 25.492
+   },
+   {
+    "step": "place",
+    "object": 5,
+    "t0": 25.492,
+    "t1": 27.592
+   },
+   {
+    "step": "grasp",
+    "object": 0,
+    "t0": 27.592,
+    "t1": 31.212
+   },
+   {
+    "step": "move",
+    "object": 0,
+    "t0": 31.212,
+    "t1": 33.954
+   },
+   {
+    "step": "place",
+    "object": 0,
+    "t0": 33.954,
+    "t1": 36.054
+   },
+   {
+    "step": "grasp",
+    "object": 3,
+    "t0": 36.054,
+    "t1": 39.737
+   },
+   {
+    "step": "move",
+    "object": 3,
+    "t0": 39.737,
+    "t1": 42.362
+   },
+   {
+    "step": "place",
+    "object": 3,
+    "t0": 42.362,
+    "t1": 44.462
+   },
+   {
+    "step": "grasp",
+    "object": 2,
+    "t0": 44.462,
+    "t1": 48.667
+   },
+   {
+    "step": "move",
+    "object": 2,
+    "t0": 48.667,
+    "t1": 51.592
+   },
+   {
+    "step": "place",
+    "object": 2,
+    "t0": 51.592,
+    "t1": 53.692
+   },
+   {
+    "step": "done",
+    "object": null,
+    "t0": 53.692,
+    "t1": 55.933
+   }
+  ],
+  "results": {
+   "attempted": 6,
+   "detected": 6,
+   "objects": 6,
+   "placedCorrectly": 6,
+   "classifiedCorrectly": 6,
+   "positionErrorMm": {
+    "mean": 0.7502502865180719,
+    "max": 0.7685371808258956
+   },
+   "sizeErrorMm": {
+    "mean": 0.532488894504951,
+    "max": 0.5596892347407983
+   },
+   "yawErrorDeg": {
+    "mean": 0.002499200963644531,
+    "max": 0.0031027181088430795
+   }
+  },
+  "ownCodeTimingMs": {
+   "perception": 125.4,
+   "planning": 1022.7
+  }
+ }
+}

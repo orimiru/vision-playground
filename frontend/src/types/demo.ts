@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 import type { Manifest } from '@/lib/manifest'
 
 /** How results are produced. Shown verbatim to visitors — never misreport it. */
-export type InferenceMode = 'precomputed' | 'interactive' | 'on-device'
+export type InferenceMode = 'precomputed' | 'simulation' | 'interactive' | 'on-device'
 
 export type DemoStatus = 'ready' | 'beta' | 'planned'
 

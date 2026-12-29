@@ -1,0 +1,43 @@
+[
+  {
+    "id": "sort-by-color",
+    "title": {"ja": "色で仕分け", "en": "Sort by colour"},
+    "rule": {"by": "color", "bins": {"red": "left", "blue": "right"}},
+    "objects": [
+      {"shape": "box", "size": [0.050, 0.050, 0.050], "color": "red", "xy": [0.44, -0.12], "yaw": 0},
+      {"shape": "box", "size": [0.050, 0.050, 0.050], "color": "blue", "xy": [0.45, 0.02], "yaw": 20},
+      {"shape": "box", "size": [0.050, 0.050, 0.050], "color": "red", "xy": [0.43, 0.15], "yaw": -15},
+      {"shape": "box", "size": [0.050, 0.050, 0.050], "color": "blue", "xy": [0.58, -0.14], "yaw": 35},
+      {"shape": "box", "size": [0.050, 0.050, 0.050], "color": "red", "xy": [0.59, 0.00], "yaw": 60},
+      {"shape": "box", "size": [0.050, 0.050, 0.050], "color": "blue", "xy": [0.57, 0.13], "yaw": -40}
+    ]
+  },
+  {
+    "id": "sort-by-size",
+    "title": {"ja": "大きさで仕分け", "en": "Sort by size"},
+    "rule": {"by": "size", "threshold": 0.068, "bins": {"large": "left", "small": "right"}},
+    "objects": [
+      {"shape": "box", "size": [0.090, 0.045, 0.040], "color": "green", "xy": [0.44, -0.13], "yaw": 25},
+      {"shape": "box", "size": [0.045, 0.045, 0.040], "color": "green", "xy": [0.44, 0.01], "yaw": -30},
+      {"shape": "box", "size": [0.090, 0.045, 0.040], "color": "green", "xy": [0.45, 0.14], "yaw": 80},
+      {"shape": "box", "size": [0.045, 0.045, 0.040], "color": "green", "xy": [0.58, -0.13], "yaw": 10},
+      {"shape": "box", "size": [0.090, 0.045, 0.040], "color": "green", "xy": [0.59, 0.00], "yaw": -55},
+      {"shape": "box", "size": [0.045, 0.045, 0.040], "color": "green", "xy": [0.58, 0.14], "yaw": 45}
+    ]
+  },
+  {
+    "id": "mixed-shapes",
+    "title": {"ja": "形で仕分け（箱と円柱）", "en": "Sort by shape (boxes and cylinders)"},
+    "rule": {"by": "shape", "bins": {"box": "left", "cylinder": "right"}},
+    "objects": [
+      {"shape": "box", "size": [0.070, 0.040, 0.045], "color": "yellow", "xy": [0.42, -0.15], "yaw": 40},
+      {"shape": "cylinder", "size": [0.050, 0.050, 0.055], "color": "red", "xy": [0.42, -0.04], "yaw": 0},
+      {"shape": "box", "size": [0.050, 0.050, 0.040], "color": "blue", "xy": [0.43, 0.07], "yaw": -20},
+      {"shape": "cylinder", "size": [0.046, 0.046, 0.045], "color": "green", "xy": [0.44, 0.17], "yaw": 0},
+      {"shape": "cylinder", "size": [0.050, 0.050, 0.050], "color": "yellow", "xy": [0.56, -0.16], "yaw": 0},
+      {"shape": "box", "size": [0.080, 0.045, 0.040], "color": "red", "xy": [0.57, -0.05], "yaw": -65},
+      {"shape": "cylinder", "size": [0.046, 0.046, 0.060], "color": "blue", "xy": [0.58, 0.06], "yaw": 0},
+      {"shape": "box", "size": [0.055, 0.045, 0.050], "color": "green", "xy": [0.57, 0.16], "yaw": 15}
+    ]
+  }
+]
