@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'motion-coach',
-  order: 9,
+  order: 12,
   category: 'human',
   tags: ['pose', 'camera', 'real-time', 'fitness'],
   technologies: ['MediaPipe Pose Landmarker', 'WebAssembly', 'WebGL', 'getUserMedia', 'Canvas 2D'],

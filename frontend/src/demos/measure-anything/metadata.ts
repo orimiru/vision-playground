@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'measure-anything',
-  order: 5,
+  order: 8,
   category: 'geometry',
   tags: ['measurement', 'homography', 'rgb-d', 'point-cloud'],
   technologies: ['ArUco', 'Camera Calibration', 'Homography', 'RGB-D Back-projection', 'Three.js'],

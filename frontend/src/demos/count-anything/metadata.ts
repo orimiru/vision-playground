@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'count-anything',
-  order: 1,
+  order: 11,
   category: 'detection',
   tags: ['counting', 'segmentation', 'similarity'],
   technologies: ['SAM 2.1', 'DINOv2', 'Masked Average Pooling', 'Cosine Similarity', 'Canvas'],

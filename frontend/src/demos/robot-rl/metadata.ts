@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'robot-rl',
-  order: 12,
+  order: 6,
   category: 'geometry',
   tags: ['robot-arm', 'reinforcement-learning', 'simulation', 'physical-ai', 'learning-curve'],
   technologies: ['Reinforcement Learning', 'PPO', 'NVIDIA Isaac Sim', 'PhysX (GPU)', 'rsl_rl', 'Three.js'],

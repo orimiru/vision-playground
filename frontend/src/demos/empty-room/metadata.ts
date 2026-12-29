@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'empty-room',
-  order: 3,
+  order: 1,
   category: 'generative',
   tags: ['inpainting', 'object removal', 'segmentation'],
   technologies: ['Grounding DINO', 'SAM 2.1', 'LaMa', 'Shadow heuristic', 'Canvas compositing'],
