@@ -36,6 +36,22 @@ test('deep link and reload work under the Pages subpath', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible()
 })
 
+test('deep links answer 200, not the 404 fallback', async ({ page }) => {
+  for (const [path, heading] of [
+    ['./about', 'About'],
+    ['./playground', 'Playground'],
+    ['./playground/', 'Playground'],
+    ['./playground/count-anything', 'Count Anything'],
+    ['./playground/count-anything?sample=vegetable-stand', 'Count Anything'],
+  ] as const) {
+    const response = await page.goto(path)
+    expect(response?.status(), path).toBe(200)
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+  }
+  await expect(page.getByTestId('sample-vegetable-stand')).toHaveAttribute('aria-checked', 'true')
+  expect((await page.goto('./no-such-page'))?.status()).toBe(404)
+})
+
 test('unknown URLs and unknown demos show the not-found page', async ({ page }) => {
   await page.goto('./no-such-page')
   await expect(page.getByTestId('not-found')).toBeVisible()

@@ -4,6 +4,11 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ## Unreleased
 
+### 2026-12-29 — Published
+
+- Site live on GitHub Pages; README links to it with a QR code (`docs/assets/qr-site.png`).
+- Deep links answer 200: the build writes one `<route>.html` per page instead of relying on the 404 fallback alone (which made link previews and crawlers see dead pages).
+
 ### 2026-12-29 — Pre-publish verification
 
 - Fixed: the ImageStage zoom buttons sat over the image and, at phone width, hid objects and swallowed taps (a Count Anything tap zoomed instead of counting). They now sit in a row below the image.

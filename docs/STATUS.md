@@ -43,9 +43,11 @@ Nothing is marked done on the strength of "the code exists".
 ## Repository and owner decisions
 
 `main` is pushed to `origin` (first push 2026-12-29, at the owner's instruction, with a
-repo-only SSH key set through `core.sshCommand` in the local git config). GitHub Pages is
-not published. Each further push, and publishing Pages, needs an explicit instruction.
-The CI workflow has not been confirmed green yet. Nothing is running in the background.
+repo-only SSH key set through `core.sshCommand` in the local git config). The repository
+is public and the site is live at <https://orimiru.github.io/vision-playground/> (deployed
+by the owner on 2026-12-29 from `9ad0de9`; every page checked on the live URL in desktop
+Chromium and phone-size WebKit — loads, no failed assets, no third-party requests). Each further push, and publishing Pages, needs an explicit instruction.
+CI is green on every push so far.
 
 Settled: this PC is the owner's personal equipment. Open: contact details for
 `frontend/src/config/site.ts`, the code licence, the sample choices listed in

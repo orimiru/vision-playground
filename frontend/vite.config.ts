@@ -1,19 +1,31 @@
 /// <reference types="vitest/config" />
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-// GitHub Pages serves 404.html for unknown paths; shipping a copy of index.html
-// there lets the SPA router handle deep links and reloads on a static host.
+// Static hosting for a single-page app. GitHub Pages serves `about.html` for `/about`, so a
+// copy of index.html per route makes deep links answer 200 (link previews and crawlers
+// treat a 404 as a dead page even when the app renders). 404.html stays as the fallback for
+// anything else, where the router shows the not-found page.
+const STATIC_ROUTES = ['playground', 'projects', 'about', 'contact']
+
 function spaFallback(): Plugin {
   return {
     name: 'orimiru-spa-fallback',
     apply: 'build',
     closeBundle() {
       const dist = resolve(import.meta.dirname, outDir)
-      copyFileSync(resolve(dist, 'index.html'), resolve(dist, '404.html'))
+      const index = resolve(dist, 'index.html')
+      copyFileSync(index, resolve(dist, '404.html'))
+      const demos = readdirSync(resolve(import.meta.dirname, 'src/demos'), { withFileTypes: true })
+        .filter((d) => d.isDirectory() && existsSync(resolve(import.meta.dirname, 'src/demos', d.name, 'metadata.ts')))
+        .map((d) => `playground/${d.name}`)
+      mkdirSync(resolve(dist, 'playground'), { recursive: true })
+      for (const route of [...STATIC_ROUTES, ...demos]) copyFileSync(index, resolve(dist, `${route}.html`))
+      // `/playground` is also a folder (it holds the demo pages), which Pages may answer first.
+      copyFileSync(index, resolve(dist, 'playground/index.html'))
     },
   }
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Minimal static server that behaves like GitHub Pages for a project site:
-// files under <base>, and 404.html (with status 404) for anything else.
+// files under <base>, `x.html` for `/x`, a redirect to the slash form for folders, and
+// 404.html (with status 404) for anything else.
 // Used by e2e so several runs can serve different build folders at once.
 //   node scripts/serve-pages.mjs <dir> <port> [base=/vision-playground/]
 import { createReadStream, existsSync, statSync } from 'node:fs'
@@ -38,7 +39,11 @@ createServer((req, res) => {
   if (path.startsWith(base)) {
     let file = join(root, normalize(path.slice(base.length)))
     if (file.startsWith(root)) {
-      if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
+      if (existsSync(file) && statSync(file).isDirectory()) {
+        // Like Pages: a folder without the trailing slash redirects to the slash form.
+        if (!path.endsWith('/')) return res.writeHead(301, { Location: `${path}/${new URL(req.url, 'http://x').search}` }).end()
+        file = join(file, 'index.html')
+      } else if (!existsSync(file) && existsSync(`${file}.html`)) file = `${file}.html` // /about → about.html
       if (existsSync(file)) return send(req, res, file, 200)
     }
   }

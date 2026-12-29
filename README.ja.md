@@ -8,8 +8,16 @@
 
 [English README](README.md)
 
-> 現在は開発中で、未公開です。いま実際に動くものは [docs/STATUS.md](docs/STATUS.md) に
-> 記載しています。未完成のデモを完成として扱うことはありません。
+## 試してみる
+
+**<https://orimiru.github.io/vision-playground/>** — インストール不要で、スマートフォンでもそのまま開けます。
+
+<a href="https://orimiru.github.io/vision-playground/"><img src="docs/assets/qr-site.png" width="160" alt="https://orimiru.github.io/vision-playground/ のQRコード"></a>
+
+スマートフォンのカメラで読み取るとサイトが開きます。
+
+> 現在の状態: 公開済みで、開発は継続中です。いま実際に動くものは [docs/STATUS.md](docs/STATUS.md) に
+> 記載しています。サイト上で「ベータ」と表示しているデモは未完成で、実機の iPhone での確認はまだ行っていません。
 
 ## デモ一覧
 

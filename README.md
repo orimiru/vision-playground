@@ -8,8 +8,17 @@ the site itself is static files, so it stays online with no server and no runnin
 
 [日本語 README](README.ja.md)
 
-> Status: in development, not published yet. See [docs/STATUS.md](docs/STATUS.md) for
-> what actually works today — unfinished demos are not presented as finished.
+## Try it
+
+**<https://orimiru.github.io/vision-playground/>** — nothing to install; works on a phone.
+
+<a href="https://orimiru.github.io/vision-playground/"><img src="docs/assets/qr-site.png" width="160" alt="QR code for https://orimiru.github.io/vision-playground/"></a>
+
+Scan with a phone camera to open the site.
+
+> Status: published, still in development. See [docs/STATUS.md](docs/STATUS.md) for what
+> actually works today — demos marked "beta" on the site are not finished, and no demo has
+> been checked on a real iPhone yet.
 
 ## Demos
 
