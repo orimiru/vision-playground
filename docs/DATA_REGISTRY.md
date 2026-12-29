@@ -34,6 +34,8 @@ Every input image, video or dataset behind a published sample. Raw files live in
 | robot-il / all | Franka Research 3 + Hand description | frankarobotics/franka_description @ `7aeeddc4` | Franka Robotics GmbH | Apache-2.0 (LICENSE + NOTICE shipped as `robot-license.txt`) | `pipelines/robot-il/fetch_robot.py` |
 | robot-il / sort-cubes | 230 simulated demonstrations by a scripted expert (camera images + actions, kept local), 300 evaluation episodes; published joint/cube recordings and 12 camera frames | generated here | this project | CC0 1.0 | `make infer DEMO=robot-il` (twice) |
 | anomaly-inspect / chewinggum, pcb4, capsules, cashew | VisA dataset, official 1cls split; 24 test photos + 6 training photos per category published at ≤ 512 px | [amazon-science/spot-diff](https://github.com/amazon-science/spot-diff); bytes from Hugging Face `hdtech/visual_anomaly_dataset` @ `aea1f3af` (sha256 `b8ec5809…`) | Zou, Jeong, Pemula, Zhang, Dabeer (Amazon) | CC BY 4.0 (attribution + changes stated in manifests and on the page) | `pipelines/anomaly-inspect/fetch_samples.py` |
+| room-3d / desk | TUM RGB-D `freiburg2_desk`, 280 keyframes (colour + depth + poses) | [TUM RGB-D benchmark](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) (Sturm et al., IROS 2012), archive sha256 `1a0756d7…` | TUM Computer Vision Group | CC BY 4.0 | `pipelines/room-3d/fetch_data.py` |
+| room-3d / office | TUM RGB-D `freiburg3_long_office_household`, 280 keyframes | 〃, archive sha256 `c7cd8e1a…` | 〃 | CC BY 4.0 | 〃 |
 
 Rows for the remaining demos are added when their samples land — see `docs/demos/<id>.md`.
 

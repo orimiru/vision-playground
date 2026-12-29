@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "demoId": "room-3d",
+ "samples": [
+  {
+   "id": "desk",
+   "title": {
+    "ja": "作業机",
+    "en": "Work desk"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "office",
+   "title": {
+    "ja": "オフィスの机まわり",
+    "en": "Office desks"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

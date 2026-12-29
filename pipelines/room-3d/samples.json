@@ -1,0 +1,91 @@
+{
+  "dataset": {
+    "name": "TUM RGB-D benchmark",
+    "url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+    "author": "J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers (TUM Computer Vision Group)",
+    "citation": "J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers, 'A Benchmark for the Evaluation of RGB-D SLAM Systems', IROS 2012",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseStatement": "Unless stated otherwise, all data in the TUM RGB-D benchmark is licensed under a Creative Commons 4.0 Attribution License (CC BY 4.0)",
+    "licenseReadOn": "2026-12-29",
+    "baseUrl": "https://cvg.cit.tum.de/rgbd/dataset/"
+  },
+  "calibrations": {
+    "freiburg1": {
+      "fx": 517.3,
+      "fy": 516.5,
+      "cx": 318.6,
+      "cy": 255.3,
+      "distortion": [
+        0.2624,
+        -0.9531,
+        -0.0054,
+        0.0026,
+        1.1633
+      ]
+    },
+    "freiburg2": {
+      "fx": 520.9,
+      "fy": 521.0,
+      "cx": 325.1,
+      "cy": 249.7,
+      "distortion": [
+        0.2312,
+        -0.7849,
+        -0.0033,
+        -0.0001,
+        0.9172
+      ]
+    },
+    "freiburg3": {
+      "fx": 535.4,
+      "fy": 539.2,
+      "cx": 320.1,
+      "cy": 247.6,
+      "distortion": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "samples": [
+    {
+      "id": "office",
+      "title": {
+        "ja": "オフィスの机まわり",
+        "en": "Office desks"
+      },
+      "camera": "freiburg3",
+      "sequence": "rgbd_dataset_freiburg3_long_office_household",
+      "sha256": "c7cd8e1afb87c80e5744a356214819b110fa09b4744fa4ba0cc2382f9ba59e9c",
+      "keyframes": 280,
+      "export": {
+        "startPhoto": 0
+      }
+    },
+    {
+      "id": "desk",
+      "title": {
+        "ja": "作業机",
+        "en": "Work desk"
+      },
+      "camera": "freiburg2",
+      "sequence": "rgbd_dataset_freiburg2_desk",
+      "sha256": "1a0756d72510a26e26e2a02bf0b6c69c2796619fca531e176fc2e5110173807c",
+      "keyframes": 280,
+      "export": {
+        "startPhoto": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "sequence": "rgbd_dataset_freiburg1_room",
+      "sha256": "5ace47a1d2e53696bc939a84999293a04a7226958e848a609666691fd3cc38da",
+      "reason": "A fast, blurry sweep of a whole room: no part of it is seen by many photos. With the default region rule most route positions look at empty space; with a looser rule (1.5 % of photos) the fit broke down (held-out PSNR 12 dB, depth error 37 cm). Not published."
+    }
+  ]
+}

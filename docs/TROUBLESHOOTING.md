@@ -125,3 +125,16 @@ as `pipelines/robot-rl/sim_worker.py` does.
 Intended: this pipeline only exports. Run `pipelines/robot-rl/run_gpu.py train`, then
 `evaluate`, then `stress` first (each takes the GPU lock; training resumes from its
 latest checkpoint).
+
+## Building a CUDA extension without a system CUDA toolkit
+
+Install `nvidia-cuda-nvcc`, `nvidia-cuda-crt` and `nvidia-nvvm` from PyPI, all pinned to
+the same 13.0.x (a newer nvvm gives "ptxas: Unsupported .version"; a newer crt gives
+"`__cudaLaunch` was not declared"). `pipelines/room-3d/worker.py: ensure_toolkit()`
+stages a `CUDA_HOME` of symlinks under `.tools/cuda/13.0`. gsplat 1.5.3 also needs
+`packaging`, which it does not declare.
+
+## `make new-demo NAME=x` says "already exists"
+
+It refuses when either `pipelines/x/` or `frontend/src/demos/x/` exists. Scaffold first,
+or create the missing folder by hand from the template.

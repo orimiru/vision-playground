@@ -34,6 +34,9 @@ the licence statement was read at the source named in the registry on the date g
 | Isaac Lab "lift" task design (reward terms, PPO settings) | re-implemented from the published task definition for robot-rl; no code copied, Isaac Lab not installed | BSD-3-Clause (source) | allowed | n/a | 2026-12-29, SPDX headers on the docs site only |
 | robot-il policy and recordings | own code and weights (no pretrained backbone, no third-party dataset); RTX-rendered camera frames of own primitives + the Apache-licensed robot | own work / CC0 | allowed | allowed (same reading of the NVIDIA terms as pick-and-place) | 2026-12-29 |
 | VisA dataset photos (4 categories, 120 photos published, downsized) | dataset images | CC BY 4.0 | allowed with attribution | allowed with attribution + changes indicated (manifests, page) | 2026-12-29, publisher's GitHub README + NOTICE + LICENSE-DATASET, AWS Open Data registry page |
+| TUM RGB-D sequences (2) → room-3d splats, 24 photo thumbnails, depth previews | dataset frames + derived 3D | CC BY 4.0 | allowed with attribution | allowed with attribution + changes indicated (in manifests) | 2026-12-29, official dataset page |
+| gsplat 1.5.3 | library used offline (fitted Gaussians published) | Apache-2.0 | allowed | not redistributed | 2026-12-29, repo page |
+| nvidia-cuda-nvcc / -crt / -nvvm / -cccl 13.0.x | build tools used offline to compile gsplat | NVIDIA proprietary | n/a | not redistributed | 2026-12-29, PyPI |
 
 Remaining demos: added as they land.
 
@@ -59,6 +62,7 @@ Remaining demos: added as they land.
 - **robot-rl / robot-il**: both publish counts of training steps and "time inside the simulation" (robot-rl: ≈ 819 simulated hours), never wall-clock time, speed or memory. This was judged to describe the experiment, not the performance of NVIDIA software; the owner should confirm that reading of the benchmark clause.
 - **image-to-3d, added 2026-12-29**: `candelabrum` (Candelabrum with Parrot, c. 1740, Meissen; CMA 1938.305.1) and `microscope` (c. 1745–65, France; CMA 1974.15) — both CC0 per the museum's Open Access API; 18th-century objects, no logo, person or character. Four other CMA CC0 candidates were generated for comparison and not published.
 - **anomaly-inspect**: the VisA bytes came from a third-party Hugging Face copy, not the publisher's S3 bucket (not contacted, rule 2). The licence file and split file match the publisher's; image bytes were not compared. The circuit-board photos show part markings (FC-75 / HW-168, chip numbers) — incidental.
+- **room-3d**: `desk` shows two soft-drink cans with a well-known red logo; `office` shows a supermarket-branded bag, a catalogue cover, a university banner, book covers and a plush bear in a striped shirt. These cannot practically be blurred in a 3D model — own captures would remove the question. A much better licence-clean room dataset (Meta Eyeful Tower, MIT) is hosted only on a public AWS S3 bucket; it was not downloaded because rule 2 forbids AWS — owner's call.
 - **Repository code licence**: not chosen yet.
 - **Third-party npm/PyPI packages**: permissive licences expected (MIT/Apache/BSD); a
   full dependency licence report has not been generated yet (TASKS).

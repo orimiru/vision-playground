@@ -6,6 +6,7 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ### 2026-12-29 — First impressions, on `dev`
 
+- `room-3d` (beta): two desk-scale scenes reconstructed with 3D Gaussian splatting from RGB-D keyframes, viewable in the browser with our own splat renderer; not yet a whole room.
 - `anomaly-inspect`: visual inspection trained on good products only (DINOv2 patch memory), on four VisA categories with a live threshold, misses and false alarms shown.
 - Demo order changed so the most striking, complete demos come first (Empty Room AI opens the list; Count Anything is 11th; the two beta demos are last).
 - Image to 3D opens on a harder object, a Meissen candelabrum with a parrot (thin branches, holes, mixed materials); a microscope was added too. The four earlier samples are byte-identical.
