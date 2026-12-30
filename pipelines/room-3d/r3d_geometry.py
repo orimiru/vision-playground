@@ -127,6 +127,22 @@ def select_keyframes(sharpness: np.ndarray, count: int) -> list[int]:
     return [int(a + np.argmax(sharpness[a:b])) for a, b in zip(edges[:-1], edges[1:], strict=True) if b > a]
 
 
+def kept_frames(n: int, drop_ranges: list[list[int]] | None) -> list[int]:
+    """Indices 0..n-1 without the inclusive [first, last] ranges in drop_ranges."""
+    drop = set()
+    for first, last in drop_ranges or []:
+        drop.update(range(first, last + 1))
+    return [i for i in range(n) if i not in drop]
+
+
+def in_cylinders(points: np.ndarray, cylinders: list[list[float]] | None) -> np.ndarray:
+    """[N] bool: point lies in one of the vertical cylinders (x, y, radius), any height (world frame, z up)."""
+    hit = np.zeros(len(points), dtype=bool)
+    for x, y, r in cylinders or []:
+        hit |= (points[:, 0] - x) ** 2 + (points[:, 1] - y) ** 2 <= r * r
+    return hit
+
+
 def split_train_test(n: int, every: int) -> tuple[list[int], list[int]]:
     """Hold out every `every`-th frame (offset every//2) for evaluation."""
     test = [i for i in range(n) if every > 0 and i % every == every // 2]

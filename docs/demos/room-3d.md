@@ -39,13 +39,26 @@ at 100 Hz from motion capture). Archives are verified against the SHA-256 in
 
 | Sample | Sequence | Frames (usable¹) | Duration |
 |---|---|---|---|
+| `room` | `freiburg1_room` (sha256 `5ace47a1…`) | 1,362 (1,362) | 45.4 s |
 | `desk` | `freiburg2_desk` (sha256 `1a0756d7…`) | 2,965 (2,201) | 98.8 s |
 | `office` | `freiburg3_long_office_household` (sha256 `c7cd8e1a…`) | 2,585 (2,485) | 87.1 s |
 
-Tried and rejected: `freiburg1_room` (sha256 `5ace47a1…`), a fast, blurry sweep of a whole
-room. No part of it is seen by many photos: with the default region rule most route positions
-looked at empty space, and with a looser rule (1.5 % of photos) the fit broke down (held-out
-PSNR 12 dB, depth error 37 cm). Not published; recorded under `rejected` in `samples.json`.
+`room` is a fast sweep around a whole office room, so no part of it is seen by many photos.
+It uses its own settings (`train` in `samples.json`): 450 keyframes instead of 280, a voxel
+belongs to the model when 0.8 % of the photos (3) measured it instead of 6 %, up to 400k
+Gaussians, 30k steps. With the shared defaults most route positions looked at empty space;
+a stricter rule (2 %, max. Gaussian size 8 cm) was also tried and was worse (held-out PSNR
+14.6 dB, depth error 10.7 cm) — recorded under `tried` in `samples.json`.
+
+**A recognisable person stands in this recording** (keyframes 247–281, face visible). CC BY
+covers the dataset authors' copyright, not that person's likeness, so they are removed:
+those keyframes are neither used for fitting nor published, and a vertical cylinder (0.45 m
+radius) at the spot where they stood is cut out of the model region, so that no other photo
+can put them into the model (checked: the fitted model has 12 Gaussians in that cylinder,
+all at its rim; the review renders and screenshots show an empty gap there). Keyframes
+59–70, 345–348 and 392–397 look at windows or the ceiling, where the sensor measured
+nothing, and are dropped as well (they rendered as black). 393 keyframes remain: 344 fit the
+model, 49 are held out.
 
 ¹ with a depth frame within 20 ms and a pose interpolated across a tracker gap of ≤ 50 ms.
 
@@ -84,10 +97,11 @@ cached in `data/intermediate/room-3d/<sample>/`, so export-only changes do not n
 
 | Sample | Gaussians published | Fit (GPU) | Whole worker run | Peak VRAM | Held-out PSNR | SSIM | Depth error | Splat data | Sample folder |
 |---|---|---|---|---|---|---|---|---|---|
+| `room` | 237,151 | 297.5 s | — | 2,894 MB | 17.55 dB | 0.770 | 1.9 cm | 4.03 MB | 4.2 MB |
 | `desk` | 155,286 | 228.6 s | 243.6 s | 2,078 MB | 19.85 dB | 0.796 | 1.6 cm | 2.64 MB | 2.86 MB |
 | `office` | 152,625 | 195.2 s | 210.9 s | 2,078 MB | 21.72 dB | 0.839 | 1.2 cm | 2.59 MB | 2.78 MB |
 
-Demo total on disk: 5.5 MB (`make assets-check`). Camera route: 17.8 m (`desk`), 22.0 m
+Demo total on disk: 9.8 MB (`make assets-check`). Camera route: 17.8 m (`desk`), 22.0 m
 (`office`). Reconstructed region (1st–99th percentile box): 2.4 × 2.4 × 1.3 m and
 3.3 × 2.7 × 1.5 m.
 
@@ -150,13 +164,19 @@ difference), `novel_views.jpg` (8 route positions × 4 offsets: on the route, 0.
 ±0.4 m sideways with ±20° yaw), `overview.jpg` (four views from 2.6 m above), and browser
 screenshots `shot_<project>_*.png` at 390×844 and 1440×900 in Chromium and WebKit.
 
-- **`desk`** (first): on the route it reads as a soft photo — monitor, keyboard, phone, cans,
+- **`room`** (first; added 2026-12-30): a real room — two rows of desks, windows, shelves, a
+  cabinet, about 4.7 × 5.6 m of reconstructed area. On the route it reads as a soft photo
+  (laptops, monitors, books, the plush bear, floor). It is the weakest of the three in
+  numbers (17.6 dB) and from above: the L-shaped room is recognisable, but walls and
+  shelves seen only once at a grazing angle fray into streaks, the windows and the ceiling
+  are empty, and there is a gap where the person was removed. Stays `beta`.
+- **`desk`** (second): on the route it reads as a soft photo — monitor, keyboard, phone, cans,
   the plant with separate leaves, floor markings. Stepping back/sideways keeps it together;
   the far edge of the region ends in a soft ragged border against black. From above it is a
   clean "miniature": desk, plant, chair with the bear. Weak spots: the chair/bear side is
   smeared from some angles, the floor has brush-stroke texture, a small detached fragment
   (a checkered object at the region's edge) floats beside the desk.
-- **`office`** (second): the two desk rows, monitors, books, chairs and the bear hold up on the
+- **`office`** (third): the two desk rows, monitors, books, chairs and the bear hold up on the
   route and from the long sides. **Visible flaw:** along the top edge of the partition between
   the desks (bottles, a globe — thin and transparent things) there is a fringe of white frayed
   splats, obvious in the overview from the short sides; floor edges are ragged. This is why

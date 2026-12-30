@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 const DEMO = './playground/room-3d'
 const SHOTS = resolve(import.meta.dirname, '../../outputs/room-3d')
-const FIRST = 'desk'
+const FIRST = 'room'
 const SECOND = 'office'
 
 interface ManifestData {

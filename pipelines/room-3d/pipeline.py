@@ -37,7 +37,7 @@ MODELS = [
         "url": "https://github.com/nerfstudio-project/gsplat",
     }
 ]
-SAMPLE_ORDER = ["desk", "office"]  # clearest first
+SAMPLE_ORDER = ["room", "desk", "office"]  # clearest first
 
 RAW = DATA_RAW / "room-3d"
 OUT_DEBUG = REPO_ROOT / "outputs" / "room-3d"
@@ -132,6 +132,7 @@ def run(sample: Sample, out: AssetWriter, ctx: RunContext) -> Result:
     cfg, exp = sample.config["train"], sample.config["export"]
     scene = sample.inputs[0].parent
     index = json.loads(sample.inputs[0].read_text())
+    index["frames"] = [index["frames"][i] for i in g.kept_frames(len(index["frames"]), cfg.get("dropFrames"))]
 
     # 1. GPU stage; its raw output is kept so that export-only changes do not need the GPU.
     key, key_file = _train_key(sample), work / "train.key"

@@ -53,6 +53,51 @@
   },
   "samples": [
     {
+      "id": "room",
+      "title": {
+        "ja": "オフィスの一室",
+        "en": "Office room"
+      },
+      "camera": "freiburg1",
+      "sequence": "rgbd_dataset_freiburg1_room",
+      "sha256": "5ace47a1d2e53696bc939a84999293a04a7226958e848a609666691fd3cc38da",
+      "keyframes": 450,
+      "export": {
+        "startPhoto": 0
+      },
+      "train": {
+        "regionMinShare": 0.008,
+        "maxGaussians": 400000,
+        "iterations": 30000,
+        "dropFrames": [
+          [
+            59,
+            70
+          ],
+          [
+            247,
+            281
+          ],
+          [
+            345,
+            348
+          ],
+          [
+            392,
+            397
+          ]
+        ],
+        "excludeCylinders": [
+          [
+            -1.65,
+            -1.2,
+            0.45
+          ]
+        ]
+      },
+      "notes": "dropFrames: keyframes 247-281 show a recognisable person (not published, not used for fitting); the others look at windows/ceiling where the sensor measured nothing. excludeCylinders (x, y, radius in the dataset's world frame): the spot where that person stood is left empty so that no other photo can put them into the model."
+    },
+    {
       "id": "office",
       "title": {
         "ja": "オフィスの机まわり",
@@ -81,11 +126,16 @@
       }
     }
   ],
-  "rejected": [
+  "tried": [
     {
-      "sequence": "rgbd_dataset_freiburg1_room",
-      "sha256": "5ace47a1d2e53696bc939a84999293a04a7226958e848a609666691fd3cc38da",
-      "reason": "A fast, blurry sweep of a whole room: no part of it is seen by many photos. With the default region rule most route positions look at empty space; with a looser rule (1.5 % of photos) the fit broke down (held-out PSNR 12 dB, depth error 37 cm). Not published."
+      "sample": "room",
+      "change": "regionMinShare 0.02 and maxScale 0.08 (to reduce fraying seen from above)",
+      "result": "worse: held-out PSNR 14.6 dB (from 17.6), depth error 10.7 cm (from 1.9). Reverted."
+    },
+    {
+      "sample": "room",
+      "change": "shared defaults (regionMinShare 0.06, 280 keyframes)",
+      "result": "most route positions look at empty space: a sweep of a whole room has no part seen by 6 % of the photos."
     }
   ]
 }

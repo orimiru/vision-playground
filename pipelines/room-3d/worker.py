@@ -66,7 +66,7 @@ def build() -> None:
 
 
 # ----------------------------------------------------------------------------- data
-def load_scene(scene: Path, calib: dict, max_depth: float):
+def load_scene(scene: Path, calib: dict, max_depth: float, drop_frames: list[list[int]] | None = None):
     import cv2
     import numpy as np
     import r3d_geometry as g
@@ -76,7 +76,8 @@ def load_scene(scene: Path, calib: dict, max_depth: float):
     dist = np.asarray(calib["distortion"], dtype=np.float64)
     maps = None
     rgbs, depths, poses = [], [], []
-    for f in index["frames"]:
+    for i in g.kept_frames(len(index["frames"]), drop_frames):
+        f = index["frames"][i]
         rgb = cv2.cvtColor(cv2.imread(str(scene / "rgb" / Path(f["rgb"]).name)), cv2.COLOR_BGR2RGB)
         depth = cv2.imread(str(scene / "depth" / Path(f["depth"]).name), cv2.IMREAD_UNCHANGED).astype(np.float32) / 5000.0
         if np.any(dist != 0):
@@ -105,7 +106,13 @@ def observed_region(depths, poses, k, train_idx, cfg):
     vox = cfg["regionVoxel"]
     per_frame = [g.frame_voxels(g.backproject(depths[i], k, poses[i], 2)[0], vox) for i in train_idx]
     grid, origin = g.support_grid(per_frame, max(2, round(cfg["regionMinShare"] * len(train_idx))))
-    grid = g.largest_component(g.dilate(grid, 1))
+    grid = g.dilate(grid, 1)
+    if cfg.get("excludeCylinders"):  # a spot that must stay empty (see samples.json)
+        ix = np.argwhere(grid)
+        centres = (ix + origin + 0.5) * vox
+        gone = ix[g.in_cylinders(centres, cfg["excludeCylinders"])]
+        grid[gone[:, 0], gone[:, 1], gone[:, 2]] = False
+    grid = g.largest_component(grid)
     n, h, w = depths.shape
     inside = np.zeros((n, h, w), dtype=bool)
     outside = np.zeros((n, h, w), dtype=bool)
@@ -163,7 +170,7 @@ def train(scene: Path, out_dir: Path, cfg: dict, debug_dir: Path | None) -> None
     t_start = time.perf_counter()
     torch.manual_seed(cfg["seed"])
     dev = torch.device("cuda")
-    rgbs, depths, poses, k = load_scene(scene, cfg["calibration"], cfg["maxDepth"])
+    rgbs, depths, poses, k = load_scene(scene, cfg["calibration"], cfg["maxDepth"], cfg.get("dropFrames"))
     n, h, w = depths.shape
     train_idx, test_idx = g.split_train_test(n, cfg["testEvery"])
     grid, origin, keep_grid, inside_np, outside_np = observed_region(depths, poses, k, train_idx, cfg)

@@ -3,6 +3,14 @@
  "demoId": "room-3d",
  "samples": [
   {
+   "id": "room",
+   "title": {
+    "ja": "オフィスの一室",
+    "en": "Office room"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
    "id": "desk",
    "title": {
     "ja": "作業机",

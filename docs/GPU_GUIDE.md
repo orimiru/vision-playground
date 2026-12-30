@@ -53,7 +53,7 @@ invalidate caches — bump `VERSION` if a shared change alters outputs.
 | robot-il | Isaac Sim 6.2 (PhysX CPU + RTX camera; child process) → own PyTorch behaviour-cloning training | not published | not published — see `docs/demos/robot-il.md`, "Numbers kept internal" |
 | robot-rl | Isaac Sim 6.2 PhysX on the GPU (4096 environments) + PPO (rsl_rl), run by `pipelines/robot-rl/run_gpu.py`; export is CPU | not published | not published — see `docs/demos/robot-rl.md`, "Numbers kept internal" |
 | anomaly-inspect | DINOv2 ViT-B/14 (fp16) + exact nearest-neighbour on a 1.0–2.3 M-patch memory kept on the GPU | 21–60 s / category | 2.9–5.0 GB |
-| room-3d | gsplat 3DGS fitting, 20k steps, ≤ 200k Gaussians (child process) | 211–244 s | 2.1 GB reserved (worker) |
+| room-3d | gsplat 3DGS fitting, 20k steps, ≤ 200k Gaussians (child process); `room`: 30k steps, ≤ 400k | 211–244 s; `room` 298 s (fit) | 2.1 GB reserved (worker); `room` 2.9 GB |
 | load-rate | SAM 2.1 Hiera-L (fp32), only when masks are not cached; geometry on CPU | 3.6–7.6 s | 3.8 GB |
 | paper-to-excel | PP-OCRv5 (CPU) | 23–38 s | 0 |
 

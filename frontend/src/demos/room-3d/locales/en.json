@@ -34,6 +34,7 @@
     "Far from the route the camera walked, the blobs look frayed and gaps appear. That is why the \"Follow the path\" mode limits how far you can move.",
     "Outside the well-measured region (distant walls, beyond windows) the model is empty. It is not a complete scan of the room.",
     "The footage is 640×480 from a camera of around 2011, so small text and patterns are blurry. Glass, glossy surfaces and thin legs break easily.",
+    "Photos that showed a person are not used, and the spot where they stood is cut out (an empty gap in \"Office room\").",
     "The size shown is the rough size of the region that could be reconstructed, not the room's floor-plan dimensions.",
     "These are precomputed samples. Your own photos cannot be turned into 3D here (it needs GPU computation)."
   ],

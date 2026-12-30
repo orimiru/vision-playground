@@ -210,3 +210,22 @@ def test_samples_json_is_complete():
         assert s["camera"] in spec["calibrations"]
         assert len(s["sha256"]) == 64
         assert set(s["title"]) == {"ja", "en"}
+
+
+def test_kept_frames_drops_inclusive_ranges():
+    assert g.kept_frames(6, None) == [0, 1, 2, 3, 4, 5]
+    assert g.kept_frames(8, [[1, 2], [5, 6]]) == [0, 3, 4, 7]
+    assert g.kept_frames(3, [[0, 10]]) == []
+
+
+def test_in_cylinders_ignores_height():
+    pts = np.array([[0.0, 0.0, 0.0], [0.3, 0.0, 9.0], [0.6, 0.0, 1.0], [2.0, 2.05, -3.0]])
+    assert g.in_cylinders(pts, None).tolist() == [False, False, False, False]
+    assert g.in_cylinders(pts, [[0.0, 0.0, 0.5], [2.0, 2.0, 0.1]]).tolist() == [True, True, False, True]
+
+
+def test_dropped_frames_and_cylinders_are_declared_with_a_reason():
+    spec = json.loads((HERE / "samples.json").read_text())
+    for s in spec["samples"]:
+        if s.get("train", {}).get("dropFrames") or s.get("train", {}).get("excludeCylinders"):
+            assert s.get("notes"), s["id"]

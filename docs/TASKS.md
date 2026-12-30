@@ -31,7 +31,7 @@ Open work only. Completed items move to `CHANGELOG.md`. IDs are stable.
 | P2-06 | Visual review at 430×932 and 768×1024 for the remaining demos (home, playground, count-anything, empty-room, find-anything, product-studio captured 2026-12-29; home, playground and empty-room looked at) | screenshots reviewed | — |
 | P2-07 | Split the 584 kB main bundle and the 601 kB three.js chunk; drop the 9.4 MB "full" pose model if lite is enough | build has no chunk-size warning | — |
 | P2-09 | Let a pipeline override or omit the published `durationSec` (pick-and-place needs two `make infer` passes today) | one pass; `make infer-all` from empty caches succeeds | — |
-| P1-11 | room-3d: a real room (owner's own phone walk-through with poses from pycolmap, or the MIT-licensed Eyeful Tower data if the owner allows the public S3 download); drop or fix the `office` fringe | a whole room, status ready | owner decision / capture |
+| P1-11 | room-3d: a better room (`room` from TUM `freiburg1_room` is in since 2026-12-30 but frays from above; owner's own phone walk-through with poses from pycolmap, or the MIT-licensed Eyeful Tower data if the owner allows the public S3 download); drop or fix the `office` fringe | a whole room, status ready | owner decision / capture |
 | P2-10 | Robot demos: soft-object scene; more seeds and test scenes for robot-il/robot-rl (intervals overlap today); second task for each; a `robot` category instead of "geometry"; friendlier title for `Robot RL` | numbers and pages updated | — |
 | P2-08 | `make report` should include child-process VRAM for empty-room (stored under `data.diffusionWorker`) | one number per demo | — |
 
