@@ -1,36 +1,89 @@
 [
   {
-    "id": "half-squat",
-    "title": { "ja": "スクワット", "en": "Squats" },
-    "raw": "Muscle_Strengthening_at_Home_-_Half_squat.webm",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Muscle_Strengthening_at_Home_-_Half_squat.webm",
-    "sha1": "ae93e0dbccd3d866a9193aace507ec4ef387f642",
-    "clip": { "start": 16.75, "end": 32.65, "crop": null, "scale": 2 },
-    "suggest": "squat",
+    "id": "lunge",
+    "title": {
+      "ja": "ランジ（横から）",
+      "en": "Lunges (side view)"
+    },
+    "raw": "Strength_Training_Circuit-_Forward_Lunge.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/57/Strength_Training_Circuit-_Forward_Lunge.webm",
+    "sha1": "01cf3b5fedef10e67d676ac9bf8bbd9cca68160f",
+    "clip": {
+      "start": 43.35,
+      "end": 52.75,
+      "crop": "1440:1080:240:0",
+      "scale": 0.66667,
+      "posterFrame": 45
+    },
+    "exercise": "lunge",
+    "view": "side",
+    "assetLicense": "Public domain (U.S. federal government work); excerpt cropped, face blurred and the wordmark on the clothing removed",
     "source": {
       "origin": "public-image",
-      "description": "CDC “Muscle Strengthening at Home – Half squat” (2017), 16 s excerpt, 320×240 source upscaled 2×",
-      "url": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Half_squat.webm",
-      "author": "Centers for Disease Control and Prevention (U.S. federal government work)",
-      "license": "Public domain (PD-USGov-HHS-CDC)",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC"
-    }
+      "description": "U.S. Army “Strength Training Circuit: Forward Lunge” (2018), 9 s excerpt (43.35–52.75 s), cropped to 4:3 and scaled to 960×720; face blurred, shirt wordmark removed",
+      "url": "https://commons.wikimedia.org/wiki/File:Strength_Training_Circuit-_Forward_Lunge.webm",
+      "author": "U.S. Army (channel “Army Combat Fitness Test”; U.S. federal government work)",
+      "license": "Public domain (PD-USGov-Military-Army)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Army"
+    },
+    "licenseNotes": "The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement. The person shown is not identified; the face is blurred and the wordmark on the clothing was removed."
+  },
+  {
+    "id": "lift",
+    "title": {
+      "ja": "床から持ち上げる",
+      "en": "Lifting from the floor"
+    },
+    "raw": "Free_Weight_Training_Assistive_Exercise-_Assistive_Sumo_Deadlift.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/29/Free_Weight_Training_Assistive_Exercise-_Assistive_Sumo_Deadlift.webm",
+    "sha1": "7dac9a063859947c37ee75b757937c3f38a33a76",
+    "clip": {
+      "start": 58.4,
+      "end": 64.2,
+      "crop": "864:1080:470:0",
+      "scale": 0.66667,
+      "posterFrame": 10
+    },
+    "exercise": "lift",
+    "view": "side",
+    "assetLicense": "Public domain (U.S. federal government work); excerpt cropped, face blurred and the wordmark on the clothing removed",
+    "source": {
+      "origin": "public-image",
+      "description": "U.S. Army “Free Weight Training Assistive Exercise: Assistive Sumo Deadlift” (2018), 6 s excerpt (58.4–64.2 s), cropped to 4:5 and scaled to 576×720; face blurred, shirt wordmark removed",
+      "url": "https://commons.wikimedia.org/wiki/File:Free_Weight_Training_Assistive_Exercise-_Assistive_Sumo_Deadlift.webm",
+      "author": "U.S. Army (channel “Army Combat Fitness Test”; U.S. federal government work)",
+      "license": "Public domain (PD-USGov-Military-Army)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Army"
+    },
+    "licenseNotes": "The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement. The person shown is not identified; the face is blurred and the wordmark on the clothing was removed."
   },
   {
     "id": "overhead-press",
-    "title": { "ja": "腕上げ", "en": "Arm raises" },
-    "raw": "Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
-    "sha1": "dc06e551d8be426f040826a75b58c929992ae8f6",
-    "clip": { "start": 24.2, "end": 36.4, "crop": "320:212:0:14", "scale": 2 },
-    "suggest": "armRaise",
+    "title": {
+      "ja": "腕を上げる",
+      "en": "Overhead press"
+    },
+    "raw": "Strength_Training_Circuit-_Overhead_Push_Press.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Strength_Training_Circuit-_Overhead_Push_Press.webm",
+    "sha1": "5d84315cb95c4fa32f731a0491ce207196bc41b5",
+    "clip": {
+      "start": 42.5,
+      "end": 46.3,
+      "crop": "810:1080:555:0",
+      "scale": 0.66667,
+      "posterFrame": 45
+    },
+    "exercise": "press",
+    "view": "front",
+    "assetLicense": "Public domain (U.S. federal government work); excerpt cropped, face blurred and the wordmark on the clothing removed",
     "source": {
       "origin": "public-image",
-      "description": "CDC “Muscle Strengthening at Home – Overhead Press” (2017), 12 s excerpt, 320×212 source upscaled 2×",
-      "url": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
-      "author": "Centers for Disease Control and Prevention (U.S. federal government work)",
-      "license": "Public domain (PD-USGov-HHS-CDC)",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC"
-    }
+      "description": "U.S. Army “Strength Training Circuit: Overhead Push Press” (2018), 4 s excerpt (42.5–46.3 s), cropped to 3:4 and scaled to 540×720; face blurred, shirt wordmark removed",
+      "url": "https://commons.wikimedia.org/wiki/File:Strength_Training_Circuit-_Overhead_Push_Press.webm",
+      "author": "U.S. Army (channel “Army Combat Fitness Test”; U.S. federal government work)",
+      "license": "Public domain (PD-USGov-Military-Army)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Army"
+    },
+    "licenseNotes": "The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement. The person shown is not identified; the face is blurred and the wordmark on the clothing was removed."
   }
 ]

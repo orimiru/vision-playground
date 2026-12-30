@@ -1,11 +1,12 @@
-"""Fetch and transcode the Motion Coach sample clips (reproducible, no GPU, no model).
+"""Fetch and cut the Motion Coach sample clips (reproducible, no GPU, no model).
 
     uv run --with imageio-ffmpeg python pipelines/motion-coach/fetch_sample.py
 
 Downloads the files listed in samples.json from Wikimedia Commons into
 data/raw/motion-coach/ (git-ignored), verifies their SHA-1 against the value Commons
-reports, and cuts each to a short H.264 MP4 that iPhone Safari plays inline:
-yuv420p, faststart, no audio, 30 fps. `pipeline.py` then publishes those MP4s.
+reports, and cuts and crops each to a short, lightly compressed H.264 master (30 fps, no audio).
+These masters still show the face; `pipeline.py` estimates the pose on them, blurs the
+face, removes the clothing wordmark and encodes the clips that are published.
 
 ffmpeg is taken from $ORIMIRU_FFMPEG, then PATH, then the imageio-ffmpeg wheel.
 """
@@ -81,10 +82,10 @@ def transcode(ff: str, src: Path, dest: Path, clip: dict) -> None:
     filters.append("fps=30")
     cmd = [
         ff, "-v", "error", "-y",
-        "-ss", str(clip["start"]), "-to", str(clip["end"]), "-i", str(src),
+        "-ss", str(clip["start"]), "-to", str(clip["end"]), "-i", str(src),  # re-encoding: frame-accurate
         "-vf", ",".join(filters),
         "-an", "-c:v", "libx264", "-profile:v", "main", "-pix_fmt", "yuv420p",
-        "-preset", "slow", "-crf", "24", "-g", "30", "-movflags", "+faststart",
+        "-preset", "slow", "-crf", "14", "-g", "30", "-movflags", "+faststart",
         str(dest),
     ]  # fmt: skip
     subprocess.run(cmd, check=True)  # noqa: S603

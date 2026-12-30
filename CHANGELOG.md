@@ -6,6 +6,8 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ### 2026-12-29 — First impressions, on `dev`
 
+- `motion-coach` 0.2.0: the default is now a replay of precomputed pose tracks with in-browser analysis (reps, tempo, range of motion, posture shares, adjustable target line); three new 720p samples (lunge, lift from the floor, overhead press) with blurred faces; live camera kept as an optional on-device mode with real download progress, stall timeout, GPU→CPU fallback and a visible diagnostics line; the full model variant was removed.
+- Fix: the pose model files were git-ignored and missing from the live site ("could not load the AI model"); ignore rules anchored to the repo root, test added.
 - `cad-agent`: new demo "AI-built CAD Parts" — four parts modelled from written requests by an AI agent issuing SolidCraft commands at development time; step replay, 9 precomputed parametric variants each with measured size/volume/weight, STEP + 3MF downloads, independent geometry check on every build (5.5 MB). Shown second in the list.
 - `load-rate`: fill rate of a truck bed, roll cage or pallet from simulated depth cameras, with estimate vs known truth (error within 2 points on the published scenes), a height map and a 3D view.
 - Final display order for sixteen demos; README demo tables regenerated.
