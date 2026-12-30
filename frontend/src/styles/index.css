@@ -140,3 +140,20 @@
     border-radius: var(--radius-card);
   }
 }
+
+/* Hero figure: each thin ring drifts most of the way toward the bold ring and back. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ghost {
+    animation: hero-settle 9s ease-in-out infinite;
+    animation-delay: calc(var(--k) * -1.5s);
+  }
+  @keyframes hero-settle {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(calc(var(--dx) * -0.55), calc(var(--dy) * -0.55));
+    }
+  }
+}

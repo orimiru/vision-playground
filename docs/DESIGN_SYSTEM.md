@@ -46,11 +46,14 @@ Hook: `useDemoText(id)` → translator scoped to `demos.<id>.ui.*`.
 
 - Design at 390 px first; tap targets ≥ 44 px; nothing hover-only.
 - One-finger vertical drag on a stage scrolls the page unless zoomed.
-- Respect `prefers-reduced-motion` (global CSS + `HeroWeave` renders its final frame).
+- Respect `prefers-reduced-motion` (global CSS; the `HeroWeave` rings stay still).
 - Technical detail is collapsible; limitations are open by default.
 
 ## Logo
 
-Three offset square outlines (three observations) converging on one sharp cyan pixel.
-`frontend/public/favicon.svg`, `components/Logo.tsx`. The hero animation is a labelled
-concept animation, not super-resolution output.
+A ring bound where its ends meet. Source:
+`frontend/src/assets/logo-mark.png` (transparent; drawn as a CSS mask so it takes the text
+colour) — `components/Logo.tsx`. Icons: `frontend/public/favicon.svg`, `favicon.ico`,
+`apple-touch-icon.png` (the mark on a warm-white tile); link preview: `frontend/public/og.png`.
+The hero figure (`HeroWeave`) shows thin displaced rings settling into the mark; it is
+decorative and carries no caption.

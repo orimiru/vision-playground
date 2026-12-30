@@ -5,7 +5,10 @@ test('home shows brand, taglines and the playground', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Orimiru' })).toBeVisible()
   await expect(page.getByText('Weaving perspectives into clarity.')).toBeVisible()
   await expect(page.getByText('視点を織り重ね、世界を鮮明に。')).toBeVisible()
-  await expect(page.getByText(/概念アニメーション/).first()).toBeVisible()
+  // the hero figure is decorative: visible, hidden from assistive technology, no caption
+  await expect(page.getByTestId('hero-figure')).toBeVisible()
+  await expect(page.getByTestId('hero-figure')).toHaveAttribute('aria-hidden', 'true')
+  await expect(page.getByText(/概念アニメーション|Concept animation/)).toHaveCount(0)
   expect(await page.locator('[data-testid^="demo-card-"]').count()).toBeGreaterThan(0)
 })
 

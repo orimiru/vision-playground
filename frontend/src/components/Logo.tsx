@@ -1,13 +1,10 @@
-/** Orimiru mark: three offset observations converge on one sharp pixel. */
-export function LogoMark({ size = 28 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="7" y="7" width="18" height="18" rx="3" stroke="#38bdf8" strokeOpacity=".6" strokeWidth="1.6" transform="rotate(-9 16 16)" />
-      <rect x="7" y="7" width="18" height="18" rx="3" stroke="#67e8f9" strokeOpacity=".75" strokeWidth="1.6" transform="rotate(7 16 16)" />
-      <rect x="7" y="7" width="18" height="18" rx="3" stroke="#f4f4f2" strokeWidth="1.6" />
-      <rect x="12.5" y="12.5" width="7" height="7" rx="1.2" fill="#22d3ee" />
-    </svg>
-  )
+import markUrl from '@/assets/logo-mark.png'
+
+const mask = `url(${markUrl}) center / contain no-repeat`
+
+/** Orimiru mark: a ring bound where its ends meet. Drawn as a mask, so it takes the text colour. */
+export function LogoMark({ size = 26 }: { size?: number }) {
+  return <span aria-hidden="true" className="inline-block shrink-0 bg-current" style={{ width: size, height: size, mask, WebkitMask: mask }} />
 }
 
 export function Logo() {
