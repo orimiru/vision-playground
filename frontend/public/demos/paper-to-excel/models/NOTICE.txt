@@ -1,0 +1,45 @@
+Files in this folder — used by Paper to Excel, "Try it with your own photo" (they run in the
+visitor's browser; nothing here is used by the prepared samples).
+
+1. ppocrv5_mobile_det.onnx — PP-OCRv5_mobile_det, text-line detection
+   File:      4,826,518 bytes
+   SHA-256:   a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d
+   Obtained:  https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx
+              revision e6f4fa85f00e168c862bc462aebca69eef9b3d3d, file inference.onnx (unmodified, renamed)
+
+2. ppocrv5_mobile_rec.onnx — PP-OCRv5_mobile_rec, text-line recognition
+              (Simplified / Traditional Chinese, English, Japanese)
+   File:      16,534,782 bytes
+   SHA-256:   da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092
+   Obtained:  https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx
+              revision ed152b8b495f84de93cda5709d768548a9127622, file inference.onnx (unmodified, renamed)
+
+3. ppocrv5_dict.txt — the recogniser's character table, one character per line
+   File:      74,012 bytes
+   SHA-256:   d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b
+   Obtained:  the list PostProcess.character_dict in inference.yml of the same repository and
+              revision as file 2 (SHA-256 of inference.yml:
+              5dfeb2777f6d0db8177d8128a8acfcf6e6276dc4ac73ea3bf0dc06d6a5e85d8e), written out
+              one entry per line. No entry was added, removed or reordered.
+
+   Files 1–3: PP-OCRv5 by the PaddleOCR / PaddlePaddle authors —
+              https://github.com/PaddlePaddle/PaddleOCR
+   Licence:   Apache License 2.0 — full text in LICENSE.txt in this folder (copied from
+              https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE,
+              "Copyright (c) 2016 PaddlePaddle Authors. All Rights Reserved.").
+              Both Hugging Face model cards state "license: apache-2.0".
+              Checked on 2026-12-31. Training data: not stated on the model cards.
+
+4. japanize_map.json — table "kanji form not used in Japanese → Japanese form" (1,593 entries)
+   File:      19,133 bytes
+   SHA-256:   91f4a65619447b86bbad70b4288562295b3b4fa74b1cb8487c32276d405ccb47
+   Made by:   this project, from the conversion dictionaries of OpenCC 1.4.2
+              (https://github.com/BYVoid/OpenCC, by Carbo Kuo and contributors): every
+              character of file 3 that Shift_JIS (JIS X 0208) cannot encode was converted with
+              OpenCC "s2t" and then "t2jp"; the pair is kept when the result is a single
+              character that Shift_JIS can encode. It is a derived work of OpenCC's dictionary
+              data, reduced to the characters this model can output.
+   Licence:   OpenCC is licensed under the Apache License 2.0 (README: "License: Apache
+              License 2.0"; LICENSE file of the repository; PyPI metadata "License: Apache
+              License 2.0"). The licence text is the same as LICENSE.txt in this folder.
+              Checked on 2026-12-31.
