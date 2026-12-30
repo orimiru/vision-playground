@@ -26,6 +26,8 @@ Primary audience: non-engineers at networking events, on an iPhone. Success = th
    public datasets/repos/papers/docs, npm, PyPI.
 4. **Separation from employment**: no employer code, data, images, models, documents,
    accounts or credentials. Never state the developer's employer anywhere in the repo or site.
+   The developer is named and linked to their personal site (`site.author`, owner's decision
+   2026-12-31); that is the only personal detail here besides the contacts in `site.ts`.
 5. **Static site**: no backend, database, API keys, auth, or analytics. Must work with
    this PC switched off. Target running cost: ¥0.
 6. **Honesty in the UI**: label every demo `Precomputed AI Results` / `Interactive Analysis`
