@@ -1,0 +1,278 @@
+{
+  "id": "hose-adapter",
+  "title": {
+    "ja": "ホース継手（ねじ付き）",
+    "en": "Threaded hose fitting"
+  },
+  "request": {
+    "ja": "ホースを機械につなぐ継手を作ってください。片側は G1/4 の管用ねじ（長さ 10 mm）、真ん中にスパナをかける対辺 17 mm の六角、反対側は内径 10 mm のホースを差し込む「たけのこ」形状で、抜け止めの段を 3 つ。中心には水や空気が通る穴を貫通させてください。ホースの径と段の数は後から変えられるようにしてください。",
+    "en": "Make a fitting that connects a hose to a machine. One side has a G1/4 pipe thread (10 mm long), the middle is a 17 mm hexagon for a spanner, and the other side is a barbed stem for a hose with a 10 mm inner diameter, with three barbs so the hose does not slip off. Drill a hole right through the centre for water or air. Hose diameter and number of barbs must stay adjustable."
+  },
+  "material": "Brass",
+  "parameters": [
+    {
+      "name": "d",
+      "label": {
+        "ja": "ホースの内径",
+        "en": "Hose inner diameter"
+      },
+      "unit": "mm",
+      "default": 10,
+      "values": [
+        8,
+        10,
+        12
+      ]
+    },
+    {
+      "name": "n_barb",
+      "label": {
+        "ja": "抜け止めの段数",
+        "en": "Number of barbs"
+      },
+      "unit": "",
+      "default": 3,
+      "values": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "ja": "先端の面取りが CAD に拒否された。原因は抜け止めの断面の角が軸の先からはみ出していたこと。断面を描き直して修正。",
+      "en": "The CAD refused the tip chamfer. The cause was a corner of the barb profile poking out of the stem's end; the profile was redrawn."
+    }
+  ],
+  "steps": [
+    {
+      "label": {
+        "ja": "対辺 17 mm の六角形を描き、6 mm 押し出す",
+        "en": "Draw a 17 mm hexagon and extrude it 6 mm"
+      },
+      "commands": [
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "d",
+            "expression": "10 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "n_barb",
+            "expression": "3",
+            "unit": ""
+          }
+        },
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XY",
+            "name": "HexSketch"
+          }
+        },
+        {
+          "command": "sketch.polygon.circumscribed",
+          "params": {
+            "center": [
+              0,
+              0
+            ],
+            "diameter": 17,
+            "sides": 6
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": 6,
+            "name": "Hex",
+            "body_name": "Fitting"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "六角の下に、ねじを切るための円柱（長さ 10 mm）を足す",
+        "en": "Add a 10 mm long cylinder below the hexagon for the thread"
+      },
+      "commands": [
+        {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 13.157,
+            "height": 10,
+            "base": [
+              0,
+              0,
+              -10
+            ],
+            "operation": "join",
+            "name": "ThreadStub"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "六角の上に、ホースを差し込む軸を足す",
+        "en": "Add the stem the hose slides onto, above the hexagon"
+      },
+      "commands": [
+        {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": "d",
+            "height": "n_barb * 5 mm + 4 mm",
+            "base": [
+              0,
+              0,
+              6
+            ],
+            "operation": "join",
+            "name": "Stem"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "軸に抜け止めの段を 1 つ作り、等間隔に 3 つ並べる",
+        "en": "Make one barb on the stem and repeat it three times"
+      },
+      "commands": [
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XZ",
+            "name": "BarbSketch"
+          }
+        },
+        {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                "d/2 - 1 mm",
+                "-8"
+              ],
+              [
+                "d/2 + 1.1 mm",
+                "-8"
+              ],
+              [
+                "d/2",
+                "-12"
+              ],
+              [
+                "d/2 - 1 mm",
+                "-12"
+              ]
+            ],
+            "closed": true
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.revolve",
+          "params": {
+            "axis": "Z",
+            "operation": "join",
+            "name": "Barb"
+          }
+        },
+        {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "features": [
+              "Barb"
+            ],
+            "dir1": [
+              0,
+              0,
+              1
+            ],
+            "count1": "n_barb",
+            "spacing1": "5 mm",
+            "name": "Barbs"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "中心に、流体が通る穴を貫通させる",
+        "en": "Drill the flow hole right through the centre"
+      },
+      "commands": [
+        {
+          "command": "solid.hole",
+          "params": {
+            "position": [
+              0,
+              0,
+              "n_barb * 5 mm + 10 mm"
+            ],
+            "diameter": "d - 4 mm",
+            "name": "Bore"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "下の円柱に G1/4 の管用ねじを実際の形で切る",
+        "en": "Cut a real G1/4 pipe thread into the lower cylinder"
+      },
+      "commands": [
+        {
+          "command": "solid.thread",
+          "params": {
+            "face": [
+              6.5785,
+              0,
+              -5
+            ],
+            "designation": "G 1/4",
+            "modeled": true,
+            "tip": "start",
+            "name": "Thread"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "ホースを差し込みやすいように、軸の先を面取りする",
+        "en": "Chamfer the stem tip so the hose slides on easily"
+      },
+      "commands": [
+        {
+          "command": "solid.chamfer",
+          "params": {
+            "edges": [
+              [
+                5,
+                0,
+                25
+              ]
+            ],
+            "distance": 1,
+            "name": "TipChamfer"
+          }
+        }
+      ]
+    }
+  ]
+}

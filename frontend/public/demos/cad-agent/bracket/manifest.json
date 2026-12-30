@@ -1,0 +1,638 @@
+{
+ "schemaVersion": 1,
+ "demoId": "cad-agent",
+ "sampleId": "bracket",
+ "title": {
+  "ja": "棚受け金具",
+  "en": "Shelf bracket"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Part modelled for this demo from a written request: commands written by an AI coding agent (Claude) at development time, executed by SolidCraft. No scan, photo or third-party model is involved.",
+  "author": "Orimiru",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "models": [
+  {
+   "name": "Claude (in Claude Code)",
+   "role": "wrote the modelling commands from the written request, at development time; no script calls it",
+   "revision": "claude-fable-5-2",
+   "license": "commercial AI service; its output here is the command lists in pipelines/cad-agent/parts/",
+   "url": "https://claude.com/claude-code"
+  },
+  {
+   "name": "SolidCraft",
+   "role": "parametric CAD kernel that executes the commands, rebuilds the variants, measures and exports",
+   "revision": "0.77.0 (archive sha256 a08192e8cc7cf81939b4c66b193b2ed805a3ddeda1e28fc08987d38a5ba4c0f8)",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/tangency-labs/solidcraft"
+  }
+ ],
+ "generation": {
+  "pipeline": "cad-agent",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-30T10:51:47+00:00",
+  "configHash": "610889b9fd914978",
+  "dataKind": "model-output",
+  "device": "cpu",
+  "durationSec": 11.68
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 320,
+  "imageHeight": 320,
+  "notes": {
+   "units": "Millimetres everywhere. Volumes mm³, mass g.",
+   "axes": "GLB files: right-handed, y up (CAD z → y, CAD y → −z). STEP and 3MF files: the CAD frame, z up.",
+   "glb": "One mesh per file: float32 POSITION and uint16/uint32 indices only (no normals, materials or extensions). The viewer computes creased normals and feature edges.",
+   "frame": "data.frame is the bounding box (GLB frame) of every step and variant of this part together, so the camera can stay still while they are switched.",
+   "view": "data.view: orbit position of the default camera in the CAD frame; azimuth 0 = looking from −y, positive towards +x; elevation positive = above.",
+   "steps": "Step k is the design rebuilt by SolidCraft from the commands of steps 1…k only. commands are the exact commands, as text.",
+   "variants": "Every variant is the saved design rebuilt by SolidCraft at other parameter values (run --in design.sc --param …). The default variant shares the last step's mesh.",
+   "measure": "volumeMm3, massG, faces and sizeMm come from SolidCraft's measure. massG = volume × the density of the built-in material named in data.material (assigned by the pipeline with material.assign).",
+   "check": "check.* is computed from an exported triangle mesh (chord 0.003 mm) without SolidCraft: closed = no boundary, non-manifold or flipped edges; volumeGap = |kernel − mesh| / larger. A build that fails the check is not published.",
+   "authoring": "authoring.runs counts every run of this part's command script while it was being written (authoring/attempts.jsonl); refused = runs the CAD rejected. corrections lists what had to be fixed, including results that ran but were wrong."
+  }
+ },
+ "assets": {
+  "step01": {
+   "path": "step-01.glb",
+   "kind": "model3d",
+   "description": "step 1: y-up, millimetres, positions + indices only",
+   "bytes": 880
+  },
+  "step02": {
+   "path": "step-02.glb",
+   "kind": "model3d",
+   "description": "step 2: y-up, millimetres, positions + indices only",
+   "bytes": 1024
+  },
+  "step03": {
+   "path": "step-03.glb",
+   "kind": "model3d",
+   "description": "step 3: y-up, millimetres, positions + indices only",
+   "bytes": 6504
+  },
+  "step04": {
+   "path": "step-04.glb",
+   "kind": "model3d",
+   "description": "step 4: y-up, millimetres, positions + indices only",
+   "bytes": 8280
+  },
+  "step05": {
+   "path": "step-05.glb",
+   "kind": "model3d",
+   "description": "step 5: y-up, millimetres, positions + indices only",
+   "bytes": 9048
+  },
+  "step06": {
+   "path": "step-06.glb",
+   "kind": "model3d",
+   "description": "step 6: y-up, millimetres, positions + indices only",
+   "bytes": 10776
+  },
+  "varA80Wd30": {
+   "path": "var-A80-Wd30.glb",
+   "kind": "model3d",
+   "description": "variant A80-Wd30: y-up, millimetres, positions + indices only",
+   "bytes": 10304
+  },
+  "varA80Wd40": {
+   "path": "var-A80-Wd40.glb",
+   "kind": "model3d",
+   "description": "variant A80-Wd40: y-up, millimetres, positions + indices only",
+   "bytes": 10784
+  },
+  "varA80Wd60": {
+   "path": "var-A80-Wd60.glb",
+   "kind": "model3d",
+   "description": "variant A80-Wd60: y-up, millimetres, positions + indices only",
+   "bytes": 11168
+  },
+  "varA110Wd30": {
+   "path": "var-A110-Wd30.glb",
+   "kind": "model3d",
+   "description": "variant A110-Wd30: y-up, millimetres, positions + indices only",
+   "bytes": 10308
+  },
+  "varA110Wd60": {
+   "path": "var-A110-Wd60.glb",
+   "kind": "model3d",
+   "description": "variant A110-Wd60: y-up, millimetres, positions + indices only",
+   "bytes": 11172
+  },
+  "varA150Wd30": {
+   "path": "var-A150-Wd30.glb",
+   "kind": "model3d",
+   "description": "variant A150-Wd30: y-up, millimetres, positions + indices only",
+   "bytes": 10308
+  },
+  "varA150Wd40": {
+   "path": "var-A150-Wd40.glb",
+   "kind": "model3d",
+   "description": "variant A150-Wd40: y-up, millimetres, positions + indices only",
+   "bytes": 10308
+  },
+  "varA150Wd60": {
+   "path": "var-A150-Wd60.glb",
+   "kind": "model3d",
+   "description": "variant A150-Wd60: y-up, millimetres, positions + indices only",
+   "bytes": 10788
+  },
+  "cadStep": {
+   "path": "bracket.step",
+   "kind": "binary",
+   "description": "STEP B-rep of the default design, millimetres, z up",
+   "bytes": 150062
+  },
+  "cad3mf": {
+   "path": "bracket.3mf",
+   "kind": "binary",
+   "description": "3MF mesh of the default design for 3D printing (chord 0.02 mm), millimetres, z up",
+   "bytes": 85394
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 3044
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 (the part designs, meshes and CAD files were made for this demo and are dedicated to the public domain)",
+  "notes": "Designs and files made for this demo: CC0 1.0. Built with SolidCraft (MIT OR Apache-2.0); its name is used only to say so, its logo, icons and user interface do not appear. SolidCraft's disclaimer applies: geometry can be wrong and must be checked by a qualified person before anyone relies on it."
+ },
+ "data": {
+  "version": 1,
+  "request": {
+   "ja": "壁に取り付ける棚受けの金具を作ってください。板厚 5 mm のアルミ、壁側は高さ 90 mm、棚を載せる腕は 110 mm、幅 40 mm。たわまないように三角の補強リブを入れ、壁側には皿ねじ用の穴を 4 つ、腕には棚板を下から止める長穴を 2 つ。角は手を切らないように丸めてください。腕の長さと幅は後から変えられるようにしてください。",
+   "en": "Make a shelf bracket that screws to a wall. 5 mm aluminium, 90 mm tall on the wall side, a 110 mm arm for the shelf, 40 mm wide. Add a triangular stiffening rib so it does not sag, four countersunk screw holes on the wall side, and two slotted holes in the arm to fix the shelf board from below. Round the corners so nobody cuts a hand. Arm length and width must stay adjustable."
+  },
+  "authoring": {
+   "agent": "Claude (in Claude Code)",
+   "when": "development",
+   "runs": 2,
+   "refused": 0,
+   "corrections": []
+  },
+  "tool": {
+   "name": "SolidCraft",
+   "version": "0.77.0"
+  },
+  "material": {
+   "name": "Aluminum",
+   "densityGPerCm3": 2.7
+  },
+  "steps": [
+   {
+    "label": {
+     "ja": "横から見た L 字の断面を描き、幅 40 mm に押し出す",
+     "en": "Draw the L-shaped side profile and extrude it 40 mm wide"
+    },
+    "commands": [
+     "parameters.add {\"name\":\"A\",\"expression\":\"110 mm\"}",
+     "parameters.add {\"name\":\"Wd\",\"expression\":\"40 mm\"}",
+     "parameters.add {\"name\":\"Hv\",\"expression\":\"90 mm\"}",
+     "parameters.add {\"name\":\"t\",\"expression\":\"5 mm\"}",
+     "sketch.create {\"plane\":\"YZ\",\"name\":\"Profile\"}",
+     "sketch.line {\"points\":[[0,0],[\"t\",0],[\"t\",\"Hv - t\"],[\"A\",\"Hv - t\"],[\"A\",\"Hv\"],[0,\"Hv\"]],\"closed\":true}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"Wd\",\"direction\":\"symmetric\",\"name\":\"Angle\",\"body_name\":\"Bracket\"}"
+    ],
+    "mesh": "step01",
+    "bodies": 1,
+    "faces": 8,
+    "sizeMm": [
+     40.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 39000.0,
+    "vertices": 12,
+    "triangles": 20,
+    "check": {
+     "meshVolumeMm3": 39000.0,
+     "volumeGap": 0.0,
+     "triangles": 20,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "腕の下に三角の補強リブ（厚さ 5 mm）を入れる",
+     "en": "Add a triangular stiffening rib (5 mm thick) under the arm"
+    },
+    "commands": [
+     "sketch.create {\"plane\":\"YZ\",\"name\":\"RibSketch\"}",
+     "sketch.line {\"points\":[[\"t\",\"Hv - t\"],[\"t\",\"Hv - t - 0.6 * Hv\"],[\"t + 0.6 * A\",\"Hv - t\"]],\"closed\":true}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"t\",\"direction\":\"symmetric\",\"operation\":\"join\",\"name\":\"Rib\"}"
+    ],
+    "mesh": "step02",
+    "bodies": 1,
+    "faces": 11,
+    "sizeMm": [
+     40.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 47910.0,
+    "vertices": 18,
+    "triangles": 32,
+    "check": {
+     "meshVolumeMm3": 47910.0,
+     "volumeGap": 0.0,
+     "triangles": 32,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "壁側に M4 皿ねじ用の穴を 4 つあける",
+     "en": "Drill four countersunk M4 screw holes on the wall side"
+    },
+    "commands": [
+     "solid.hole {\"position\":[\"Wd/4\",\"t\",\"18 mm\"],\"clearance\":\"M4\",\"type\":\"countersink\",\"cs_diameter\":9,\"cs_angle\":90,\"name\":\"WallHole\"}",
+     "solid.pattern.rectangular {\"features\":[\"WallHole\"],\"dir1\":[-1,0,0],\"count1\":2,\"spacing1\":\"Wd/2\",\"dir2\":[0,0,1],\"count2\":2,\"spacing2\":\"40 mm\",\"name\":\"WallHoles\"}"
+    ],
+    "mesh": "step03",
+    "bodies": 1,
+    "faces": 19,
+    "sizeMm": [
+     40.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 47401.06,
+    "vertices": 242,
+    "triangles": 496,
+    "check": {
+     "meshVolumeMm3": 47401.43,
+     "volumeGap": 7.77e-06,
+     "triangles": 20536,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "腕に、棚板を止める長穴を 2 つあける",
+     "en": "Cut two slotted holes in the arm for fixing the shelf board"
+    },
+    "commands": [
+     "parameters.add {\"name\":\"slot_w\",\"expression\":\"5 mm\"}",
+     "sketch.create {\"plane\":\"XY\",\"offset\":\"Hv\",\"name\":\"SlotSketch\"}",
+     "sketch.slot.overall {\"p0\":[\"Wd/4\",\"0.45 * A\"],\"p1\":[\"Wd/4\",\"0.82 * A\"],\"width\":\"slot_w\"}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"t\",\"direction\":\"negative\",\"operation\":\"cut\",\"name\":\"ArmSlot\"}",
+     "solid.pattern.rectangular {\"features\":[\"ArmSlot\"],\"dir1\":[-1,0,0],\"count1\":2,\"spacing1\":\"Wd/2\",\"name\":\"ArmSlots\"}"
+    ],
+    "mesh": "step04",
+    "bodies": 1,
+    "faces": 27,
+    "sizeMm": [
+     40.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 45419.71,
+    "vertices": 314,
+    "triangles": 648,
+    "check": {
+     "meshVolumeMm3": 45420.235,
+     "volumeGap": 1.15e-05,
+     "triangles": 21392,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "腕の先と壁側の下の角を半径 8 mm で丸める",
+     "en": "Round the corners at the arm tip and at the bottom of the wall side (8 mm)"
+    },
+    "commands": [
+     "solid.fillet {\"edges\":[[20,110,87.5],[-20,110,87.5],[20,2.5,0],[-20,2.5,0]],\"radius\":8,\"name\":\"OuterCorners\"}"
+    ],
+    "mesh": "step05",
+    "bodies": 1,
+    "faces": 31,
+    "sizeMm": [
+     40.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 45145.02,
+    "vertices": 346,
+    "triangles": 712,
+    "check": {
+     "meshVolumeMm3": 45145.14,
+     "volumeGap": 2.6e-06,
+     "triangles": 21882,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "腕と壁側の付け根の内側を半径 4 mm で丸めて、力が集中しないようにする",
+     "en": "Round the inside corner where arm and wall side meet (4 mm) to spread the load"
+    },
+    "commands": [
+     "solid.fillet {\"edges\":[[11,5,85],[-11,5,85]],\"radius\":4,\"name\":\"InnerCorner\"}"
+    ],
+    "mesh": "step06",
+    "bodies": 1,
+    "faces": 33,
+    "sizeMm": [
+     40.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 45265.2,
+    "vertices": 418,
+    "triangles": 856,
+    "check": {
+     "meshVolumeMm3": 45265.514,
+     "volumeGap": 6.95e-06,
+     "triangles": 30884,
+     "closed": true
+    }
+   }
+  ],
+  "parameters": [
+   {
+    "name": "A",
+    "label": {
+     "ja": "腕の長さ",
+     "en": "Arm length"
+    },
+    "unit": "mm",
+    "default": 110,
+    "values": [
+     80,
+     110,
+     150
+    ]
+   },
+   {
+    "name": "Wd",
+    "label": {
+     "ja": "幅",
+     "en": "Width"
+    },
+    "unit": "mm",
+    "default": 40,
+    "values": [
+     30,
+     40,
+     60
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "values": {
+     "A": 80,
+     "Wd": 30
+    },
+    "mesh": "varA80Wd30",
+    "sizeMm": [
+     30.0,
+     80.0,
+     90.0
+    ],
+    "volumeMm3": 28855.86,
+    "massG": 77.91,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 398,
+    "triangles": 816,
+    "check": {
+     "meshVolumeMm3": 28856.113,
+     "volumeGap": 8.66e-06,
+     "triangles": 28648,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "A": 80,
+     "Wd": 40
+    },
+    "mesh": "varA80Wd40",
+    "sizeMm": [
+     40.0,
+     80.0,
+     90.0
+    ],
+    "volumeMm3": 37140.2,
+    "massG": 100.28,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 418,
+    "triangles": 856,
+    "check": {
+     "meshVolumeMm3": 37140.514,
+     "volumeGap": 8.47e-06,
+     "triangles": 30880,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "A": 80,
+     "Wd": 60
+    },
+    "mesh": "varA80Wd60",
+    "sizeMm": [
+     60.0,
+     80.0,
+     90.0
+    ],
+    "volumeMm3": 53708.87,
+    "massG": 145.01,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 434,
+    "triangles": 888,
+    "check": {
+     "meshVolumeMm3": 53709.311,
+     "volumeGap": 8.18e-06,
+     "triangles": 34472,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "A": 110,
+     "Wd": 30
+    },
+    "mesh": "varA110Wd30",
+    "sizeMm": [
+     30.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 35480.86,
+    "massG": 95.8,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 398,
+    "triangles": 816,
+    "check": {
+     "meshVolumeMm3": 35481.113,
+     "volumeGap": 7.04e-06,
+     "triangles": 28648,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "A": 110,
+     "Wd": 40
+    },
+    "mesh": "step06",
+    "sizeMm": [
+     40.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 45265.2,
+    "massG": 122.22,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 418,
+    "triangles": 856,
+    "check": {
+     "meshVolumeMm3": 45265.514,
+     "volumeGap": 6.95e-06,
+     "triangles": 30884,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "A": 110,
+     "Wd": 60
+    },
+    "mesh": "varA110Wd60",
+    "sizeMm": [
+     60.0,
+     110.0,
+     90.0
+    ],
+    "volumeMm3": 64833.87,
+    "massG": 175.05,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 434,
+    "triangles": 888,
+    "check": {
+     "meshVolumeMm3": 64834.311,
+     "volumeGap": 6.78e-06,
+     "triangles": 34484,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "A": 150,
+     "Wd": 30
+    },
+    "mesh": "varA150Wd30",
+    "sizeMm": [
+     30.0,
+     150.0,
+     90.0
+    ],
+    "volumeMm3": 43730.86,
+    "massG": 118.07,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 398,
+    "triangles": 816,
+    "check": {
+     "meshVolumeMm3": 43731.113,
+     "volumeGap": 5.71e-06,
+     "triangles": 28654,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "A": 150,
+     "Wd": 40
+    },
+    "mesh": "varA150Wd40",
+    "sizeMm": [
+     40.0,
+     150.0,
+     90.0
+    ],
+    "volumeMm3": 55515.2,
+    "massG": 149.89,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 398,
+    "triangles": 816,
+    "check": {
+     "meshVolumeMm3": 55515.51,
+     "volumeGap": 5.6e-06,
+     "triangles": 30198,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "A": 150,
+     "Wd": 60
+    },
+    "mesh": "varA150Wd60",
+    "sizeMm": [
+     60.0,
+     150.0,
+     90.0
+    ],
+    "volumeMm3": 79083.87,
+    "massG": 213.53,
+    "bodies": 1,
+    "faces": 33,
+    "vertices": 418,
+    "triangles": 856,
+    "check": {
+     "meshVolumeMm3": 79084.308,
+     "volumeGap": 5.52e-06,
+     "triangles": 34066,
+     "closed": true
+    }
+   }
+  ],
+  "downloads": {
+   "step": {
+    "asset": "cadStep",
+    "roundTripVolumeGap": 1.9e-15
+   },
+   "threeMf": {
+    "asset": "cad3mf",
+    "triangles": 4992,
+    "volumeGap": 7e-05
+   }
+  },
+  "frame": {
+   "min": [
+    -30.0,
+    0.0,
+    -150.0
+   ],
+   "max": [
+    30.0,
+    90.0,
+    0.0
+   ]
+  },
+  "view": {
+   "azimuthDeg": 35.0,
+   "elevationDeg": 28.0
+  },
+  "webChordMm": 0.1772
+ }
+}

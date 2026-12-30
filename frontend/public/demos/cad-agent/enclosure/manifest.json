@@ -1,0 +1,790 @@
+{
+ "schemaVersion": 1,
+ "demoId": "cad-agent",
+ "sampleId": "enclosure",
+ "title": {
+  "ja": "基板ケース（ふた付き）",
+  "en": "Electronics enclosure with lid"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Part modelled for this demo from a written request: commands written by an AI coding agent (Claude) at development time, executed by SolidCraft. No scan, photo or third-party model is involved.",
+  "author": "Orimiru",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "models": [
+  {
+   "name": "Claude (in Claude Code)",
+   "role": "wrote the modelling commands from the written request, at development time; no script calls it",
+   "revision": "claude-fable-5-2",
+   "license": "commercial AI service; its output here is the command lists in pipelines/cad-agent/parts/",
+   "url": "https://claude.com/claude-code"
+  },
+  {
+   "name": "SolidCraft",
+   "role": "parametric CAD kernel that executes the commands, rebuilds the variants, measures and exports",
+   "revision": "0.77.0 (archive sha256 a08192e8cc7cf81939b4c66b193b2ed805a3ddeda1e28fc08987d38a5ba4c0f8)",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/tangency-labs/solidcraft"
+  }
+ ],
+ "generation": {
+  "pipeline": "cad-agent",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-30T10:51:07+00:00",
+  "configHash": "2404155f140daaf5",
+  "dataKind": "model-output",
+  "device": "cpu",
+  "durationSec": 41.07
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 320,
+  "imageHeight": 320,
+  "notes": {
+   "units": "Millimetres everywhere. Volumes mm³, mass g.",
+   "axes": "GLB files: right-handed, y up (CAD z → y, CAD y → −z). STEP and 3MF files: the CAD frame, z up.",
+   "glb": "One mesh per file: float32 POSITION and uint16/uint32 indices only (no normals, materials or extensions). The viewer computes creased normals and feature edges.",
+   "frame": "data.frame is the bounding box (GLB frame) of every step and variant of this part together, so the camera can stay still while they are switched.",
+   "view": "data.view: orbit position of the default camera in the CAD frame; azimuth 0 = looking from −y, positive towards +x; elevation positive = above.",
+   "steps": "Step k is the design rebuilt by SolidCraft from the commands of steps 1…k only. commands are the exact commands, as text.",
+   "variants": "Every variant is the saved design rebuilt by SolidCraft at other parameter values (run --in design.sc --param …). The default variant shares the last step's mesh.",
+   "measure": "volumeMm3, massG, faces and sizeMm come from SolidCraft's measure. massG = volume × the density of the built-in material named in data.material (assigned by the pipeline with material.assign).",
+   "check": "check.* is computed from an exported triangle mesh (chord 0.003 mm) without SolidCraft: closed = no boundary, non-manifold or flipped edges; volumeGap = |kernel − mesh| / larger. A build that fails the check is not published.",
+   "authoring": "authoring.runs counts every run of this part's command script while it was being written (authoring/attempts.jsonl); refused = runs the CAD rejected. corrections lists what had to be fixed, including results that ran but were wrong."
+  }
+ },
+ "assets": {
+  "step01": {
+   "path": "step-01.glb",
+   "kind": "model3d",
+   "description": "step 1: y-up, millimetres, positions + indices only",
+   "bytes": 780
+  },
+  "step02": {
+   "path": "step-02.glb",
+   "kind": "model3d",
+   "description": "step 2: y-up, millimetres, positions + indices only",
+   "bytes": 9240
+  },
+  "step03": {
+   "path": "step-03.glb",
+   "kind": "model3d",
+   "description": "step 3: y-up, millimetres, positions + indices only",
+   "bytes": 24508
+  },
+  "step04": {
+   "path": "step-04.glb",
+   "kind": "model3d",
+   "description": "step 4: y-up, millimetres, positions + indices only",
+   "bytes": 31420
+  },
+  "step05": {
+   "path": "step-05.glb",
+   "kind": "model3d",
+   "description": "step 5: y-up, millimetres, positions + indices only",
+   "bytes": 53716
+  },
+  "step06": {
+   "path": "step-06.glb",
+   "kind": "model3d",
+   "description": "step 6: y-up, millimetres, positions + indices only",
+   "bytes": 59884
+  },
+  "step07": {
+   "path": "step-07.glb",
+   "kind": "model3d",
+   "description": "step 7: y-up, millimetres, positions + indices only",
+   "bytes": 60580
+  },
+  "step08": {
+   "path": "step-08.glb",
+   "kind": "model3d",
+   "description": "step 8: y-up, millimetres, positions + indices only",
+   "bytes": 62108
+  },
+  "step09": {
+   "path": "step-09.glb",
+   "kind": "model3d",
+   "description": "step 9: y-up, millimetres, positions + indices only",
+   "bytes": 64028
+  },
+  "step10": {
+   "path": "step-10.glb",
+   "kind": "model3d",
+   "description": "step 10: y-up, millimetres, positions + indices only",
+   "bytes": 69500
+  },
+  "varL70H24": {
+   "path": "var-L70-H24.glb",
+   "kind": "model3d",
+   "description": "variant L70-H24: y-up, millimetres, positions + indices only",
+   "bytes": 57244
+  },
+  "varL70H32": {
+   "path": "var-L70-H32.glb",
+   "kind": "model3d",
+   "description": "variant L70-H32: y-up, millimetres, positions + indices only",
+   "bytes": 63460
+  },
+  "varL70H44": {
+   "path": "var-L70-H44.glb",
+   "kind": "model3d",
+   "description": "variant L70-H44: y-up, millimetres, positions + indices only",
+   "bytes": 73684
+  },
+  "varL90H24": {
+   "path": "var-L90-H24.glb",
+   "kind": "model3d",
+   "description": "variant L90-H24: y-up, millimetres, positions + indices only",
+   "bytes": 64084
+  },
+  "varL90H44": {
+   "path": "var-L90-H44.glb",
+   "kind": "model3d",
+   "description": "variant L90-H44: y-up, millimetres, positions + indices only",
+   "bytes": 79924
+  },
+  "varL120H24": {
+   "path": "var-L120-H24.glb",
+   "kind": "model3d",
+   "description": "variant L120-H24: y-up, millimetres, positions + indices only",
+   "bytes": 66364
+  },
+  "varL120H32": {
+   "path": "var-L120-H32.glb",
+   "kind": "model3d",
+   "description": "variant L120-H32: y-up, millimetres, positions + indices only",
+   "bytes": 72988
+  },
+  "varL120H44": {
+   "path": "var-L120-H44.glb",
+   "kind": "model3d",
+   "description": "variant L120-H44: y-up, millimetres, positions + indices only",
+   "bytes": 82948
+  },
+  "cadStep": {
+   "path": "enclosure.step",
+   "kind": "binary",
+   "description": "STEP B-rep of the default design, millimetres, z up",
+   "bytes": 317233
+  },
+  "cad3mf": {
+   "path": "enclosure.3mf",
+   "kind": "binary",
+   "description": "3MF mesh of the default design for 3D printing (chord 0.02 mm), millimetres, z up",
+   "bytes": 538163
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 6578
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 (the part designs, meshes and CAD files were made for this demo and are dedicated to the public domain)",
+  "notes": "Designs and files made for this demo: CC0 1.0. Built with SolidCraft (MIT OR Apache-2.0); its name is used only to say so, its logo, icons and user interface do not appear. SolidCraft's disclaimer applies: geometry can be wrong and must be checked by a qualified person before anyone relies on it."
+ },
+ "data": {
+  "version": 1,
+  "request": {
+   "ja": "センサー基板を入れる小さなケースを作ってください。外寸はおよそ 90 × 60 × 32 mm、角は丸く、壁の厚さは 2.4 mm。四隅に M3 タッピングねじ用のねじ柱、長い側面の両方に放熱スリット、短い側面の片方にケーブルを通す丸穴。皿ねじ穴つきの、はめ込み式のふたも付けてください。長さと高さは後から変えられるようにしてください。",
+   "en": "Make a small case for a sensor board. Outside about 90 × 60 × 32 mm, rounded corners, 2.4 mm walls. Four screw posts for M3 self-tapping screws in the corners, cooling slots on both long sides, and a round opening for a cable on one short side. Add a lid that drops in, with countersunk screw holes. Length and height must stay adjustable."
+  },
+  "authoring": {
+   "agent": "Claude (in Claude Code)",
+   "when": "development",
+   "runs": 6,
+   "refused": 0,
+   "corrections": [
+    {
+     "ja": "ふたのねじ穴が、下にあるケースのねじ柱まで貫通していた（コマンドは成功したが、ケースの体積が減っていたことで発見）。穴の深さをふたの厚さに制限して修正。",
+     "en": "The lid's screw holes also drilled on through the case posts below (the command succeeded; the drop in the case's volume gave it away). Fixed by limiting the hole depth to the lid thickness."
+    },
+    {
+     "ja": "高さを変えるとスリットの幅が広がって隣とつながった（寸法違いの確認用画像で発見）。スリット幅を寸法として固定して修正。",
+     "en": "Changing the height made the slots grow wide and merge (found in the review renders of the variants). Fixed by making the slot width a driven dimension."
+    }
+   ]
+  },
+  "tool": {
+   "name": "SolidCraft",
+   "version": "0.77.0"
+  },
+  "material": {
+   "name": "ABS Plastic",
+   "densityGPerCm3": 1.06
+  },
+  "steps": [
+   {
+    "label": {
+     "ja": "外形を描いて、高さ 32 mm まで押し出す",
+     "en": "Draw the outline and pull it up to 32 mm"
+    },
+    "commands": [
+     "parameters.add {\"name\":\"L\",\"expression\":\"90 mm\"}",
+     "parameters.add {\"name\":\"W\",\"expression\":\"60 mm\"}",
+     "parameters.add {\"name\":\"H\",\"expression\":\"32 mm\"}",
+     "parameters.add {\"name\":\"wall\",\"expression\":\"2.4 mm\"}",
+     "sketch.create {\"plane\":\"XY\",\"name\":\"Outline\"}",
+     "sketch.draw.dimensioned {\"command\":\"sketch.rectangle.center\",\"params\":{\"center\":[0,0],\"corner\":[45,30]},\"dimensions\":{\"width\":\"L\",\"height\":\"W\"}}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"H\",\"name\":\"Block\",\"body_name\":\"Case\"}"
+    ],
+    "mesh": "step01",
+    "bodies": 1,
+    "faces": 6,
+    "sizeMm": [
+     90.0,
+     60.0,
+     32.0
+    ],
+    "volumeMm3": 172800.0,
+    "vertices": 8,
+    "triangles": 12,
+    "check": {
+     "meshVolumeMm3": 172800.0,
+     "volumeGap": 1.68e-16,
+     "triangles": 12,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "縦の角 4 か所を半径 8 mm で丸める",
+     "en": "Round the four upright corners (8 mm radius)"
+    },
+    "commands": [
+     "solid.fillet {\"edges\":[[45,30,16],[-45,30,16],[45,-30,16],[-45,-30,16]],\"radius\":8,\"name\":\"Corners\"}"
+    ],
+    "mesh": "step02",
+    "bodies": 1,
+    "faces": 10,
+    "sizeMm": [
+     90.0,
+     60.0,
+     32.0
+    ],
+    "volumeMm3": 171041.98,
+    "vertices": 360,
+    "triangles": 716,
+    "check": {
+     "meshVolumeMm3": 171040.445,
+     "volumeGap": 8.98e-06,
+     "triangles": 32060,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "底のふちを半径 2 mm で丸める",
+     "en": "Round the bottom rim (2 mm radius)"
+    },
+    "commands": [
+     "solid.fillet {\"edges\":[[0,-30,0]],\"radius\":2,\"name\":\"BottomRim\"}"
+    ],
+    "mesh": "step03",
+    "bodies": 1,
+    "faces": 18,
+    "sizeMm": [
+     90.0,
+     60.0,
+     32.0
+    ],
+    "volumeMm3": 170798.66,
+    "vertices": 996,
+    "triangles": 1988,
+    "check": {
+     "meshVolumeMm3": 170796.363,
+     "volumeGap": 1.34e-05,
+     "triangles": 96876,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "上面を開けて中をくり抜き、壁の厚さ 2.4 mm の箱にする",
+     "en": "Open the top and hollow it out, leaving 2.4 mm walls"
+    },
+    "commands": [
+     "solid.shell {\"faces\":[[0,0,32]],\"thickness\":\"wall\",\"name\":\"Hollow\"}"
+    ],
+    "mesh": "step04",
+    "bodies": 1,
+    "faces": 27,
+    "sizeMm": [
+     90.0,
+     60.0,
+     32.0
+    ],
+    "volumeMm3": 32385.5,
+    "vertices": 1284,
+    "triangles": 2564,
+    "check": {
+     "meshVolumeMm3": 32384.401,
+     "volumeGap": 3.38e-05,
+     "triangles": 120380,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "四隅にねじ柱を立て、下穴をあける",
+     "en": "Add four screw posts in the corners, each with a pilot hole"
+    },
+    "commands": [
+     "solid.cylinder {\"diameter\":9,\"height\":\"H - wall - 3 mm\",\"base\":[\"L/2 - 6.5 mm\",\"W/2 - 6.5 mm\",\"wall\"],\"operation\":\"join\",\"name\":\"Post\"}",
+     "solid.hole {\"position\":[\"L/2 - 6.5 mm\",\"W/2 - 6.5 mm\",\"H - 3 mm\"],\"diameter\":2.5,\"depth\":12,\"name\":\"Pilot\"}",
+     "solid.pattern.rectangular {\"features\":[\"Post\",\"Pilot\"],\"dir1\":[-1,0,0],\"count1\":2,\"spacing1\":\"L - 13 mm\",\"dir2\":[0,-1,0],\"count2\":2,\"spacing2\":\"W - 13 mm\",\"name\":\"Posts\"}"
+    ],
+    "mesh": "step05",
+    "bodies": 1,
+    "faces": 43,
+    "sizeMm": [
+     90.0,
+     60.0,
+     32.0
+    ],
+    "volumeMm3": 38192.83,
+    "vertices": 2213,
+    "triangles": 4422,
+    "check": {
+     "meshVolumeMm3": 38189.192,
+     "volumeGap": 9.53e-05,
+     "triangles": 209366,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "長い側面の両方に放熱スリットを 6 本ずつあける",
+     "en": "Cut six cooling slots through both long sides"
+    },
+    "commands": [
+     "parameters.add {\"name\":\"n_vent\",\"expression\":\"floor((L - 36 mm) / 9 mm)\",\"unit\":\"\"}",
+     "parameters.add {\"name\":\"slot_w\",\"expression\":\"3 mm\"}",
+     "sketch.create {\"plane\":\"XZ\",\"offset\":\"-W/2\",\"name\":\"VentSketch\"}",
+     "sketch.slot.overall {\"p0\":[\"-(n_vent - 1) * 4 mm\",\"-0.38 * H\"],\"p1\":[\"-(n_vent - 1) * 4 mm\",\"-0.72 * H\"],\"width\":\"slot_w\"}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"W\",\"operation\":\"cut\",\"name\":\"Vent\"}",
+     "solid.pattern.rectangular {\"features\":[\"Vent\"],\"dir1\":[1,0,0],\"count1\":\"n_vent\",\"spacing1\":\"8 mm\",\"name\":\"Vents\"}"
+    ],
+    "mesh": "step06",
+    "bodies": 1,
+    "faces": 91,
+    "sizeMm": [
+     90.0,
+     60.0,
+     32.0
+    ],
+    "volumeMm3": 37308.43,
+    "vertices": 2458,
+    "triangles": 4960,
+    "check": {
+     "meshVolumeMm3": 37305.126,
+     "volumeGap": 8.85e-05,
+     "triangles": 211716,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "短い側面にケーブル用の丸穴（直径 10 mm）をあける",
+     "en": "Cut a 10 mm round cable opening in one short side"
+    },
+    "commands": [
+     "sketch.create {\"plane\":\"YZ\",\"offset\":\"-L/2\",\"name\":\"CableSketch\"}",
+     "sketch.circle.center {\"center\":[0,\"0.5 * H\"],\"diameter\":10}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"wall + 1 mm\",\"operation\":\"cut\",\"name\":\"CablePort\"}"
+    ],
+    "mesh": "step07",
+    "bodies": 1,
+    "faces": 92,
+    "sizeMm": [
+     90.0,
+     60.0,
+     32.0
+    ],
+    "volumeMm3": 37119.93,
+    "vertices": 2486,
+    "triangles": 5020,
+    "check": {
+     "meshVolumeMm3": 37116.699,
+     "volumeGap": 8.7e-05,
+     "triangles": 212964,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "ケースの上に、同じ外形のふた（厚さ 2.4 mm）を作る",
+     "en": "Make a lid with the same outline (2.4 mm thick) above the case"
+    },
+    "commands": [
+     "parameters.add {\"name\":\"lift\",\"expression\":\"14 mm\",\"comment\":\"gap between case and lid in this exploded layout\"}",
+     "sketch.create {\"plane\":\"XY\",\"offset\":\"H + lift\",\"name\":\"LidSketch\"}",
+     "sketch.rectangle.rounded {\"p0\":[\"-L/2\",\"-W/2\"],\"p1\":[\"L/2\",\"W/2\"],\"radius\":8}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"wall\",\"operation\":\"new\",\"name\":\"LidPlate\",\"body_name\":\"Lid\"}"
+    ],
+    "mesh": "step08",
+    "bodies": 2,
+    "faces": 102,
+    "sizeMm": [
+     90.0,
+     60.0,
+     48.4
+    ],
+    "volumeMm3": 49948.08,
+    "vertices": 2550,
+    "triangles": 5144,
+    "check": {
+     "meshVolumeMm3": 49944.661,
+     "volumeGap": 6.84e-05,
+     "triangles": 213488,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "ふたの裏に、ケースの内側にはまる高さ 2.5 mm のふちを付ける",
+     "en": "Add a 2.5 mm rim under the lid that drops inside the case (0.2 mm clearance)"
+    },
+    "commands": [
+     "sketch.create {\"plane\":\"XY\",\"offset\":\"H + lift\",\"name\":\"LipSketch\"}",
+     "sketch.rectangle.rounded {\"p0\":[\"-L/2 + wall + 0.2 mm\",\"-W/2 + wall + 0.2 mm\"],\"p1\":[\"L/2 - wall - 0.2 mm\",\"W/2 - wall - 0.2 mm\"],\"radius\":5.4}",
+     "sketch.rectangle.rounded {\"p0\":[\"-L/2 + wall + 1.4 mm\",\"-W/2 + wall + 1.4 mm\"],\"p1\":[\"L/2 - wall - 1.4 mm\",\"W/2 - wall - 1.4 mm\"],\"radius\":4.2}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":2.5,\"direction\":\"negative\",\"operation\":\"join\",\"name\":\"Lip\"}"
+    ],
+    "mesh": "step09",
+    "bodies": 2,
+    "faces": 120,
+    "sizeMm": [
+     90.0,
+     60.0,
+     48.4
+    ],
+    "volumeMm3": 50746.56,
+    "vertices": 2630,
+    "triangles": 5304,
+    "check": {
+     "meshVolumeMm3": 50743.102,
+     "volumeGap": 6.81e-05,
+     "triangles": 214544,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "ねじ柱の真上に、M3 皿ねじ用の穴を 4 つあける",
+     "en": "Drill four countersunk M3 screw holes right above the posts"
+    },
+    "commands": [
+     "solid.hole {\"position\":[\"L/2 - 6.5 mm\",\"W/2 - 6.5 mm\",\"H + lift + wall\"],\"clearance\":\"M3\",\"type\":\"countersink\",\"cs_diameter\":6.5,\"cs_angle\":90,\"name\":\"LidHole\",\"depth\":\"wall\"}",
+     "solid.pattern.rectangular {\"features\":[\"LidHole\"],\"dir1\":[-1,0,0],\"count1\":2,\"spacing1\":\"L - 13 mm\",\"dir2\":[0,-1,0],\"count2\":2,\"spacing2\":\"W - 13 mm\",\"name\":\"LidHoles\"}"
+    ],
+    "mesh": "step10",
+    "bodies": 2,
+    "faces": 128,
+    "sizeMm": [
+     90.0,
+     60.0,
+     48.4
+    ],
+    "volumeMm3": 50592.47,
+    "vertices": 2854,
+    "triangles": 5768,
+    "check": {
+     "meshVolumeMm3": 50589.129,
+     "volumeGap": 6.61e-05,
+     "triangles": 226454,
+     "closed": true
+    }
+   }
+  ],
+  "parameters": [
+   {
+    "name": "L",
+    "label": {
+     "ja": "長さ",
+     "en": "Length"
+    },
+    "unit": "mm",
+    "default": 90,
+    "values": [
+     70,
+     90,
+     120
+    ]
+   },
+   {
+    "name": "H",
+    "label": {
+     "ja": "高さ",
+     "en": "Height"
+    },
+    "unit": "mm",
+    "default": 32,
+    "values": [
+     24,
+     32,
+     44
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "values": {
+     "L": 70,
+     "H": 24
+    },
+    "mesh": "varL70H24",
+    "sizeMm": [
+     70.0,
+     60.0,
+     40.4
+    ],
+    "volumeMm3": 35934.35,
+    "massG": 38.09,
+    "bodies": 2,
+    "faces": 104,
+    "vertices": 2349,
+    "triangles": 4734,
+    "check": {
+     "meshVolumeMm3": 35931.947,
+     "volumeGap": 6.7e-05,
+     "triangles": 189396,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "L": 70,
+     "H": 32
+    },
+    "mesh": "varL70H32",
+    "sizeMm": [
+     70.0,
+     60.0,
+     48.4
+    ],
+    "volumeMm3": 42347.41,
+    "massG": 44.89,
+    "bodies": 2,
+    "faces": 104,
+    "vertices": 2608,
+    "triangles": 5252,
+    "check": {
+     "meshVolumeMm3": 42344.081,
+     "volumeGap": 7.87e-05,
+     "triangles": 216618,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "L": 70,
+     "H": 44
+    },
+    "mesh": "varL70H44",
+    "sizeMm": [
+     70.0,
+     60.0,
+     60.4
+    ],
+    "volumeMm3": 51643.0,
+    "massG": 54.74,
+    "bodies": 2,
+    "faces": 104,
+    "vertices": 3034,
+    "triangles": 6104,
+    "check": {
+     "meshVolumeMm3": 51638.311,
+     "volumeGap": 9.08e-05,
+     "triangles": 259932,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "L": 90,
+     "H": 24
+    },
+    "mesh": "varL90H24",
+    "sizeMm": [
+     90.0,
+     60.0,
+     40.4
+    ],
+    "volumeMm3": 43399.32,
+    "massG": 46.0,
+    "bodies": 2,
+    "faces": 128,
+    "vertices": 2628,
+    "triangles": 5316,
+    "check": {
+     "meshVolumeMm3": 43396.988,
+     "volumeGap": 5.37e-05,
+     "triangles": 202722,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "L": 90,
+     "H": 32
+    },
+    "mesh": "step10",
+    "sizeMm": [
+     90.0,
+     60.0,
+     48.4
+    ],
+    "volumeMm3": 50592.47,
+    "massG": 53.63,
+    "bodies": 2,
+    "faces": 128,
+    "vertices": 2854,
+    "triangles": 5768,
+    "check": {
+     "meshVolumeMm3": 50589.129,
+     "volumeGap": 6.61e-05,
+     "triangles": 226454,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "L": 90,
+     "H": 44
+    },
+    "mesh": "varL90H44",
+    "sizeMm": [
+     90.0,
+     60.0,
+     60.4
+    ],
+    "volumeMm3": 60734.21,
+    "massG": 64.38,
+    "bodies": 2,
+    "faces": 128,
+    "vertices": 3288,
+    "triangles": 6636,
+    "check": {
+     "meshVolumeMm3": 60729.467,
+     "volumeGap": 7.8e-05,
+     "triangles": 266554,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "L": 120,
+     "H": 24
+    },
+    "mesh": "varL120H24",
+    "sizeMm": [
+     120.0,
+     60.0,
+     40.4
+    ],
+    "volumeMm3": 54823.91,
+    "massG": 58.11,
+    "bodies": 2,
+    "faces": 152,
+    "vertices": 2717,
+    "triangles": 5518,
+    "check": {
+     "meshVolumeMm3": 54821.533,
+     "volumeGap": 4.34e-05,
+     "triangles": 213394,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "L": 120,
+     "H": 32
+    },
+    "mesh": "varL120H32",
+    "sizeMm": [
+     120.0,
+     60.0,
+     48.4
+    ],
+    "volumeMm3": 63181.17,
+    "massG": 66.97,
+    "bodies": 2,
+    "faces": 152,
+    "vertices": 2993,
+    "triangles": 6070,
+    "check": {
+     "meshVolumeMm3": 63177.953,
+     "volumeGap": 5.09e-05,
+     "triangles": 237080,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "L": 120,
+     "H": 44
+    },
+    "mesh": "varL120H44",
+    "sizeMm": [
+     120.0,
+     60.0,
+     60.4
+    ],
+    "volumeMm3": 74745.04,
+    "massG": 79.23,
+    "bodies": 2,
+    "faces": 152,
+    "vertices": 3408,
+    "triangles": 6900,
+    "check": {
+     "meshVolumeMm3": 74740.557,
+     "volumeGap": 6e-05,
+     "triangles": 275396,
+     "closed": true
+    }
+   }
+  ],
+  "downloads": {
+   "step": {
+    "asset": "cadStep",
+    "roundTripVolumeGap": 5.8e-16
+   },
+   "threeMf": {
+    "asset": "cad3mf",
+    "triangles": 37206,
+    "volumeGap": 0.00043
+   }
+  },
+  "frame": {
+   "min": [
+    -60.0,
+    0.0,
+    -30.0
+   ],
+   "max": [
+    60.0,
+    60.4,
+    30.0
+   ]
+  },
+  "view": {
+   "azimuthDeg": 35.0,
+   "elevationDeg": 28.0
+  },
+  "webChordMm": 0.1422,
+  "layoutNote": {
+   "ja": "ふたを 14 mm 浮かせて並べた配置での大きさです。ケース本体の高さは「高さ」の値、ふたを閉めた全高はそれに 2.4 mm を足した値です。",
+   "en": "Size of this layout, with the lid lifted 14 mm above the case. The case itself is as tall as the Height value; closed with the lid it is 2.4 mm taller."
+  }
+ }
+}

@@ -1,0 +1,671 @@
+{
+ "schemaVersion": 1,
+ "demoId": "cad-agent",
+ "sampleId": "parts-tray",
+ "title": {
+  "ja": "部品トレー（仕切り付き）",
+  "en": "Parts tray with compartments"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Part modelled for this demo from a written request: commands written by an AI coding agent (Claude) at development time, executed by SolidCraft. No scan, photo or third-party model is involved.",
+  "author": "Orimiru",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "models": [
+  {
+   "name": "Claude (in Claude Code)",
+   "role": "wrote the modelling commands from the written request, at development time; no script calls it",
+   "revision": "claude-fable-5-2",
+   "license": "commercial AI service; its output here is the command lists in pipelines/cad-agent/parts/",
+   "url": "https://claude.com/claude-code"
+  },
+  {
+   "name": "SolidCraft",
+   "role": "parametric CAD kernel that executes the commands, rebuilds the variants, measures and exports",
+   "revision": "0.77.0 (archive sha256 a08192e8cc7cf81939b4c66b193b2ed805a3ddeda1e28fc08987d38a5ba4c0f8)",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/tangency-labs/solidcraft"
+  }
+ ],
+ "generation": {
+  "pipeline": "cad-agent",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-30T10:52:30+00:00",
+  "configHash": "49ae247161d5ba26",
+  "dataKind": "model-output",
+  "device": "cpu",
+  "durationSec": 43.54
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 320,
+  "imageHeight": 320,
+  "notes": {
+   "units": "Millimetres everywhere. Volumes mm³, mass g.",
+   "axes": "GLB files: right-handed, y up (CAD z → y, CAD y → −z). STEP and 3MF files: the CAD frame, z up.",
+   "glb": "One mesh per file: float32 POSITION and uint16/uint32 indices only (no normals, materials or extensions). The viewer computes creased normals and feature edges.",
+   "frame": "data.frame is the bounding box (GLB frame) of every step and variant of this part together, so the camera can stay still while they are switched.",
+   "view": "data.view: orbit position of the default camera in the CAD frame; azimuth 0 = looking from −y, positive towards +x; elevation positive = above.",
+   "steps": "Step k is the design rebuilt by SolidCraft from the commands of steps 1…k only. commands are the exact commands, as text.",
+   "variants": "Every variant is the saved design rebuilt by SolidCraft at other parameter values (run --in design.sc --param …). The default variant shares the last step's mesh.",
+   "measure": "volumeMm3, massG, faces and sizeMm come from SolidCraft's measure. massG = volume × the density of the built-in material named in data.material (assigned by the pipeline with material.assign).",
+   "check": "check.* is computed from an exported triangle mesh (chord 0.003 mm) without SolidCraft: closed = no boundary, non-manifold or flipped edges; volumeGap = |kernel − mesh| / larger. A build that fails the check is not published.",
+   "authoring": "authoring.runs counts every run of this part's command script while it was being written (authoring/attempts.jsonl); refused = runs the CAD rejected. corrections lists what had to be fixed, including results that ran but were wrong."
+  }
+ },
+ "assets": {
+  "step01": {
+   "path": "step-01.glb",
+   "kind": "model3d",
+   "description": "step 1: y-up, millimetres, positions + indices only",
+   "bytes": 780
+  },
+  "step02": {
+   "path": "step-02.glb",
+   "kind": "model3d",
+   "description": "step 2: y-up, millimetres, positions + indices only",
+   "bytes": 5016
+  },
+  "step03": {
+   "path": "step-03.glb",
+   "kind": "model3d",
+   "description": "step 3: y-up, millimetres, positions + indices only",
+   "bytes": 7896
+  },
+  "step04": {
+   "path": "step-04.glb",
+   "kind": "model3d",
+   "description": "step 4: y-up, millimetres, positions + indices only",
+   "bytes": 13464
+  },
+  "step05": {
+   "path": "step-05.glb",
+   "kind": "model3d",
+   "description": "step 5: y-up, millimetres, positions + indices only",
+   "bytes": 61468
+  },
+  "step06": {
+   "path": "step-06.glb",
+   "kind": "model3d",
+   "description": "step 6: y-up, millimetres, positions + indices only",
+   "bytes": 62044
+  },
+  "step07": {
+   "path": "step-07.glb",
+   "kind": "model3d",
+   "description": "step 7: y-up, millimetres, positions + indices only",
+   "bytes": 62188
+  },
+  "varnx2ny1": {
+   "path": "var-nx2-ny1.glb",
+   "kind": "model3d",
+   "description": "variant nx2-ny1: y-up, millimetres, positions + indices only",
+   "bytes": 29700
+  },
+  "varnx2ny2": {
+   "path": "var-nx2-ny2.glb",
+   "kind": "model3d",
+   "description": "variant nx2-ny2: y-up, millimetres, positions + indices only",
+   "bytes": 46836
+  },
+  "varnx2ny3": {
+   "path": "var-nx2-ny3.glb",
+   "kind": "model3d",
+   "description": "variant nx2-ny3: y-up, millimetres, positions + indices only",
+   "bytes": 65652
+  },
+  "varnx3ny1": {
+   "path": "var-nx3-ny1.glb",
+   "kind": "model3d",
+   "description": "variant nx3-ny1: y-up, millimetres, positions + indices only",
+   "bytes": 39732
+  },
+  "varnx3ny3": {
+   "path": "var-nx3-ny3.glb",
+   "kind": "model3d",
+   "description": "variant nx3-ny3: y-up, millimetres, positions + indices only",
+   "bytes": 85236
+  },
+  "varnx4ny1": {
+   "path": "var-nx4-ny1.glb",
+   "kind": "model3d",
+   "description": "variant nx4-ny1: y-up, millimetres, positions + indices only",
+   "bytes": 48372
+  },
+  "varnx4ny2": {
+   "path": "var-nx4-ny2.glb",
+   "kind": "model3d",
+   "description": "variant nx4-ny2: y-up, millimetres, positions + indices only",
+   "bytes": 75636
+  },
+  "varnx4ny3": {
+   "path": "var-nx4-ny3.glb",
+   "kind": "model3d",
+   "description": "variant nx4-ny3: y-up, millimetres, positions + indices only",
+   "bytes": 103668
+  },
+  "cadStep": {
+   "path": "parts-tray.step",
+   "kind": "binary",
+   "description": "STEP B-rep of the default design, millimetres, z up",
+   "bytes": 196444
+  },
+  "cad3mf": {
+   "path": "parts-tray.3mf",
+   "kind": "binary",
+   "description": "3MF mesh of the default design for 3D printing (chord 0.02 mm), millimetres, z up",
+   "bytes": 883093
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 5330
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 (the part designs, meshes and CAD files were made for this demo and are dedicated to the public domain)",
+  "notes": "Designs and files made for this demo: CC0 1.0. Built with SolidCraft (MIT OR Apache-2.0); its name is used only to say so, its logo, icons and user interface do not appear. SolidCraft's disclaimer applies: geometry can be wrong and must be checked by a qualified person before anyone relies on it."
+ },
+ "data": {
+  "version": 1,
+  "request": {
+   "ja": "ねじや小さな部品を種類ごとに分けて置くトレーを作ってください。外寸 160 × 100 × 30 mm、壁と底の厚さは 2 mm。中を 3 列 × 2 段の同じ大きさのマスに仕切り、マスの底の角は部品を指ですくい取りやすいように丸めてください。正面にラベルを貼る浅いくぼみも付けてください。列の数と段の数は後から変えられるようにしてください。",
+   "en": "Make a tray that keeps screws and small parts sorted. Outside 160 × 100 × 30 mm, 2 mm walls and floor. Divide the inside into 3 × 2 equal compartments, and round the bottom corners of each compartment so parts are easy to scoop out with a finger. Add a shallow recess on the front for a label. The number of columns and rows must stay adjustable."
+  },
+  "authoring": {
+   "agent": "Claude (in Claude Code)",
+   "when": "development",
+   "runs": 1,
+   "refused": 0,
+   "corrections": []
+  },
+  "tool": {
+   "name": "SolidCraft",
+   "version": "0.77.0"
+  },
+  "material": {
+   "name": "PLA",
+   "densityGPerCm3": 1.24
+  },
+  "steps": [
+   {
+    "label": {
+     "ja": "160 × 100 mm の外形を描き、高さ 30 mm まで押し出す",
+     "en": "Draw the 160 × 100 mm outline and pull it up to 30 mm"
+    },
+    "commands": [
+     "parameters.add {\"name\":\"L\",\"expression\":\"160 mm\"}",
+     "parameters.add {\"name\":\"W\",\"expression\":\"100 mm\"}",
+     "parameters.add {\"name\":\"H\",\"expression\":\"30 mm\"}",
+     "parameters.add {\"name\":\"wall\",\"expression\":\"2 mm\"}",
+     "parameters.add {\"name\":\"nx\",\"expression\":\"3\",\"unit\":\"\"}",
+     "parameters.add {\"name\":\"ny\",\"expression\":\"2\",\"unit\":\"\"}",
+     "parameters.add {\"name\":\"px\",\"expression\":\"(L - (nx + 1) * wall) / nx\",\"comment\":\"compartment size along the length\"}",
+     "parameters.add {\"name\":\"py\",\"expression\":\"(W - (ny + 1) * wall) / ny\",\"comment\":\"compartment size across\"}",
+     "sketch.create {\"plane\":\"XY\",\"name\":\"Outline\"}",
+     "sketch.draw.dimensioned {\"command\":\"sketch.rectangle.center\",\"params\":{\"center\":[0,0],\"corner\":[80,50]},\"dimensions\":{\"width\":\"L\",\"height\":\"W\"}}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"H\",\"name\":\"Block\",\"body_name\":\"Tray\"}"
+    ],
+    "mesh": "step01",
+    "bodies": 1,
+    "faces": 6,
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 480000.0,
+    "vertices": 8,
+    "triangles": 12,
+    "check": {
+     "meshVolumeMm3": 480000.0,
+     "volumeGap": 1.21e-16,
+     "triangles": 12,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "縦の角 4 か所を半径 6 mm で丸める",
+     "en": "Round the four upright corners (6 mm radius)"
+    },
+    "commands": [
+     "solid.fillet {\"edges\":[[80,50,15],[-80,50,15],[80,-50,15],[-80,-50,15]],\"radius\":6,\"name\":\"Corners\"}"
+    ],
+    "mesh": "step02",
+    "bodies": 1,
+    "faces": 10,
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 479072.92,
+    "vertices": 184,
+    "triangles": 364,
+    "check": {
+     "meshVolumeMm3": 479071.763,
+     "volumeGap": 2.42e-06,
+     "triangles": 28508,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "最初のマスを 1 つ掘る（底を 2 mm 残す）",
+     "en": "Cut the first compartment, leaving a 2 mm floor"
+    },
+    "commands": [
+     "sketch.create {\"plane\":\"XY\",\"offset\":\"H\",\"name\":\"PocketSketch\"}",
+     "sketch.rectangle.rounded {\"p0\":[\"-L/2 + wall\",\"-W/2 + wall\"],\"p1\":[\"-L/2 + wall + px\",\"-W/2 + wall + py\"],\"radius\":4}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":\"H - wall\",\"direction\":\"negative\",\"operation\":\"cut\",\"name\":\"Pocket\"}"
+    ],
+    "mesh": "step03",
+    "bodies": 1,
+    "faces": 19,
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 412780.15,
+    "vertices": 304,
+    "triangles": 604,
+    "check": {
+     "meshVolumeMm3": 412779.655,
+     "volumeGap": 1.21e-06,
+     "triangles": 51330,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "マスの底の角を半径 5 mm で丸めて、部品をすくい取りやすくする",
+     "en": "Round the compartment's bottom edge (5 mm) so parts are easy to scoop out"
+    },
+    "commands": [
+     "solid.fillet {\"edges\":[[-52.33,-48,2]],\"radius\":5,\"name\":\"Scoop\"}"
+    ],
+    "mesh": "step04",
+    "bodies": 1,
+    "faces": 27,
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 413757.3,
+    "vertices": 536,
+    "triangles": 1068,
+    "check": {
+     "meshVolumeMm3": 413758.11,
+     "volumeGap": 1.96e-06,
+     "triangles": 92898,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "そのマスを 3 列 × 2 段に並べる",
+     "en": "Repeat that compartment in 3 columns × 2 rows"
+    },
+    "commands": [
+     "solid.pattern.rectangular {\"features\":[\"Pocket\",\"Scoop\"],\"dir1\":[1,0,0],\"count1\":\"nx\",\"spacing1\":\"px + wall\",\"dir2\":[0,1,0],\"count2\":\"ny\",\"spacing2\":\"py + wall\",\"name\":\"Grid\"}"
+    ],
+    "mesh": "step05",
+    "bodies": 1,
+    "faces": 112,
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 87179.2,
+    "vertices": 2536,
+    "triangles": 5068,
+    "check": {
+     "meshVolumeMm3": 87189.946,
+     "volumeGap": 0.000123,
+     "triangles": 425870,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "正面にラベル用の浅いくぼみ（60 × 12 mm、深さ 0.6 mm）を付ける",
+     "en": "Add a shallow label recess on the front (60 × 12 mm, 0.6 mm deep)"
+    },
+    "commands": [
+     "sketch.create {\"plane\":\"XZ\",\"offset\":\"-W/2\",\"name\":\"LabelSketch\"}",
+     "sketch.rectangle.rounded {\"p0\":[-30,-9],\"p1\":[30,-21],\"radius\":2}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":0.6,\"operation\":\"cut\",\"name\":\"LabelRecess\"}"
+    ],
+    "mesh": "step06",
+    "bodies": 1,
+    "faces": 121,
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 86749.26,
+    "vertices": 2560,
+    "triangles": 5116,
+    "check": {
+     "meshVolumeMm3": 86760.019,
+     "volumeGap": 0.000124,
+     "triangles": 426142,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "上のふちを 0.8 mm 面取りする",
+     "en": "Chamfer the top outer rim by 0.8 mm"
+    },
+    "commands": [
+     "solid.chamfer {\"edges\":[[0,-50,30]],\"distance\":0.8,\"name\":\"RimChamfer\"}"
+    ],
+    "mesh": "step07",
+    "bodies": 1,
+    "faces": 129,
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 86586.69,
+    "vertices": 2566,
+    "triangles": 5128,
+    "check": {
+     "meshVolumeMm3": 86597.466,
+     "volumeGap": 0.000124,
+     "triangles": 426758,
+     "closed": true
+    }
+   }
+  ],
+  "parameters": [
+   {
+    "name": "nx",
+    "label": {
+     "ja": "列の数",
+     "en": "Columns"
+    },
+    "unit": "",
+    "default": 3,
+    "values": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "name": "ny",
+    "label": {
+     "ja": "段の数",
+     "en": "Rows"
+    },
+    "unit": "",
+    "default": 2,
+    "values": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "values": {
+     "nx": 2,
+     "ny": 1
+    },
+    "mesh": "varnx2ny1",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 68868.51,
+    "massG": 85.4,
+    "bodies": 1,
+    "faces": 61,
+    "vertices": 1212,
+    "triangles": 2420,
+    "check": {
+     "meshVolumeMm3": 68874.193,
+     "volumeGap": 8.26e-05,
+     "triangles": 206606,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "nx": 2,
+     "ny": 2
+    },
+    "mesh": "varnx2ny2",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 79729.5,
+    "massG": 98.86,
+    "bodies": 1,
+    "faces": 95,
+    "vertices": 1926,
+    "triangles": 3848,
+    "check": {
+     "meshVolumeMm3": 79738.367,
+     "volumeGap": 0.000111,
+     "triangles": 326296,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "nx": 2,
+     "ny": 3
+    },
+    "mesh": "varnx2ny3",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 90590.49,
+    "massG": 112.33,
+    "bodies": 1,
+    "faces": 129,
+    "vertices": 2710,
+    "triangles": 5416,
+    "check": {
+     "meshVolumeMm3": 90602.556,
+     "volumeGap": 0.000133,
+     "triangles": 450450,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "nx": 3,
+     "ny": 1
+    },
+    "mesh": "varnx3ny1",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 75566.87,
+    "massG": 93.7,
+    "bodies": 1,
+    "faces": 78,
+    "vertices": 1630,
+    "triangles": 3256,
+    "check": {
+     "meshVolumeMm3": 75574.42,
+     "volumeGap": 9.98e-05,
+     "triangles": 280184,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "nx": 3,
+     "ny": 2
+    },
+    "mesh": "step07",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 86586.69,
+    "massG": 107.37,
+    "bodies": 1,
+    "faces": 129,
+    "vertices": 2566,
+    "triangles": 5128,
+    "check": {
+     "meshVolumeMm3": 86597.466,
+     "volumeGap": 0.000124,
+     "triangles": 426758,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "nx": 3,
+     "ny": 3
+    },
+    "mesh": "varnx3ny3",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 97606.5,
+    "massG": 121.03,
+    "bodies": 1,
+    "faces": 180,
+    "vertices": 3526,
+    "triangles": 7048,
+    "check": {
+     "meshVolumeMm3": 97620.5,
+     "volumeGap": 0.000143,
+     "triangles": 576798,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "nx": 4,
+     "ny": 1
+    },
+    "mesh": "varnx4ny1",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 82265.24,
+    "massG": 102.01,
+    "bodies": 1,
+    "faces": 95,
+    "vertices": 1990,
+    "triangles": 3976,
+    "check": {
+     "meshVolumeMm3": 82274.789,
+     "volumeGap": 0.000116,
+     "triangles": 344482,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "nx": 4,
+     "ny": 2
+    },
+    "mesh": "varnx4ny2",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 93443.88,
+    "massG": 115.87,
+    "bodies": 1,
+    "faces": 163,
+    "vertices": 3126,
+    "triangles": 6248,
+    "check": {
+     "meshVolumeMm3": 93456.845,
+     "volumeGap": 0.000139,
+     "triangles": 520482,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "nx": 4,
+     "ny": 3
+    },
+    "mesh": "varnx4ny3",
+    "sizeMm": [
+     160.0,
+     100.0,
+     30.0
+    ],
+    "volumeMm3": 104622.51,
+    "massG": 129.73,
+    "bodies": 1,
+    "faces": 231,
+    "vertices": 4294,
+    "triangles": 8584,
+    "check": {
+     "meshVolumeMm3": 104638.876,
+     "volumeGap": 0.000156,
+     "triangles": 701236,
+     "closed": true
+    }
+   }
+  ],
+  "downloads": {
+   "step": {
+    "asset": "cadStep",
+    "roundTripVolumeGap": 0.0
+   },
+   "threeMf": {
+    "asset": "cad3mf",
+    "triangles": 64662,
+    "volumeGap": 0.00079
+   }
+  },
+  "frame": {
+   "min": [
+    -80.0,
+    0.0,
+    -50.0
+   ],
+   "max": [
+    80.0,
+    30.0,
+    50.0
+   ]
+  },
+  "view": {
+   "azimuthDeg": 35.0,
+   "elevationDeg": 28.0
+  },
+  "webChordMm": 0.2293
+ }
+}

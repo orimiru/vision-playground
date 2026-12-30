@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'room-3d',
-  order: 14,
+  order: 15,
   category: 'geometry',
   tags: ['3d-reconstruction', 'gaussian-splatting', 'rgb-d', 'multi-view', 'digital-twin'],
   technologies: ['3D Gaussian Splatting', 'gsplat', 'RGB-D', 'Three.js', 'WebGL2'],

@@ -1,0 +1,539 @@
+{
+  "id": "enclosure",
+  "title": {
+    "ja": "基板ケース（ふた付き）",
+    "en": "Electronics enclosure with lid"
+  },
+  "request": {
+    "ja": "センサー基板を入れる小さなケースを作ってください。外寸はおよそ 90 × 60 × 32 mm、角は丸く、壁の厚さは 2.4 mm。四隅に M3 タッピングねじ用のねじ柱、長い側面の両方に放熱スリット、短い側面の片方にケーブルを通す丸穴。皿ねじ穴つきの、はめ込み式のふたも付けてください。長さと高さは後から変えられるようにしてください。",
+    "en": "Make a small case for a sensor board. Outside about 90 × 60 × 32 mm, rounded corners, 2.4 mm walls. Four screw posts for M3 self-tapping screws in the corners, cooling slots on both long sides, and a round opening for a cable on one short side. Add a lid that drops in, with countersunk screw holes. Length and height must stay adjustable."
+  },
+  "material": "ABS Plastic",
+  "parameters": [
+    {
+      "name": "L",
+      "label": {
+        "ja": "長さ",
+        "en": "Length"
+      },
+      "unit": "mm",
+      "default": 90,
+      "values": [
+        70,
+        90,
+        120
+      ]
+    },
+    {
+      "name": "H",
+      "label": {
+        "ja": "高さ",
+        "en": "Height"
+      },
+      "unit": "mm",
+      "default": 32,
+      "values": [
+        24,
+        32,
+        44
+      ]
+    }
+  ],
+  "layoutNote": {
+    "ja": "ふたを 14 mm 浮かせて並べた配置での大きさです。ケース本体の高さは「高さ」の値、ふたを閉めた全高はそれに 2.4 mm を足した値です。",
+    "en": "Size of this layout, with the lid lifted 14 mm above the case. The case itself is as tall as the Height value; closed with the lid it is 2.4 mm taller."
+  },
+  "corrections": [
+    {
+      "ja": "ふたのねじ穴が、下にあるケースのねじ柱まで貫通していた（コマンドは成功したが、ケースの体積が減っていたことで発見）。穴の深さをふたの厚さに制限して修正。",
+      "en": "The lid's screw holes also drilled on through the case posts below (the command succeeded; the drop in the case's volume gave it away). Fixed by limiting the hole depth to the lid thickness."
+    },
+    {
+      "ja": "高さを変えるとスリットの幅が広がって隣とつながった（寸法違いの確認用画像で発見）。スリット幅を寸法として固定して修正。",
+      "en": "Changing the height made the slots grow wide and merge (found in the review renders of the variants). Fixed by making the slot width a driven dimension."
+    }
+  ],
+  "steps": [
+    {
+      "label": {
+        "ja": "外形を描いて、高さ 32 mm まで押し出す",
+        "en": "Draw the outline and pull it up to 32 mm"
+      },
+      "commands": [
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "L",
+            "expression": "90 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "W",
+            "expression": "60 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "H",
+            "expression": "32 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "wall",
+            "expression": "2.4 mm"
+          }
+        },
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XY",
+            "name": "Outline"
+          }
+        },
+        {
+          "command": "sketch.draw.dimensioned",
+          "params": {
+            "command": "sketch.rectangle.center",
+            "params": {
+              "center": [
+                0,
+                0
+              ],
+              "corner": [
+                45,
+                30
+              ]
+            },
+            "dimensions": {
+              "width": "L",
+              "height": "W"
+            }
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "H",
+            "name": "Block",
+            "body_name": "Case"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "縦の角 4 か所を半径 8 mm で丸める",
+        "en": "Round the four upright corners (8 mm radius)"
+      },
+      "commands": [
+        {
+          "command": "solid.fillet",
+          "params": {
+            "edges": [
+              [
+                45,
+                30,
+                16
+              ],
+              [
+                -45,
+                30,
+                16
+              ],
+              [
+                45,
+                -30,
+                16
+              ],
+              [
+                -45,
+                -30,
+                16
+              ]
+            ],
+            "radius": 8,
+            "name": "Corners"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "底のふちを半径 2 mm で丸める",
+        "en": "Round the bottom rim (2 mm radius)"
+      },
+      "commands": [
+        {
+          "command": "solid.fillet",
+          "params": {
+            "edges": [
+              [
+                0,
+                -30,
+                0
+              ]
+            ],
+            "radius": 2,
+            "name": "BottomRim"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "上面を開けて中をくり抜き、壁の厚さ 2.4 mm の箱にする",
+        "en": "Open the top and hollow it out, leaving 2.4 mm walls"
+      },
+      "commands": [
+        {
+          "command": "solid.shell",
+          "params": {
+            "faces": [
+              [
+                0,
+                0,
+                32
+              ]
+            ],
+            "thickness": "wall",
+            "name": "Hollow"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "四隅にねじ柱を立て、下穴をあける",
+        "en": "Add four screw posts in the corners, each with a pilot hole"
+      },
+      "commands": [
+        {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 9,
+            "height": "H - wall - 3 mm",
+            "base": [
+              "L/2 - 6.5 mm",
+              "W/2 - 6.5 mm",
+              "wall"
+            ],
+            "operation": "join",
+            "name": "Post"
+          }
+        },
+        {
+          "command": "solid.hole",
+          "params": {
+            "position": [
+              "L/2 - 6.5 mm",
+              "W/2 - 6.5 mm",
+              "H - 3 mm"
+            ],
+            "diameter": 2.5,
+            "depth": 12,
+            "name": "Pilot"
+          }
+        },
+        {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "features": [
+              "Post",
+              "Pilot"
+            ],
+            "dir1": [
+              -1,
+              0,
+              0
+            ],
+            "count1": 2,
+            "spacing1": "L - 13 mm",
+            "dir2": [
+              0,
+              -1,
+              0
+            ],
+            "count2": 2,
+            "spacing2": "W - 13 mm",
+            "name": "Posts"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "長い側面の両方に放熱スリットを 6 本ずつあける",
+        "en": "Cut six cooling slots through both long sides"
+      },
+      "commands": [
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "n_vent",
+            "expression": "floor((L - 36 mm) / 9 mm)",
+            "unit": ""
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "slot_w",
+            "expression": "3 mm"
+          }
+        },
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XZ",
+            "offset": "-W/2",
+            "name": "VentSketch"
+          }
+        },
+        {
+          "command": "sketch.slot.overall",
+          "params": {
+            "p0": [
+              "-(n_vent - 1) * 4 mm",
+              "-0.38 * H"
+            ],
+            "p1": [
+              "-(n_vent - 1) * 4 mm",
+              "-0.72 * H"
+            ],
+            "width": "slot_w"
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "W",
+            "operation": "cut",
+            "name": "Vent"
+          }
+        },
+        {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "features": [
+              "Vent"
+            ],
+            "dir1": [
+              1,
+              0,
+              0
+            ],
+            "count1": "n_vent",
+            "spacing1": "8 mm",
+            "name": "Vents"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "短い側面にケーブル用の丸穴（直径 10 mm）をあける",
+        "en": "Cut a 10 mm round cable opening in one short side"
+      },
+      "commands": [
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "YZ",
+            "offset": "-L/2",
+            "name": "CableSketch"
+          }
+        },
+        {
+          "command": "sketch.circle.center",
+          "params": {
+            "center": [
+              0,
+              "0.5 * H"
+            ],
+            "diameter": 10
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "wall + 1 mm",
+            "operation": "cut",
+            "name": "CablePort"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "ケースの上に、同じ外形のふた（厚さ 2.4 mm）を作る",
+        "en": "Make a lid with the same outline (2.4 mm thick) above the case"
+      },
+      "commands": [
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "lift",
+            "expression": "14 mm",
+            "comment": "gap between case and lid in this exploded layout"
+          }
+        },
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XY",
+            "offset": "H + lift",
+            "name": "LidSketch"
+          }
+        },
+        {
+          "command": "sketch.rectangle.rounded",
+          "params": {
+            "p0": [
+              "-L/2",
+              "-W/2"
+            ],
+            "p1": [
+              "L/2",
+              "W/2"
+            ],
+            "radius": 8
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "wall",
+            "operation": "new",
+            "name": "LidPlate",
+            "body_name": "Lid"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "ふたの裏に、ケースの内側にはまる高さ 2.5 mm のふちを付ける",
+        "en": "Add a 2.5 mm rim under the lid that drops inside the case (0.2 mm clearance)"
+      },
+      "commands": [
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XY",
+            "offset": "H + lift",
+            "name": "LipSketch"
+          }
+        },
+        {
+          "command": "sketch.rectangle.rounded",
+          "params": {
+            "p0": [
+              "-L/2 + wall + 0.2 mm",
+              "-W/2 + wall + 0.2 mm"
+            ],
+            "p1": [
+              "L/2 - wall - 0.2 mm",
+              "W/2 - wall - 0.2 mm"
+            ],
+            "radius": 5.4
+          }
+        },
+        {
+          "command": "sketch.rectangle.rounded",
+          "params": {
+            "p0": [
+              "-L/2 + wall + 1.4 mm",
+              "-W/2 + wall + 1.4 mm"
+            ],
+            "p1": [
+              "L/2 - wall - 1.4 mm",
+              "W/2 - wall - 1.4 mm"
+            ],
+            "radius": 4.2
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": 2.5,
+            "direction": "negative",
+            "operation": "join",
+            "name": "Lip"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "ねじ柱の真上に、M3 皿ねじ用の穴を 4 つあける",
+        "en": "Drill four countersunk M3 screw holes right above the posts"
+      },
+      "commands": [
+        {
+          "command": "solid.hole",
+          "params": {
+            "position": [
+              "L/2 - 6.5 mm",
+              "W/2 - 6.5 mm",
+              "H + lift + wall"
+            ],
+            "clearance": "M3",
+            "type": "countersink",
+            "cs_diameter": 6.5,
+            "cs_angle": 90,
+            "name": "LidHole",
+            "depth": "wall"
+          }
+        },
+        {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "features": [
+              "LidHole"
+            ],
+            "dir1": [
+              -1,
+              0,
+              0
+            ],
+            "count1": 2,
+            "spacing1": "L - 13 mm",
+            "dir2": [
+              0,
+              -1,
+              0
+            ],
+            "count2": 2,
+            "spacing2": "W - 13 mm",
+            "name": "LidHoles"
+          }
+        }
+      ]
+    }
+  ]
+}

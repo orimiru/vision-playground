@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "demoId": "cad-agent",
+ "samples": [
+  {
+   "id": "enclosure",
+   "title": {
+    "ja": "基板ケース（ふた付き）",
+    "en": "Electronics enclosure with lid"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "hose-adapter",
+   "title": {
+    "ja": "ホース継手（ねじ付き）",
+    "en": "Threaded hose fitting"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "bracket",
+   "title": {
+    "ja": "棚受け金具",
+    "en": "Shelf bracket"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "parts-tray",
+   "title": {
+    "ja": "部品トレー（仕切り付き）",
+    "en": "Parts tray with compartments"
+   },
+   "thumbnail": "thumb.webp"
+  }
+ ]
+}

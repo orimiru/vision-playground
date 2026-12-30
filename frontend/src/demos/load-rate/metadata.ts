@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'load-rate',
-  order: 5,
+  order: 6,
   category: 'geometry',
   tags: ['logistics', 'load-factor', 'fill-rate', 'depth-camera', 'height-map', 'volume'],
   technologies: ['RGB-D', 'Height Map', 'Camera Calibration (PnP)', 'RANSAC', 'SAM 2.1', 'Three.js'],

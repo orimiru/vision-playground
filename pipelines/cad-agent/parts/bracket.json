@@ -1,0 +1,357 @@
+{
+  "id": "bracket",
+  "title": {
+    "ja": "棚受け金具",
+    "en": "Shelf bracket"
+  },
+  "request": {
+    "ja": "壁に取り付ける棚受けの金具を作ってください。板厚 5 mm のアルミ、壁側は高さ 90 mm、棚を載せる腕は 110 mm、幅 40 mm。たわまないように三角の補強リブを入れ、壁側には皿ねじ用の穴を 4 つ、腕には棚板を下から止める長穴を 2 つ。角は手を切らないように丸めてください。腕の長さと幅は後から変えられるようにしてください。",
+    "en": "Make a shelf bracket that screws to a wall. 5 mm aluminium, 90 mm tall on the wall side, a 110 mm arm for the shelf, 40 mm wide. Add a triangular stiffening rib so it does not sag, four countersunk screw holes on the wall side, and two slotted holes in the arm to fix the shelf board from below. Round the corners so nobody cuts a hand. Arm length and width must stay adjustable."
+  },
+  "material": "Aluminum",
+  "parameters": [
+    {
+      "name": "A",
+      "label": {
+        "ja": "腕の長さ",
+        "en": "Arm length"
+      },
+      "unit": "mm",
+      "default": 110,
+      "values": [
+        80,
+        110,
+        150
+      ]
+    },
+    {
+      "name": "Wd",
+      "label": {
+        "ja": "幅",
+        "en": "Width"
+      },
+      "unit": "mm",
+      "default": 40,
+      "values": [
+        30,
+        40,
+        60
+      ]
+    }
+  ],
+  "corrections": [],
+  "steps": [
+    {
+      "label": {
+        "ja": "横から見た L 字の断面を描き、幅 40 mm に押し出す",
+        "en": "Draw the L-shaped side profile and extrude it 40 mm wide"
+      },
+      "commands": [
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "A",
+            "expression": "110 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "Wd",
+            "expression": "40 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "Hv",
+            "expression": "90 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "t",
+            "expression": "5 mm"
+          }
+        },
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "YZ",
+            "name": "Profile"
+          }
+        },
+        {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                "t",
+                0
+              ],
+              [
+                "t",
+                "Hv - t"
+              ],
+              [
+                "A",
+                "Hv - t"
+              ],
+              [
+                "A",
+                "Hv"
+              ],
+              [
+                0,
+                "Hv"
+              ]
+            ],
+            "closed": true
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "Wd",
+            "direction": "symmetric",
+            "name": "Angle",
+            "body_name": "Bracket"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "腕の下に三角の補強リブ（厚さ 5 mm）を入れる",
+        "en": "Add a triangular stiffening rib (5 mm thick) under the arm"
+      },
+      "commands": [
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "YZ",
+            "name": "RibSketch"
+          }
+        },
+        {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                "t",
+                "Hv - t"
+              ],
+              [
+                "t",
+                "Hv - t - 0.6 * Hv"
+              ],
+              [
+                "t + 0.6 * A",
+                "Hv - t"
+              ]
+            ],
+            "closed": true
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "t",
+            "direction": "symmetric",
+            "operation": "join",
+            "name": "Rib"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "壁側に M4 皿ねじ用の穴を 4 つあける",
+        "en": "Drill four countersunk M4 screw holes on the wall side"
+      },
+      "commands": [
+        {
+          "command": "solid.hole",
+          "params": {
+            "position": [
+              "Wd/4",
+              "t",
+              "18 mm"
+            ],
+            "clearance": "M4",
+            "type": "countersink",
+            "cs_diameter": 9,
+            "cs_angle": 90,
+            "name": "WallHole"
+          }
+        },
+        {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "features": [
+              "WallHole"
+            ],
+            "dir1": [
+              -1,
+              0,
+              0
+            ],
+            "count1": 2,
+            "spacing1": "Wd/2",
+            "dir2": [
+              0,
+              0,
+              1
+            ],
+            "count2": 2,
+            "spacing2": "40 mm",
+            "name": "WallHoles"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "腕に、棚板を止める長穴を 2 つあける",
+        "en": "Cut two slotted holes in the arm for fixing the shelf board"
+      },
+      "commands": [
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "slot_w",
+            "expression": "5 mm"
+          }
+        },
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XY",
+            "offset": "Hv",
+            "name": "SlotSketch"
+          }
+        },
+        {
+          "command": "sketch.slot.overall",
+          "params": {
+            "p0": [
+              "Wd/4",
+              "0.45 * A"
+            ],
+            "p1": [
+              "Wd/4",
+              "0.82 * A"
+            ],
+            "width": "slot_w"
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "t",
+            "direction": "negative",
+            "operation": "cut",
+            "name": "ArmSlot"
+          }
+        },
+        {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "features": [
+              "ArmSlot"
+            ],
+            "dir1": [
+              -1,
+              0,
+              0
+            ],
+            "count1": 2,
+            "spacing1": "Wd/2",
+            "name": "ArmSlots"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "腕の先と壁側の下の角を半径 8 mm で丸める",
+        "en": "Round the corners at the arm tip and at the bottom of the wall side (8 mm)"
+      },
+      "commands": [
+        {
+          "command": "solid.fillet",
+          "params": {
+            "edges": [
+              [
+                20,
+                110,
+                87.5
+              ],
+              [
+                -20,
+                110,
+                87.5
+              ],
+              [
+                20,
+                2.5,
+                0
+              ],
+              [
+                -20,
+                2.5,
+                0
+              ]
+            ],
+            "radius": 8,
+            "name": "OuterCorners"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "腕と壁側の付け根の内側を半径 4 mm で丸めて、力が集中しないようにする",
+        "en": "Round the inside corner where arm and wall side meet (4 mm) to spread the load"
+      },
+      "commands": [
+        {
+          "command": "solid.fillet",
+          "params": {
+            "edges": [
+              [
+                11,
+                5,
+                85
+              ],
+              [
+                -11,
+                5,
+                85
+              ]
+            ],
+            "radius": 4,
+            "name": "InnerCorner"
+          }
+        }
+      ]
+    }
+  ]
+}

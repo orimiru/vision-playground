@@ -38,6 +38,7 @@ Every input image, video or dataset behind a published sample. Raw files live in
 | room-3d / desk | TUM RGB-D `freiburg2_desk`, 280 keyframes (colour + depth + poses) | [TUM RGB-D benchmark](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) (Sturm et al., IROS 2012), archive sha256 `1a0756d7…` | TUM Computer Vision Group | CC BY 4.0 | `pipelines/room-3d/fetch_data.py` |
 | room-3d / office | TUM RGB-D `freiburg3_long_office_household`, 280 keyframes | 〃, archive sha256 `c7cd8e1a…` | 〃 | CC BY 4.0 | 〃 |
 | load-rate / truck-mid, cage-full, pallet-low, truck-low | simulated load scenes: cartons of known size, colour + 3 depth cameras with sensor noise, exact ground truth; no third-party asset | self-made (`lr_render.py`, `lr_scenes.py`; fixed seeds) | this project | CC0 1.0 | `pipelines/load-rate/generate_scenes.py`, then `evaluate.py` |
+| cad-agent / enclosure, hose-adapter, bracket, parts-tray | synthetic CAD parts | none — designed for this demo from our own written requests (`pipelines/cad-agent/parts/*.json`); generic shapes, public standards only (G1/4 thread, M3/M4 clearances) | Orimiru | CC0 1.0 (our own designs; meshes, STEP and 3MF files) | `make infer DEMO=cad-agent` (after `pipelines/cad-agent/fetch_solidcraft.py`) |
 
 Rows for the remaining demos are added when their samples land — see `docs/demos/<id>.md`.
 

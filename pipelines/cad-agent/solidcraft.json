@@ -1,0 +1,11 @@
+{
+  "name": "SolidCraft",
+  "version": "0.77.0",
+  "url": "https://github.com/tangency-labs/solidcraft",
+  "license": "MIT OR Apache-2.0 (code); name, logo and icon artwork: SolidCraft Brand Licence (not used here)",
+  "release": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.77.0",
+  "archive": "solidcraft-cli-0.77.0-linux-x86_64.tar.gz",
+  "archiveUrl": "https://github.com/tangency-labs/solidcraft/releases/download/v0.77.0/solidcraft-cli-0.77.0-linux-x86_64.tar.gz",
+  "archiveSha256": "a08192e8cc7cf81939b4c66b193b2ed805a3ddeda1e28fc08987d38a5ba4c0f8",
+  "binary": "solidcraft-cli-0.77.0-linux-x86_64/solidcraft-cli"
+}

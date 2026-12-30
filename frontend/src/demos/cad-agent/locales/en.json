@@ -1,0 +1,120 @@
+{
+  "title": "AI-built CAD Parts",
+  "tagline": "From a written request, an AI agent builds a 3D CAD part whose dimensions you can still change.",
+  "howToUse": [
+    "Pick a part from the samples above. The text shown first is the request that was given to the AI.",
+    "Press “Replay the build” to watch the part come together step by step, exactly as the AI wrote it. Tap any step in the list to jump to that stage.",
+    "Drag the 3D part to rotate it. Use two fingers to zoom and move.",
+    "Switch to “Change dimensions” to see other versions with a different length or count. Volume and weight change with them.",
+    "If you like it, download the real CAD file (STEP) or the 3D-printing file (3MF)."
+  ],
+  "howItWorks": [
+    {
+      "title": "Ask in plain words",
+      "body": "Describe the part you want in ordinary language, such as “outside about 90 × 60 × 32 mm, screw posts in the four corners…”. No drawing is needed."
+    },
+    {
+      "title": "The AI writes the CAD steps",
+      "body": "An AI agent (Claude) reads the request and writes the CAD operations as a list of commands: draw the outline → extrude → round the corners → drill the holes. Dimensions are tied to variables such as “length” and “height” instead of fixed numbers."
+    },
+    {
+      "title": "CAD software computes the shape",
+      "body": "SolidCraft, an open-source CAD program, runs those commands and produces an exact solid (a model that knows every face and edge mathematically). When a step goes wrong the AI finds the cause and fixes it; how often and what is recorded on this page."
+    },
+    {
+      "title": "Change a dimension and rebuild",
+      "body": "Change a variable and the CAD program rebuilds the part from the first step. Nine versions of each part were rebuilt ahead of time and are included here."
+    },
+    {
+      "title": "Check before publishing",
+      "body": "The volume and size the CAD program reports are recomputed by a separate program from the exported triangles, which must also form a closed solid without holes. Anything that does not match is not published."
+    }
+  ],
+  "useCases": [
+    {
+      "industry": "Jigs and fixtures",
+      "body": "Turn a shop-floor request such as “hold this part in this position” into a locating jig or mounting plate design in a short time."
+    },
+    {
+      "industry": "Custom brackets",
+      "body": "Produce brackets that fit the customer's mounting dimensions, including every size variant, by swapping a table of values."
+    },
+    {
+      "industry": "Enclosures and covers",
+      "body": "From the size of a circuit board or sensor, create a case with screw posts, cooling slots and a lid, and prototype it on a 3D printer."
+    },
+    {
+      "industry": "Quoting and enquiries",
+      "body": "Get a rough 3D model with volume and weight from a customer's written request, to answer faster on material cost and feasibility."
+    },
+    {
+      "industry": "Size-variant catalogues",
+      "body": "Generate a whole family of sizes from one design for a 3D catalogue or CAD downloads."
+    }
+  ],
+  "tech": [
+    "CAD: SolidCraft 0.77.0 (open-source parametric 3D CAD, MIT / Apache-2.0). Every action is a JSON command; the command-line build (solidcraft-cli) is used.",
+    "AI: at development time an AI coding agent (Claude, in Claude Code) wrote the command lists from the requests. No AI is called when the page is viewed or when the assets are generated.",
+    "Step replay: the shape at step k is what SolidCraft builds from the first k steps' commands alone (not a thinned-out picture).",
+    "Variants: the saved design rebuilt by SolidCraft at other parameter values (--param). Two variables × three values = nine per part.",
+    "Measured values: volume, size and face count come from SolidCraft's measure. Weight comes from assigning one of SolidCraft's built-in materials (ABS 1.06, brass 8.5, aluminium 2.7, PLA 1.24 g/cm³).",
+    "Independent check: from a triangle mesh exported at a 0.003 mm chord tolerance, volume, bounding box and closedness (0 boundary edges, 0 non-manifold edges, 0 flipped faces) are computed without SolidCraft. Allowed volume difference: 0.05%.",
+    "Downloads: STEP (boundary representation; re-read in SolidCraft and its volume matches) and 3MF (mesh at a 0.02 mm chord tolerance; re-read and confirmed to be a closed solid).",
+    "Display: plain glTF 2.0 (GLB with positions and indices only, chord tolerance 0.12% of the part's diagonal). Loaded with Three.js; smooth shading and outline edges are computed on your device. About 5.5 MB for four parts with every step and version."
+  ],
+  "limits": [
+    "No AI is designing anything here and now. You are replaying steps an AI wrote during development, and looking at versions rebuilt ahead of time. You cannot type your own request on this page.",
+    "Strength, durability and ease of manufacture were not checked, and there is no tolerance or fit analysis. These parts are not ready for production as they are.",
+    "The parts use basic operations only: extrude, revolve, holes, rounding and patterns. Freeform surfaces and complex assemblies are out of scope.",
+    "The AI's steps are not always right the first time. Even among these four parts, two steps ran successfully but produced a wrong shape; the checks and a visual review caught them (see “AI attempt record” for each part). Human review is essential.",
+    "SolidCraft is a young CAD program and its geometry can be wrong. Its developers state that results can be wrong and that a qualified person must check them before anyone relies on them for a design, manufacturing or safety decision.",
+    "Only the nine included versions exist. Values in between, or outside them, are not guaranteed to rebuild."
+  ],
+  "ui": {
+    "requestLabel": "Request given to the AI",
+    "requestUnfold": "Show the whole request",
+    "requestFold": "Fold the request",
+    "recordNote": "An AI agent (Claude) wrote the CAD commands for this request during development. You are replaying the recorded result; no AI is running here.",
+    "viewerLabel": "3D CAD part built from the AI's steps. Drag to rotate",
+    "loading3d": "Loading the 3D part…",
+    "noWebgl": "3D display (WebGL) is not available on this device or browser. Please try another browser.",
+    "contextLost": "The 3D view was interrupted (for example, the device ran low on memory).",
+    "reload3d": "Reload 3D",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "gestureHint": "Drag to rotate · two fingers to zoom and move",
+    "stepChip": "Step {{n}} / {{total}}",
+    "variantChip": "Variant (rebuilt ahead of time)",
+    "play": "▶ Replay the build",
+    "stop": "■ Stop",
+    "autoRotate": "Auto-rotate",
+    "modeLabel": "What to show",
+    "modeSteps": "Build steps",
+    "modeVariants": "Change dimensions",
+    "stepsTitle": "Steps the AI wrote",
+    "prev": "Previous step",
+    "next": "Next step",
+    "commandsTitle": "The actual commands of step {{n}} ({{count}})",
+    "variantsNote": "All {{count}} versions were really rebuilt by {{tool}} from the same steps (precomputed). Nothing is being computed here.",
+    "measureTitle": "Measured for this shape (by {{tool}})",
+    "size": "Size (width × depth × height)",
+    "volume": "Volume",
+    "mass": "Weight ({{material}})",
+    "checkNote": "{{faces}} faces. Weight = volume × density {{density}} g/cm³. Check: the volume a separate program computes from the mesh differs by {{gap}}%, and the shape is a closed solid without holes.",
+    "materials": {
+      "ABS Plastic": "ABS plastic",
+      "Brass": "brass",
+      "Aluminum": "aluminium",
+      "PLA": "PLA plastic"
+    },
+    "authoringTitle": "AI attempt record",
+    "authoringRuns": "The steps for this part were run {{runs}} time(s) while they were being written. The CAD refused none of them.",
+    "authoringRunsRefused": "The steps for this part were run {{runs}} times while they were being written; the CAD refused {{refused}} of them.",
+    "authoringNoFix": "No shape errors had to be corrected.",
+    "downloadsTitle": "The real CAD files",
+    "downloadStep": "STEP (for CAD, {{size}})",
+    "download3mf": "3MF (for 3D printing, {{size}})",
+    "downloadsNote": "Files of the default dimensions. STEP opens and can be edited in most CAD programs. Strength and manufacturability are unverified.",
+    "credit": "CAD: made with {{tool}} {{version}} (open source). This site is not affiliated with, or endorsed by, the makers of {{tool}}."
+  }
+}

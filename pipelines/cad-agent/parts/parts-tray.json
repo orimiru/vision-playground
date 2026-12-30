@@ -1,0 +1,350 @@
+{
+  "id": "parts-tray",
+  "title": {
+    "ja": "部品トレー（仕切り付き）",
+    "en": "Parts tray with compartments"
+  },
+  "request": {
+    "ja": "ねじや小さな部品を種類ごとに分けて置くトレーを作ってください。外寸 160 × 100 × 30 mm、壁と底の厚さは 2 mm。中を 3 列 × 2 段の同じ大きさのマスに仕切り、マスの底の角は部品を指ですくい取りやすいように丸めてください。正面にラベルを貼る浅いくぼみも付けてください。列の数と段の数は後から変えられるようにしてください。",
+    "en": "Make a tray that keeps screws and small parts sorted. Outside 160 × 100 × 30 mm, 2 mm walls and floor. Divide the inside into 3 × 2 equal compartments, and round the bottom corners of each compartment so parts are easy to scoop out with a finger. Add a shallow recess on the front for a label. The number of columns and rows must stay adjustable."
+  },
+  "material": "PLA",
+  "parameters": [
+    {
+      "name": "nx",
+      "label": {
+        "ja": "列の数",
+        "en": "Columns"
+      },
+      "unit": "",
+      "default": 3,
+      "values": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ny",
+      "label": {
+        "ja": "段の数",
+        "en": "Rows"
+      },
+      "unit": "",
+      "default": 2,
+      "values": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "corrections": [],
+  "steps": [
+    {
+      "label": {
+        "ja": "160 × 100 mm の外形を描き、高さ 30 mm まで押し出す",
+        "en": "Draw the 160 × 100 mm outline and pull it up to 30 mm"
+      },
+      "commands": [
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "L",
+            "expression": "160 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "W",
+            "expression": "100 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "H",
+            "expression": "30 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "wall",
+            "expression": "2 mm"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "nx",
+            "expression": "3",
+            "unit": ""
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "ny",
+            "expression": "2",
+            "unit": ""
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "px",
+            "expression": "(L - (nx + 1) * wall) / nx",
+            "comment": "compartment size along the length"
+          }
+        },
+        {
+          "command": "parameters.add",
+          "params": {
+            "name": "py",
+            "expression": "(W - (ny + 1) * wall) / ny",
+            "comment": "compartment size across"
+          }
+        },
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XY",
+            "name": "Outline"
+          }
+        },
+        {
+          "command": "sketch.draw.dimensioned",
+          "params": {
+            "command": "sketch.rectangle.center",
+            "params": {
+              "center": [
+                0,
+                0
+              ],
+              "corner": [
+                80,
+                50
+              ]
+            },
+            "dimensions": {
+              "width": "L",
+              "height": "W"
+            }
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "H",
+            "name": "Block",
+            "body_name": "Tray"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "縦の角 4 か所を半径 6 mm で丸める",
+        "en": "Round the four upright corners (6 mm radius)"
+      },
+      "commands": [
+        {
+          "command": "solid.fillet",
+          "params": {
+            "edges": [
+              [
+                80,
+                50,
+                15
+              ],
+              [
+                -80,
+                50,
+                15
+              ],
+              [
+                80,
+                -50,
+                15
+              ],
+              [
+                -80,
+                -50,
+                15
+              ]
+            ],
+            "radius": 6,
+            "name": "Corners"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "最初のマスを 1 つ掘る（底を 2 mm 残す）",
+        "en": "Cut the first compartment, leaving a 2 mm floor"
+      },
+      "commands": [
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XY",
+            "offset": "H",
+            "name": "PocketSketch"
+          }
+        },
+        {
+          "command": "sketch.rectangle.rounded",
+          "params": {
+            "p0": [
+              "-L/2 + wall",
+              "-W/2 + wall"
+            ],
+            "p1": [
+              "-L/2 + wall + px",
+              "-W/2 + wall + py"
+            ],
+            "radius": 4
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": "H - wall",
+            "direction": "negative",
+            "operation": "cut",
+            "name": "Pocket"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "マスの底の角を半径 5 mm で丸めて、部品をすくい取りやすくする",
+        "en": "Round the compartment's bottom edge (5 mm) so parts are easy to scoop out"
+      },
+      "commands": [
+        {
+          "command": "solid.fillet",
+          "params": {
+            "edges": [
+              [
+                -52.33,
+                -48,
+                2
+              ]
+            ],
+            "radius": 5,
+            "name": "Scoop"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "そのマスを 3 列 × 2 段に並べる",
+        "en": "Repeat that compartment in 3 columns × 2 rows"
+      },
+      "commands": [
+        {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "features": [
+              "Pocket",
+              "Scoop"
+            ],
+            "dir1": [
+              1,
+              0,
+              0
+            ],
+            "count1": "nx",
+            "spacing1": "px + wall",
+            "dir2": [
+              0,
+              1,
+              0
+            ],
+            "count2": "ny",
+            "spacing2": "py + wall",
+            "name": "Grid"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "正面にラベル用の浅いくぼみ（60 × 12 mm、深さ 0.6 mm）を付ける",
+        "en": "Add a shallow label recess on the front (60 × 12 mm, 0.6 mm deep)"
+      },
+      "commands": [
+        {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XZ",
+            "offset": "-W/2",
+            "name": "LabelSketch"
+          }
+        },
+        {
+          "command": "sketch.rectangle.rounded",
+          "params": {
+            "p0": [
+              -30,
+              -9
+            ],
+            "p1": [
+              30,
+              -21
+            ],
+            "radius": 2
+          }
+        },
+        {
+          "command": "sketch.finish",
+          "params": {}
+        },
+        {
+          "command": "solid.extrude",
+          "params": {
+            "distance": 0.6,
+            "operation": "cut",
+            "name": "LabelRecess"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "ja": "上のふちを 0.8 mm 面取りする",
+        "en": "Chamfer the top outer rim by 0.8 mm"
+      },
+      "commands": [
+        {
+          "command": "solid.chamfer",
+          "params": {
+            "edges": [
+              [
+                0,
+                -50,
+                30
+              ]
+            ],
+            "distance": 0.8,
+            "name": "RimChamfer"
+          }
+        }
+      ]
+    }
+  ]
+}

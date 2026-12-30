@@ -32,6 +32,7 @@ Open work only. Completed items move to `CHANGELOG.md`. IDs are stable.
 | P2-07 | Split the 584 kB main bundle and the 601 kB three.js chunk; drop the 9.4 MB "full" pose model if lite is enough | build has no chunk-size warning | — |
 | P2-09 | Let a pipeline override or omit the published `durationSec` (pick-and-place needs two `make infer` passes today) | one pass; `make infer-all` from empty caches succeeds | — |
 | P1-11 | room-3d: a better room (`room` from TUM `freiburg1_room` is in since 2026-12-30 but frays from above; owner's own phone walk-through with poses from pycolmap, or the MIT-licensed Eyeful Tower data if the owner allows the public S3 download); drop or fix the `office` fringe | a whole room, status ready | owner decision / capture |
+| P1-12 | cad-agent: run on a real iPhone (pinch/pan, 3D frame rate); open the STEP/3MF once in a mainstream CAD program and a slicer; owner decisions (naming the AI model, CC0 for the CAD files, the SolidCraft credit) | checked on a device; decisions recorded | owner / device |
 | P2-10 | Robot demos: soft-object scene; more seeds and test scenes for robot-il/robot-rl (intervals overlap today); second task for each; a `robot` category instead of "geometry"; friendlier title for `Robot RL` | numbers and pages updated | — |
 | P2-08 | `make report` should include child-process VRAM for empty-room (stored under `data.diffusionWorker`) | one number per demo | — |
 

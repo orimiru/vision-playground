@@ -25,21 +25,22 @@ Scan with a phone camera to open the site.
 | # | Demo | What it does |
 |---|---|---|
 | 01 | Empty Room AI | Tap furniture in a photo of a lived-in room to remove it and see the room empty. |
-| 02 | Teach a Robot by Showing | Show a robot arm some demonstrations and it learns to sort from camera images alone. See how the success rate changes with the number of demonstrations — replayed from recorded simulations. |
-| 03 | Image to 3D | From a single photo, AI builds a 3D model you can spin with your finger. |
-| 04 | Inspection that learns from good products only | An AI that has only ever seen good products finds scratches, chips and stains it was never shown. |
-| 05 | Load Rate | How full is the truck bed or roll cage? Measured by camera, as a number. |
-| 06 | Product Studio | An everyday snapshot becomes a shop-ready product image — just pick a background. |
-| 07 | Pick and Place | A camera finds objects and measures their size and orientation; a robot arm picks them up and sorts them — replayed from a recorded simulation. |
-| 08 | Robot RL | Watch a robot arm learn to grasp and lift by trial and error alone — no demonstrations — and compare it at each stage of training. |
-| 09 | Paper to Excel | Snap a paper form with your phone. AI reads the table and turns it into a spreadsheet you can edit. |
-| 10 | Measure Anything | Tap two points on a photo and get the real-world length or area. |
-| 11 | Find Anything | Pick a word. The places in the photo that match it light up. |
-| 12 | Spot the Difference | From two photos taken on different days, AI finds what was added, removed or moved. |
-| 13 | Count Anything | Tap one object. Every similar object is found and counted. |
-| 14 | Room 3D (beta) | A few hundred photos taken while walking become a 3D model of the space that you can look around in. |
-| 15 | Motion Coach (beta) | Step in front of the camera: AI reads your movement and measures joint angles and reps on the spot. |
-| 16 | Video to Manual (beta) | AI splits a work video into steps and drafts an illustrated procedure. |
+| 02 | AI-built CAD Parts | From a written request, an AI agent builds a 3D CAD part whose dimensions you can still change. |
+| 03 | Teach a Robot by Showing | Show a robot arm some demonstrations and it learns to sort from camera images alone. See how the success rate changes with the number of demonstrations — replayed from recorded simulations. |
+| 04 | Image to 3D | From a single photo, AI builds a 3D model you can spin with your finger. |
+| 05 | Inspection that learns from good products only | An AI that has only ever seen good products finds scratches, chips and stains it was never shown. |
+| 06 | Load Rate | How full is the truck bed or roll cage? Measured by camera, as a number. |
+| 07 | Product Studio | An everyday snapshot becomes a shop-ready product image — just pick a background. |
+| 08 | Pick and Place | A camera finds objects and measures their size and orientation; a robot arm picks them up and sorts them — replayed from a recorded simulation. |
+| 09 | Robot RL | Watch a robot arm learn to grasp and lift by trial and error alone — no demonstrations — and compare it at each stage of training. |
+| 10 | Paper to Excel | Snap a paper form with your phone. AI reads the table and turns it into a spreadsheet you can edit. |
+| 11 | Measure Anything | Tap two points on a photo and get the real-world length or area. |
+| 12 | Find Anything | Pick a word. The places in the photo that match it light up. |
+| 13 | Spot the Difference | From two photos taken on different days, AI finds what was added, removed or moved. |
+| 14 | Count Anything | Tap one object. Every similar object is found and counted. |
+| 15 | Room 3D (beta) | A few hundred photos taken while walking become a 3D model of the space that you can look around in. |
+| 16 | Motion Coach (beta) | Step in front of the camera: AI reads your movement and measures joint angles and reps on the spot. |
+| 17 | Video to Manual (beta) | AI splits a work video into steps and drafts an illustrated procedure. |
 
 Every demo states how its results are produced: **Precomputed AI Results**,
 **Interactive Analysis** (computed live in your browser from stored results) or

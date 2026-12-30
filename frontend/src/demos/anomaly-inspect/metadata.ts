@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'anomaly-inspect',
-  order: 4,
+  order: 5,
   category: 'detection',
   tags: ['inspection', 'anomaly-detection', 'quality'],
   technologies: ['DINOv2', 'Patch memory bank', 'Nearest neighbour', 'Canvas'],

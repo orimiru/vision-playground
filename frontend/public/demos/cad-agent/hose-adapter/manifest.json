@@ -1,0 +1,668 @@
+{
+ "schemaVersion": 1,
+ "demoId": "cad-agent",
+ "sampleId": "hose-adapter",
+ "title": {
+  "ja": "ホース継手（ねじ付き）",
+  "en": "Threaded hose fitting"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "synthetic",
+  "description": "Part modelled for this demo from a written request: commands written by an AI coding agent (Claude) at development time, executed by SolidCraft. No scan, photo or third-party model is involved.",
+  "author": "Orimiru",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "models": [
+  {
+   "name": "Claude (in Claude Code)",
+   "role": "wrote the modelling commands from the written request, at development time; no script calls it",
+   "revision": "claude-fable-5-2",
+   "license": "commercial AI service; its output here is the command lists in pipelines/cad-agent/parts/",
+   "url": "https://claude.com/claude-code"
+  },
+  {
+   "name": "SolidCraft",
+   "role": "parametric CAD kernel that executes the commands, rebuilds the variants, measures and exports",
+   "revision": "0.77.0 (archive sha256 a08192e8cc7cf81939b4c66b193b2ed805a3ddeda1e28fc08987d38a5ba4c0f8)",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/tangency-labs/solidcraft"
+  }
+ ],
+ "generation": {
+  "pipeline": "cad-agent",
+  "pipelineVersion": "1",
+  "generatedAt": "2026-12-30T10:51:35+00:00",
+  "configHash": "6b081ec4380084cc",
+  "dataKind": "model-output",
+  "device": "cpu",
+  "durationSec": 28.01
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 320,
+  "imageHeight": 320,
+  "notes": {
+   "units": "Millimetres everywhere. Volumes mm³, mass g.",
+   "axes": "GLB files: right-handed, y up (CAD z → y, CAD y → −z). STEP and 3MF files: the CAD frame, z up.",
+   "glb": "One mesh per file: float32 POSITION and uint16/uint32 indices only (no normals, materials or extensions). The viewer computes creased normals and feature edges.",
+   "frame": "data.frame is the bounding box (GLB frame) of every step and variant of this part together, so the camera can stay still while they are switched.",
+   "view": "data.view: orbit position of the default camera in the CAD frame; azimuth 0 = looking from −y, positive towards +x; elevation positive = above.",
+   "steps": "Step k is the design rebuilt by SolidCraft from the commands of steps 1…k only. commands are the exact commands, as text.",
+   "variants": "Every variant is the saved design rebuilt by SolidCraft at other parameter values (run --in design.sc --param …). The default variant shares the last step's mesh.",
+   "measure": "volumeMm3, massG, faces and sizeMm come from SolidCraft's measure. massG = volume × the density of the built-in material named in data.material (assigned by the pipeline with material.assign).",
+   "check": "check.* is computed from an exported triangle mesh (chord 0.003 mm) without SolidCraft: closed = no boundary, non-manifold or flipped edges; volumeGap = |kernel − mesh| / larger. A build that fails the check is not published.",
+   "authoring": "authoring.runs counts every run of this part's command script while it was being written (authoring/attempts.jsonl); refused = runs the CAD rejected. corrections lists what had to be fixed, including results that ran but were wrong."
+  }
+ },
+ "assets": {
+  "step01": {
+   "path": "step-01.glb",
+   "kind": "model3d",
+   "description": "step 1: y-up, millimetres, positions + indices only",
+   "bytes": 900
+  },
+  "step02": {
+   "path": "step-02.glb",
+   "kind": "model3d",
+   "description": "step 2: y-up, millimetres, positions + indices only",
+   "bytes": 7436
+  },
+  "step03": {
+   "path": "step-03.glb",
+   "kind": "model3d",
+   "description": "step 3: y-up, millimetres, positions + indices only",
+   "bytes": 17904
+  },
+  "step04": {
+   "path": "step-04.glb",
+   "kind": "model3d",
+   "description": "step 4: y-up, millimetres, positions + indices only",
+   "bytes": 23932
+  },
+  "step05": {
+   "path": "step-05.glb",
+   "kind": "model3d",
+   "description": "step 5: y-up, millimetres, positions + indices only",
+   "bytes": 41764
+  },
+  "step06": {
+   "path": "step-06.glb",
+   "kind": "model3d",
+   "description": "step 6: y-up, millimetres, positions + indices only",
+   "bytes": 70780
+  },
+  "step07": {
+   "path": "step-07.glb",
+   "kind": "model3d",
+   "description": "step 7: y-up, millimetres, positions + indices only",
+   "bytes": 66052
+  },
+  "vard8nbarb2": {
+   "path": "var-d8-nbarb2.glb",
+   "kind": "model3d",
+   "description": "variant d8-nbarb2: y-up, millimetres, positions + indices only",
+   "bytes": 57160
+  },
+  "vard8nbarb3": {
+   "path": "var-d8-nbarb3.glb",
+   "kind": "model3d",
+   "description": "variant d8-nbarb3: y-up, millimetres, positions + indices only",
+   "bytes": 60592
+  },
+  "vard8nbarb4": {
+   "path": "var-d8-nbarb4.glb",
+   "kind": "model3d",
+   "description": "variant d8-nbarb4: y-up, millimetres, positions + indices only",
+   "bytes": 69424
+  },
+  "vard10nbarb2": {
+   "path": "var-d10-nbarb2.glb",
+   "kind": "model3d",
+   "description": "variant d10-nbarb2: y-up, millimetres, positions + indices only",
+   "bytes": 58580
+  },
+  "vard10nbarb4": {
+   "path": "var-d10-nbarb4.glb",
+   "kind": "model3d",
+   "description": "variant d10-nbarb4: y-up, millimetres, positions + indices only",
+   "bytes": 70436
+  },
+  "vard12nbarb2": {
+   "path": "var-d12-nbarb2.glb",
+   "kind": "model3d",
+   "description": "variant d12-nbarb2: y-up, millimetres, positions + indices only",
+   "bytes": 58436
+  },
+  "vard12nbarb3": {
+   "path": "var-d12-nbarb3.glb",
+   "kind": "model3d",
+   "description": "variant d12-nbarb3: y-up, millimetres, positions + indices only",
+   "bytes": 66236
+  },
+  "vard12nbarb4": {
+   "path": "var-d12-nbarb4.glb",
+   "kind": "model3d",
+   "description": "variant d12-nbarb4: y-up, millimetres, positions + indices only",
+   "bytes": 75212
+  },
+  "cadStep": {
+   "path": "hose-adapter.step",
+   "kind": "binary",
+   "description": "STEP B-rep of the default design, millimetres, z up",
+   "bytes": 416498
+  },
+  "cad3mf": {
+   "path": "hose-adapter.3mf",
+   "kind": "binary",
+   "description": "3MF mesh of the default design for 3D printing (chord 0.02 mm), millimetres, z up",
+   "bytes": 227316
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 5836
+  }
+ },
+ "license": {
+  "assets": "CC0 1.0 (the part designs, meshes and CAD files were made for this demo and are dedicated to the public domain)",
+  "notes": "Designs and files made for this demo: CC0 1.0. Built with SolidCraft (MIT OR Apache-2.0); its name is used only to say so, its logo, icons and user interface do not appear. SolidCraft's disclaimer applies: geometry can be wrong and must be checked by a qualified person before anyone relies on it."
+ },
+ "data": {
+  "version": 1,
+  "request": {
+   "ja": "ホースを機械につなぐ継手を作ってください。片側は G1/4 の管用ねじ（長さ 10 mm）、真ん中にスパナをかける対辺 17 mm の六角、反対側は内径 10 mm のホースを差し込む「たけのこ」形状で、抜け止めの段を 3 つ。中心には水や空気が通る穴を貫通させてください。ホースの径と段の数は後から変えられるようにしてください。",
+   "en": "Make a fitting that connects a hose to a machine. One side has a G1/4 pipe thread (10 mm long), the middle is a 17 mm hexagon for a spanner, and the other side is a barbed stem for a hose with a 10 mm inner diameter, with three barbs so the hose does not slip off. Drill a hole right through the centre for water or air. Hose diameter and number of barbs must stay adjustable."
+  },
+  "authoring": {
+   "agent": "Claude (in Claude Code)",
+   "when": "development",
+   "runs": 2,
+   "refused": 1,
+   "corrections": [
+    {
+     "ja": "先端の面取りが CAD に拒否された。原因は抜け止めの断面の角が軸の先からはみ出していたこと。断面を描き直して修正。",
+     "en": "The CAD refused the tip chamfer. The cause was a corner of the barb profile poking out of the stem's end; the profile was redrawn."
+    }
+   ]
+  },
+  "tool": {
+   "name": "SolidCraft",
+   "version": "0.77.0"
+  },
+  "material": {
+   "name": "Brass",
+   "densityGPerCm3": 8.5
+  },
+  "steps": [
+   {
+    "label": {
+     "ja": "対辺 17 mm の六角形を描き、6 mm 押し出す",
+     "en": "Draw a 17 mm hexagon and extrude it 6 mm"
+    },
+    "commands": [
+     "parameters.add {\"name\":\"d\",\"expression\":\"10 mm\"}",
+     "parameters.add {\"name\":\"n_barb\",\"expression\":\"3\",\"unit\":\"\"}",
+     "sketch.create {\"plane\":\"XY\",\"name\":\"HexSketch\"}",
+     "sketch.polygon.circumscribed {\"center\":[0,0],\"diameter\":17,\"sides\":6}",
+     "sketch.finish {}",
+     "solid.extrude {\"distance\":6,\"name\":\"Hex\",\"body_name\":\"Fitting\"}"
+    ],
+    "mesh": "step01",
+    "bodies": 1,
+    "faces": 8,
+    "sizeMm": [
+     19.63,
+     17.0,
+     6.0
+    ],
+    "volumeMm3": 1501.69,
+    "vertices": 12,
+    "triangles": 20,
+    "check": {
+     "meshVolumeMm3": 1501.688,
+     "volumeGap": 1.85e-08,
+     "triangles": 20,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "六角の下に、ねじを切るための円柱（長さ 10 mm）を足す",
+     "en": "Add a 10 mm long cylinder below the hexagon for the thread"
+    },
+    "commands": [
+     "solid.cylinder {\"diameter\":13.157,\"height\":10,\"base\":[0,0,-10],\"operation\":\"join\",\"name\":\"ThreadStub\"}"
+    ],
+    "mesh": "step02",
+    "bodies": 1,
+    "faces": 10,
+    "sizeMm": [
+     19.63,
+     17.0,
+     16.0
+    ],
+    "volumeMm3": 2861.26,
+    "vertices": 284,
+    "triangles": 564,
+    "check": {
+     "meshVolumeMm3": 2860.953,
+     "volumeGap": 0.000109,
+     "triangles": 9548,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "六角の上に、ホースを差し込む軸を足す",
+     "en": "Add the stem the hose slides onto, above the hexagon"
+    },
+    "commands": [
+     "solid.cylinder {\"diameter\":\"d\",\"height\":\"n_barb * 5 mm + 4 mm\",\"base\":[0,0,6],\"operation\":\"join\",\"name\":\"Stem\"}"
+    ],
+    "mesh": "step03",
+    "bodies": 1,
+    "faces": 12,
+    "sizeMm": [
+     19.63,
+     17.0,
+     35.0
+    ],
+    "volumeMm3": 4353.52,
+    "vertices": 720,
+    "triangles": 1436,
+    "check": {
+     "meshVolumeMm3": 4352.429,
+     "volumeGap": 0.000251,
+     "triangles": 32376,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "軸に抜け止めの段を 1 つ作り、等間隔に 3 つ並べる",
+     "en": "Make one barb on the stem and repeat it three times"
+    },
+    "commands": [
+     "sketch.create {\"plane\":\"XZ\",\"name\":\"BarbSketch\"}",
+     "sketch.line {\"points\":[[\"d/2 - 1 mm\",\"-8\"],[\"d/2 + 1.1 mm\",\"-8\"],[\"d/2\",\"-12\"],[\"d/2 - 1 mm\",\"-12\"]],\"closed\":true}",
+     "sketch.finish {}",
+     "solid.revolve {\"axis\":\"Z\",\"operation\":\"join\",\"name\":\"Barb\"}",
+     "solid.pattern.rectangular {\"features\":[\"Barb\"],\"dir1\":[0,0,1],\"count1\":\"n_barb\",\"spacing1\":\"5 mm\",\"name\":\"Barbs\"}"
+    ],
+    "mesh": "step04",
+    "bodies": 1,
+    "faces": 21,
+    "sizeMm": [
+     19.63,
+     17.0,
+     35.0
+    ],
+    "volumeMm3": 4576.07,
+    "vertices": 971,
+    "triangles": 1938,
+    "check": {
+     "meshVolumeMm3": 4574.995,
+     "volumeGap": 0.000235,
+     "triangles": 26304,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "中心に、流体が通る穴を貫通させる",
+     "en": "Drill the flow hole right through the centre"
+    },
+    "commands": [
+     "solid.hole {\"position\":[0,0,\"n_barb * 5 mm + 10 mm\"],\"diameter\":\"d - 4 mm\",\"name\":\"Bore\"}"
+    ],
+    "mesh": "step05",
+    "bodies": 1,
+    "faces": 22,
+    "sizeMm": [
+     19.63,
+     17.0,
+     35.0
+    ],
+    "volumeMm3": 3586.47,
+    "vertices": 1713,
+    "triangles": 3426,
+    "check": {
+     "meshVolumeMm3": 3586.03,
+     "volumeGap": 0.000123,
+     "triangles": 62768,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "下の円柱に G1/4 の管用ねじを実際の形で切る",
+     "en": "Cut a real G1/4 pipe thread into the lower cylinder"
+    },
+    "commands": [
+     "solid.thread {\"face\":[6.5785,0,-5],\"designation\":\"G 1/4\",\"modeled\":true,\"tip\":\"start\",\"name\":\"Thread\"}"
+    ],
+    "mesh": "step06",
+    "bodies": 1,
+    "faces": 26,
+    "sizeMm": [
+     19.63,
+     17.0,
+     35.0
+    ],
+    "volumeMm3": 3410.86,
+    "vertices": 2922,
+    "triangles": 5844,
+    "check": {
+     "meshVolumeMm3": 3410.518,
+     "volumeGap": 0.000101,
+     "triangles": 76486,
+     "closed": true
+    }
+   },
+   {
+    "label": {
+     "ja": "ホースを差し込みやすいように、軸の先を面取りする",
+     "en": "Chamfer the stem tip so the hose slides on easily"
+    },
+    "commands": [
+     "solid.chamfer {\"edges\":[[5,0,25]],\"distance\":1,\"name\":\"TipChamfer\"}"
+    ],
+    "mesh": "step07",
+    "bodies": 1,
+    "faces": 27,
+    "sizeMm": [
+     19.63,
+     17.0,
+     35.0
+    ],
+    "volumeMm3": 3396.2,
+    "vertices": 2725,
+    "triangles": 5450,
+    "check": {
+     "meshVolumeMm3": 3396.152,
+     "volumeGap": 1.4e-05,
+     "triangles": 65080,
+     "closed": true
+    }
+   }
+  ],
+  "parameters": [
+   {
+    "name": "d",
+    "label": {
+     "ja": "ホースの内径",
+     "en": "Hose inner diameter"
+    },
+    "unit": "mm",
+    "default": 10,
+    "values": [
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "name": "n_barb",
+    "label": {
+     "ja": "抜け止めの段数",
+     "en": "Number of barbs"
+    },
+    "unit": "",
+    "default": 3,
+    "values": [
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "values": {
+     "d": 8,
+     "n_barb": 2
+    },
+    "mesh": "vard8nbarb2",
+    "sizeMm": [
+     19.63,
+     17.0,
+     30.0
+    ],
+    "volumeMm3": 3121.58,
+    "massG": 26.53,
+    "bodies": 1,
+    "faces": 24,
+    "vertices": 2354,
+    "triangles": 4708,
+    "check": {
+     "meshVolumeMm3": 3121.401,
+     "volumeGap": 5.82e-05,
+     "triangles": 56790,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "d": 8,
+     "n_barb": 3
+    },
+    "mesh": "vard8nbarb3",
+    "sizeMm": [
+     19.63,
+     17.0,
+     35.0
+    ],
+    "volumeMm3": 3370.44,
+    "massG": 28.65,
+    "bodies": 1,
+    "faces": 27,
+    "vertices": 2497,
+    "triangles": 4994,
+    "check": {
+     "meshVolumeMm3": 3370.078,
+     "volumeGap": 0.000107,
+     "triangles": 79396,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "d": 8,
+     "n_barb": 4
+    },
+    "mesh": "vard8nbarb4",
+    "sizeMm": [
+     19.63,
+     17.0,
+     40.0
+    ],
+    "volumeMm3": 3619.29,
+    "massG": 30.76,
+    "bodies": 1,
+    "faces": 30,
+    "vertices": 2865,
+    "triangles": 5730,
+    "check": {
+     "meshVolumeMm3": 3618.888,
+     "volumeGap": 0.000113,
+     "triangles": 83158,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "d": 10,
+     "n_barb": 2
+    },
+    "mesh": "vard10nbarb2",
+    "sizeMm": [
+     19.63,
+     17.0,
+     30.0
+    ],
+    "volumeMm3": 3070.69,
+    "massG": 26.1,
+    "bodies": 1,
+    "faces": 24,
+    "vertices": 2413,
+    "triangles": 4826,
+    "check": {
+     "meshVolumeMm3": 3070.467,
+     "volumeGap": 7.23e-05,
+     "triangles": 60540,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "d": 10,
+     "n_barb": 3
+    },
+    "mesh": "step07",
+    "sizeMm": [
+     19.63,
+     17.0,
+     35.0
+    ],
+    "volumeMm3": 3396.2,
+    "massG": 28.87,
+    "bodies": 1,
+    "faces": 27,
+    "vertices": 2725,
+    "triangles": 5450,
+    "check": {
+     "meshVolumeMm3": 3396.152,
+     "volumeGap": 1.4e-05,
+     "triangles": 65080,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "d": 10,
+     "n_barb": 4
+    },
+    "mesh": "vard10nbarb4",
+    "sizeMm": [
+     19.63,
+     17.0,
+     40.0
+    ],
+    "volumeMm3": 3721.71,
+    "massG": 31.63,
+    "bodies": 1,
+    "faces": 30,
+    "vertices": 2907,
+    "triangles": 5814,
+    "check": {
+     "meshVolumeMm3": 3721.498,
+     "volumeGap": 5.71e-05,
+     "triangles": 88032,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "d": 12,
+     "n_barb": 2
+    },
+    "mesh": "vard12nbarb2",
+    "sizeMm": [
+     19.63,
+     17.0,
+     30.0
+    ],
+    "volumeMm3": 2919.26,
+    "massG": 24.81,
+    "bodies": 1,
+    "faces": 24,
+    "vertices": 2407,
+    "triangles": 4814,
+    "check": {
+     "meshVolumeMm3": 2919.001,
+     "volumeGap": 9.01e-05,
+     "triangles": 65002,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "d": 12,
+     "n_barb": 3
+    },
+    "mesh": "vard12nbarb3",
+    "sizeMm": [
+     19.63,
+     17.0,
+     35.0
+    ],
+    "volumeMm3": 3321.43,
+    "massG": 28.23,
+    "bodies": 1,
+    "faces": 27,
+    "vertices": 2732,
+    "triangles": 5464,
+    "check": {
+     "meshVolumeMm3": 3321.309,
+     "volumeGap": 3.64e-05,
+     "triangles": 67714,
+     "closed": true
+    }
+   },
+   {
+    "values": {
+     "d": 12,
+     "n_barb": 4
+    },
+    "mesh": "vard12nbarb4",
+    "sizeMm": [
+     19.63,
+     17.0,
+     40.0
+    ],
+    "volumeMm3": 3723.6,
+    "massG": 31.65,
+    "bodies": 1,
+    "faces": 30,
+    "vertices": 3106,
+    "triangles": 6212,
+    "check": {
+     "meshVolumeMm3": 3723.62,
+     "volumeGap": 6.53e-06,
+     "triangles": 73504,
+     "closed": true
+    }
+   }
+  ],
+  "downloads": {
+   "step": {
+    "asset": "cadStep",
+    "roundTripVolumeGap": 4e-16
+   },
+   "threeMf": {
+    "asset": "cad3mf",
+    "triangles": 13608,
+    "volumeGap": 4e-05
+   }
+  },
+  "frame": {
+   "min": [
+    -9.815,
+    -10.0,
+    -8.5
+   ],
+   "max": [
+    9.815,
+    30.0,
+    8.5
+   ]
+  },
+  "view": {
+   "azimuthDeg": 35.0,
+   "elevationDeg": 28.0
+  },
+  "webChordMm": 0.0523
+ }
+}

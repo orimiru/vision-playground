@@ -6,6 +6,7 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ### 2026-12-29 — First impressions, on `dev`
 
+- `cad-agent`: new demo "AI-built CAD Parts" — four parts modelled from written requests by an AI agent issuing SolidCraft commands at development time; step replay, 9 precomputed parametric variants each with measured size/volume/weight, STEP + 3MF downloads, independent geometry check on every build (5.5 MB). Shown second in the list.
 - `load-rate`: fill rate of a truck bed, roll cage or pallet from simulated depth cameras, with estimate vs known truth (error within 2 points on the published scenes), a height map and a 3D view.
 - Final display order for sixteen demos; README demo tables regenerated.
 - `room-3d`: a whole office room (`room`, TUM `freiburg1_room`) added as the first sample; a person visible in the recording is removed from the data and the model.

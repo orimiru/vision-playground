@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'video-manual',
-  order: 16,
+  order: 17,
   category: 'video',
   tags: ['video', 'manual', 'procedure', 'vision-language'],
   technologies: ['DINOv2', 'Change-point detection', 'Qwen3-VL', 'HTML5 Video', 'SVG'],

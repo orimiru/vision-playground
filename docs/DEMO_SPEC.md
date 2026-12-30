@@ -27,6 +27,7 @@ The ten demos, their ids and priorities:
 | 08 | `product-studio` | Product Studio | P2 | precomputed + interactive |
 | 09 | `motion-coach` | Motion Coach | P1 | on-device |
 | 10 | `image-to-3d` | Image to 3D | P2 | precomputed + interactive |
+| — | `cad-agent` | AI-built CAD Parts | P2 | precomputed + interactive |
 
 Per-demo design notes, measured numbers and known limits: `docs/demos/<id>.md`.
 Definition of Done: the checklist at the end of `ADDING_A_DEMO.md`.

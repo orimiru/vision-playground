@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'image-to-3d',
-  order: 3,
+  order: 4,
   category: 'generative',
   tags: ['3d-generation', 'mesh', 'single-image', 'glb'],
   technologies: ['TRELLIS', 'DINOv2', 'BiRefNet', 'FlexiCubes', 'Quadric Decimation', 'glTF', 'Three.js'],

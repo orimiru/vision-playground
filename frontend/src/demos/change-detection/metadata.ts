@@ -2,7 +2,7 @@ import type { DemoMetadata } from '@/types/demo'
 
 const metadata: DemoMetadata = {
   id: 'change-detection',
-  order: 12,
+  order: 13,
   category: 'detection',
   tags: ['change detection', 'registration', 'inspection'],
   technologies: ['SIFT', 'RANSAC Homography', 'Photometric Normalization', 'DINOv2', 'Connected Components', 'Canvas'],

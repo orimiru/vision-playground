@@ -219,6 +219,8 @@ test('controls are finger-sized and nothing covers the 3D view', async ({ page }
 })
 
 test('a failed recording download shows the error state with retry', async ({ page }) => {
+  // Software-rendered WebKit can need most of the default 30 s here when the whole suite runs at once.
+  test.setTimeout(90_000)
   let fail = true
   await page.route('**/robot-il/sort-cubes/recordings.i16', (route) => (fail ? route.abort() : route.continue()))
   await page.goto(DEMO)
