@@ -19,9 +19,9 @@ frontend/playwright-report/
 data/raw/
 data/intermediate/
 data/generated/
-models/
-outputs/
-logs/
+/models/
+/outputs/
+/logs/
 
 # secrets & local config
 .env
