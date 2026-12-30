@@ -64,10 +64,15 @@ test('unknown URLs and unknown demos show the not-found page', async ({ page }) 
   await expect(page.getByRole('heading', { level: 1, name: 'Orimiru' })).toBeVisible()
 })
 
-test('no contact address is invented while none is configured', async ({ page }) => {
+test('contact and About point to the developer, and never name an employer', async ({ page }) => {
   await page.goto('./contact')
-  await expect(page.getByTestId('no-contact')).toBeVisible()
-  expect(await page.locator('a[href^="mailto:"]').count()).toBe(0)
+  await expect(page.getByTestId('no-contact')).toHaveCount(0)
+  await expect(page.locator('a[href^="mailto:kento.kawai.work@gmail.com"]').first()).toBeVisible()
+  await expect(page.locator('a[href="https://kenty-k.github.io/"]')).toBeVisible()
+  await page.goto('./about')
+  await expect(page.getByTestId('developer')).toContainText('Kento Kawai')
+  await expect(page.getByTestId('developer').getByRole('link')).toHaveAttribute('href', 'https://kenty-k.github.io/')
+  expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/toyota|トヨタ/i)
 })
 
 test('the page makes no third-party requests', async ({ page }) => {
