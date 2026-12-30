@@ -5,31 +5,55 @@
     "Pick a sample product. “Original” shows the photo exactly as it was taken.",
     "Tap a background to switch. You can also choose any colour.",
     "Drag the product into place, then tune its size, tilt and shadow with the sliders (pinch with two fingers to resize).",
-    "Choose the aspect ratio your listing needs and save the image with “Save PNG”."
+    "Choose the aspect ratio your listing needs and save the image with “Save PNG”.",
+    "Optional: open “Try it with your own photo”, load the small AI model and pick or take a photo. It is cut out inside your browser and can then be composed like the samples."
   ],
   "howItWorks": [
-    { "title": "Cut out the product", "body": "An AI model (BiRefNet) finds the product in the photo and builds a transparency map — how much of each pixel is product — down to the gap inside a handle or the outline of a shoelace. This part is computed ahead of time." },
-    { "title": "Repair the edge colour", "body": "Pixels on the cut edge still carry a little of the old background. For those edge pixels only, the product's own colour is re-estimated so the old background does not bleed onto the new one. The product's colours and lettering are otherwise left untouched." },
-    { "title": "Compose background and shadow", "body": "Background, shadow and placement are drawn live on your device. The shadow is the product's silhouette laid on the floor and blurred; its strength, direction and softness are yours to change." }
+    {
+      "title": "Cut out the product",
+      "body": "An AI model (BiRefNet) finds the product in the photo and builds a transparency map — how much of each pixel is product — down to the gap inside a handle or the outline of a shoelace. This part is computed ahead of time."
+    },
+    {
+      "title": "Repair the edge colour",
+      "body": "Pixels on the cut edge still carry a little of the old background. For those edge pixels only, the product's own colour is re-estimated so the old background does not bleed onto the new one. The product's colours and lettering are otherwise left untouched."
+    },
+    {
+      "title": "Compose background and shadow",
+      "body": "Background, shadow and placement are drawn live on your device. The shadow is the product's silhouette laid on the floor and blurred; its strength, direction and softness are yours to change."
+    }
   ],
   "useCases": [
-    { "industry": "Online shops", "body": "Turn phone photos into consistent listing images on white or branded backgrounds, without a studio or an agency." },
-    { "industry": "Flea-market apps", "body": "Remove the lived-in room behind the item so the product is the hero of the photo." },
-    { "industry": "Social media & ads", "body": "Produce square, portrait and landscape versions for each channel from one product photo." },
-    { "industry": "Retail & catalogues", "body": "Prepare large numbers of product images with matching backgrounds for shelf labels, flyers and product records." }
+    {
+      "industry": "Online shops",
+      "body": "Turn phone photos into consistent listing images on white or branded backgrounds, without a studio or an agency."
+    },
+    {
+      "industry": "Flea-market apps",
+      "body": "Remove the lived-in room behind the item so the product is the hero of the photo."
+    },
+    {
+      "industry": "Social media & ads",
+      "body": "Produce square, portrait and landscape versions for each channel from one product photo."
+    },
+    {
+      "industry": "Retail & catalogues",
+      "body": "Prepare large numbers of product images with matching backgrounds for shelf labels, flyers and product records."
+    }
   ],
   "tech": [
     "Cut-out: BiRefNet_HR (MIT licence) at 2048 px produces the alpha matte. It was chosen after comparing BiRefNet, BiRefNet_HR-matting and a ViTMatte refinement on the same photos.",
     "Edges: the matte boundary is pulled in by about one pixel, and only semi-transparent edge pixels get a re-estimated foreground colour (Blur Fusion). Opaque pixels are the photo's own pixels.",
     "Delivery: the cut-out is a WebP with transparency (about 40–220 KB each), roughly 7–13× smaller than PNG.",
     "Compositing: Canvas 2D. Every background is drawn procedurally — no stock photos. The shadow is a down-scaled silhouette blurred in JavaScript and scaled back up (no CSS filters, which Safari's canvas lacks).",
-    "Export: the scene is redrawn at 1600 px on the long side and saved as PNG or WebP. Browsers that cannot encode WebP are offered PNG only."
+    "Export: the scene is redrawn at 1600 px on the long side and saved as PNG or WebP. Browsers that cannot encode WebP are offered PNG only.",
+    "Your own photo (On-device AI): U²-Netp (4.6 MB, Apache-2.0) runs in your browser on ONNX Runtime Web (WebAssembly, one thread, in a Web Worker). The photo is reduced to at most 1024 px, the model sees it at 320 × 320, and the same clean-up as for the samples (edge choke, island removal, edge colour repair) is applied in JavaScript. Runtime and model (about 19 MB) are downloaded only after you tap the button and are then kept on the device."
   ],
   "limits": [
     "The product itself is never repainted. Only cut-out, edge colour repair, move, scale and rotate are applied — scratches, stains, reflections and the lighting of the original photo stay as they are.",
     "The shadow is a simple one built from the silhouette, not a simulation of real light. It can look wrong after large rotations or for products shot from steeply above.",
     "Transparent products such as glass, steam, and fine hair or fur may not cut out cleanly.",
-    "The images are fixed samples. Your own photos cannot be cut out on the spot (the cut-out needs GPU computation ahead of time)."
+    "The prepared samples were cut out ahead of time by a large model. “Try it with your own photo” uses a far smaller model that runs in your browser: against the large model's result on the four sample photos it agreed on 96–99 % of the area for the sneakers, mug and coffee pot, but dropped the clear glass bottle entirely. Do not expect sample quality from it.",
+    "With your own photo, edges are soft (the mask is computed at 320 px), shadows on the table may be kept as part of the product, and a busy background or several objects confuse the model. How fast it runs depends on your device; it was not measured on real phones."
   ],
   "ui": {
     "view": "View",
@@ -63,6 +87,35 @@
     "exportSize": "{{w}} × {{h}} px",
     "webpUnsupported": "This browser cannot export WebP, so only PNG is offered.",
     "exportFailed": "The image could not be saved. Please try again.",
-    "note": "The cut-out was computed ahead of time by an AI model. Background, shadow, placement and the image export all happen on this device."
+    "note": "The cut-out was computed ahead of time by an AI model. Background, shadow, placement and the image export all happen on this device.",
+    "own": {
+      "title": "Try it with your own photo",
+      "open": "Open",
+      "close": "Close",
+      "intro": "Cut a product out of your own photo, right here. A small AI model runs inside your browser, so the photo is not uploaded anywhere. It is a much smaller model than the one that prepared the samples above, so expect a rougher result.",
+      "caveatWorks": "Works best with one solid, opaque product on a plain background that contrasts with it.",
+      "caveatFails": "Glass and other see-through items, a second object in the frame, shadows and reflections are often cut wrongly.",
+      "caveatEdges": "Edges are softer than in the prepared samples (the model sees the photo at 320 px).",
+      "done": "Cut out on this device in {{s}} s. Background, shadow and placement work as with the samples.",
+      "backToSample": "Back to the sample",
+      "banner": "Your photo, cut out on this device by a small AI model — a quick version, rougher than the prepared samples.",
+      "beforeBadge": "Your photo (unedited)",
+      "beforeAlt": "Your photo as you provided it",
+      "note": "This cut-out was computed just now in your browser by a small AI model (U²-Netp); the photo was not uploaded. Background, shadow, placement and the image export also happen on this device.",
+      "failure": {
+        "photo": {
+          "title": "This photo could not be opened",
+          "body": "Choose a JPEG, PNG or WebP image. Some formats (such as HEIC or RAW) cannot be read by every browser."
+        },
+        "noProduct": {
+          "title": "No product was found in this photo",
+          "body": "The small model did not find a clear subject. Try a photo with one product on a plain, contrasting background."
+        },
+        "runtime": {
+          "title": "The cut-out could not be computed",
+          "body": "The device may be short of memory. Close other tabs and try again, or try a smaller photo. The samples above work as usual."
+        }
+      }
+    }
   }
 }

@@ -139,5 +139,65 @@
   "footer": {
     "note": "Every demo runs entirely in your browser.",
     "builtWith": "Inferred ahead of time, served as a static site."
+  },
+  "ondevice": {
+    "load": "Load the AI model ({{mb}} MB)",
+    "loadNote": "Downloads up to {{mb}} MB once (Wi-Fi recommended). It is then kept on this device, so next time there is no download.",
+    "loadCached": "Start the AI (already on this device)",
+    "loadCachedNote": "The AI model is already stored on this device. Starting it needs no download.",
+    "retry": "Try again ({{mb}} MB)",
+    "downloading": "Downloading the AI model… {{loaded}} / {{total}} MB",
+    "starting": "Starting the AI on this device…",
+    "progressLabel": "AI model download progress",
+    "error": {
+      "unsupported": {
+        "title": "This browser cannot run the on-device AI",
+        "body": "It needs a recent browser (Safari 16.4 or later, or a current Chrome, Edge or Firefox). Nothing was downloaded. The prepared samples work as usual."
+      },
+      "notFound": {
+        "title": "The AI model could not be found",
+        "body": "A file needed for the on-device AI is missing on the site. Please try again later; the prepared samples work as usual."
+      },
+      "network": {
+        "title": "The AI model could not be downloaded",
+        "body": "The connection may have dropped. Check your signal and try again; the prepared samples work as usual."
+      },
+      "stalled": {
+        "title": "The download is taking too long",
+        "body": "No data arrived for a while, so the download was stopped. Try again with a better signal or Wi-Fi."
+      },
+      "integrity": {
+        "title": "The downloaded AI model is damaged",
+        "body": "The file did not match what this page expects, so it was not used. Try again; if it keeps happening, reload the page."
+      },
+      "blocked": {
+        "title": "This browser blocked the on-device AI",
+        "body": "A security setting (for example Lockdown Mode or a content blocker) prevents WebAssembly from running here. The prepared samples work as usual."
+      },
+      "runtime": {
+        "title": "The on-device AI could not run",
+        "body": "The device may be short of memory. Close other tabs and try again, or use the prepared samples."
+      },
+      "photo": {
+        "title": "This photo could not be opened",
+        "body": "Choose a JPEG, PNG or WebP image. Some formats (such as HEIC or RAW) cannot be read by every browser."
+      }
+    },
+    "photo": {
+      "choose": "Choose a photo",
+      "camera": "Take a photo",
+      "drop": "You can also drop an image file here.",
+      "privacy": "The photo is processed inside your browser. It is not uploaded and not stored.",
+      "busy": "Processing on this device…"
+    },
+    "diag": {
+      "title": "Diagnostics",
+      "hint": "If something does not work, telling us this line helps us fix it.",
+      "state": "state",
+      "backend": "backend",
+      "load": "load",
+      "infer": "inference",
+      "lastError": "last error"
+    }
   }
 }

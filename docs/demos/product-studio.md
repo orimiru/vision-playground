@@ -62,7 +62,7 @@ DEMO=product-studio FORCE=1` (review sheets: `outputs/product-studio/<sample>-co
 already loaded, project GPU, FP16 (ViTMatte under autocast).
 
 Not evaluated: BRIA RMBG-1.4/2.0 (non-commercial without a paid licence — excluded by
-rule), U²-Net / IS-Net / InSPyReNet (would need vendored model code; the `1038lab/inspyrenet`
+rule), U²-Net / IS-Net / InSPyReNet as the offline model (would need vendored model code; the `1038lab/inspyrenet`
 mirror on Hugging Face has no licence field), SAM 2.1 box prompt (BiRefNet_HR already
 selected the right object on every sample).
 
@@ -156,6 +156,65 @@ straight (non-premultiplied); `test_webp_alpha_roundtrip_keeps_straight_alpha` c
 - Export: `canvas.toBlob`; WebP is offered only if a probe `toBlob('image/webp')` really
   returns `image/webp`, and the file extension always follows the returned blob type.
 
+## "Try it with your own photo" — On-device AI (added 2026-12-31)
+
+An addition to the samples, not a replacement: a card above the stage (closed by default)
+lets a visitor cut out their own photo **in their browser**. Shared runtime and rules:
+`docs/ONDEVICE.md`. Nothing is requested until the visitor opens the card and taps
+"Load the AI model (19 MB)"; a failure there leaves the samples untouched.
+
+| | |
+|---|---|
+| Model | U²-Netp (salient-object segmentation), ONNX, 4,574,861 B, sha256 `309c8469…f4ddd8` |
+| Source | `BritishWerewolf/U-2-Netp` @ `7112208dbac3a3642496c8d54e2f0f9bb3dc1dc8`, `onnx/model.onnx` (byte-identical to rembg's `u2netp.onnx`); original: `xuebinqin/U-2-Net` |
+| Licence | Apache-2.0 (model card: "licensed under the Apache License 2.0 to match the original U-2-Net model"; upstream `LICENSE` is Apache-2.0). Shipped: `public/demos/product-studio/models/{LICENSE,NOTICE}.txt`. Upstream README says the weights were trained on DUTS-TR. |
+| Runtime | onnxruntime-web 1.31.1 (MIT), WebAssembly, 1 thread, Web Worker |
+| Download | 19.4 MB once (runtime 14.85 MB + model 4.57 MB; 3.8 + 4.2 MB gzipped), then Cache Storage |
+
+Flow (`OwnPhotoPanel.tsx`, `ownPhoto.ts`, `matte.ts`):
+
+1. `decodePhoto`: EXIF-upright, long side ≤ 1024 px (the only copy kept).
+2. Stretch to 320 × 320 by exact area averaging in JS, round to 8 bit, divide by the image
+   maximum, ImageNet mean/std, NCHW → model → first output, min–max normalised, bilinear
+   upsampling to the working size (same as `outputs/ondevice-eval/matte/eval_matte.py`).
+3. The pipeline's clean-up, ported to TypeScript (`matte.ts`): choke σ = 1.2 px, snap + island
+   removal, bbox + 6 px, Blur-Fusion edge decontamination (opaque pixels stay the photo's own),
+   contact line (48 bands), convex hull (≤ 40 points). `matte.test.ts` compares each step with
+   `ps_matte.py` on two sample photos reduced to 96 px (`fixtures/make_matte_fixtures.py`):
+   alpha within 1/255, colours within 2/255 (whole cut-out ≤ 3/255), bbox and contact line
+   identical, hull area within 2 % (different vertex-reduction rule than OpenCV's).
+4. The cut-out canvas goes into the same compositor as the samples; a banner with the
+   On-device AI badge marks the result as the quick version, "Original" shows the visitor's
+   photo, exports are named `…-my-photo-…`.
+
+Measured in the browser (e2e, production build, the published `original.webp` of each sample
+fed through the file input; IoU at alpha ≥ 0.5 against the published `cutout.webp` placed back
+into the photo; identical in desktop/mobile Chromium, ±0.0005 in WebKit):
+
+| Sample | IoU vs published cut-out | product area missed | extra area | Offline eval (raw mattes) |
+|---|---|---|---|---|
+| sneakers | 0.991 | 0.8 % | 0.1 % | 0.994 |
+| mug | 0.987 | 1.2 % | 0.05 % | 0.993 |
+| coffee-pot | 0.961 | 3.2 % | 0.8 % | 0.965 |
+| bottle | 0.502 | 49.8 % | 0 % | 0.515 |
+
+The bottle result is the expected failure: the clear bottle is dropped entirely. Timings on a
+desktop CPU in headless browsers (one thread): model 0.89–1.06 s, clean-up on
+the page 0.11–0.20 s, runtime start 0.3–0.4 s after the download. **Not measured on a phone.**
+
+Looked at (`outputs/product-studio/ondevice/<project>/`, all four e2e projects): sneakers and
+mug are clean at page size on light and dark backgrounds; the coffee pot keeps a sliver of the
+bench shadow under its base (and about 3 % of the published product area is missing, see the table); edges are visibly softer than
+the samples when zoomed; the bottle sample shows only the green bottle.
+
+Failure behaviour (all e2e-tested): model 404 or HTML fallback → "could not be found" + retry;
+no byte for 20 s → "taking too long" + retry; wrong size/hash → "damaged", not used; a file
+that is not an image → "could not be opened"; a photo with no clear subject → "no product was
+found". In each case the sample stays as it was.
+
+Unverified: real iPhone/Android behaviour (memory with 12–48 MP photos, speed, Cache Storage
+persistence, the camera-capture button), HEIC decoding outside Safari.
+
 ## Verified (2026-12-29)
 
 - `make infer DEMO=product-studio` → ok; again → 4 × `cached`. `make assets-check` passes.
@@ -201,5 +260,7 @@ uv run python pipelines/product-studio/fetch_samples.py
 make infer DEMO=product-studio                        # FORCE=1 to regenerate
 PRODUCT_STUDIO_COMPARE=1 make infer DEMO=product-studio FORCE=1   # + comparison sheets
 make test-demo DEMO=product-studio
-E2E_PORT=4187 make e2e ARGS="product-studio.spec"
+E2E_PORT=4187 make e2e ARGS="product-studio.spec ondevice-runtime.spec"
+uv run python frontend/src/demos/product-studio/fixtures/make_matte_fixtures.py   # Vitest fixtures for matte.ts
+PS_SHOTS=1 E2E_PORT=4187 make e2e ARGS="product-studio -g own-shot"              # on-device screenshots
 ```

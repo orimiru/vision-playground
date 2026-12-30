@@ -6,6 +6,7 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ### 2026-12-29 — First impressions, on `dev`
 
+- Shared on-device runtime (`src/lib/ondevice`, `OnDevice` / `PhotoInput` components, `docs/ONDEVICE.md`) and `product-studio` 1.1.0: "Try it with your own photo" — the cut-out is computed in the browser by U²-Netp; nothing is downloaded before an explicit tap (19 MB), cached afterwards.
 - `video-manual` v2: the captioned samples are replaced by two caption-free work clips; six-stage watch → plan → write pipeline on Qwen3.5-9B; per-step tools and check point; the model's observation notes are shown; reference procedures and per-step verdicts, with the counts on the page (3 right / 4 partly / 3 wrong of 10); stays beta.
 - `motion-coach` 0.2.0: the default is now a replay of precomputed pose tracks with in-browser analysis (reps, tempo, range of motion, posture shares, adjustable target line); three new 720p samples (lunge, lift from the floor, overhead press) with blurred faces; live camera kept as an optional on-device mode with real download progress, stall timeout, GPU→CPU fallback and a visible diagnostics line; the full model variant was removed.
 - Fix: the pose model files were git-ignored and missing from the live site ("could not load the AI model"); ignore rules anchored to the repo root, test added.
