@@ -131,7 +131,7 @@ estimates of CC0 photos falls outside all of them. The weights are not redistrib
 the redistribution conditions (pass on the restrictions) do not come into play. This is a
 developer's reading, not legal advice. Not used: FLUX.1 Fill [dev] (non-commercial).
 
-## GPU, timing (RTX 5080, `make infer DEMO=empty-room FORCE=1` from empty caches, 2026-12-29)
+## GPU, timing (project GPU, `make infer DEMO=empty-room FORCE=1` from empty caches, 2026-12-29)
 
 | Sample | Objects | SDXL jobs | Time | Peak VRAM, runner process (torch) | Peak VRAM, SDXL worker (torch allocated / reserved) |
 |---|---|---|---|---|---|

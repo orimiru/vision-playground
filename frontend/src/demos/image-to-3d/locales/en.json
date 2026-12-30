@@ -23,7 +23,7 @@
   "tech": [
     "Background removal: BiRefNet (MIT); input resized to 1024 px on the long side.",
     "3D generation: TRELLIS-image-large (MIT). Conditioned on DINOv2 ViT-L/14 (with registers) features; a 64³ sparse structure and then structured latents are sampled by flow matching (25 steps each) and decoded to a mesh with FlexiCubes (256³ equivalent) and to 3D Gaussians.",
-    "About 16–26 s per sample on one RTX 5080 (16 GB); peak VRAM about 9–11 GB.",
+    "About 16–26 s per sample on a single consumer GPU (16 GB); peak VRAM about 9–11 GB.",
     "Post-processing: floaters removed by connected components → faces oriented outward → quadric-error decimation to about 26,000 faces → UV unwrap with xatlas → the 3D Gaussians' colours baked into a 1024 px texture.",
     "The texture is made by reading the colours the model outputs in 3D directly, without the differentiable renderers (non-commercial licences) the upstream implementation uses.",
     "Output: plain glTF 2.0 (GLB with an embedded JPEG texture, about 1 MB), no extensions. Y is up; normalised so the longest side is 1. The point cloud is 40,000 surface samples.",

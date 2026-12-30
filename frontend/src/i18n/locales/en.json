@@ -22,7 +22,7 @@
     "featuredLead": "Tap any demo. Nothing to install — it runs on your phone as is.",
     "seeAll": "See all demos",
     "howTitle": "How the demos work",
-    "how1Title": "Inference ahead of time, on one local GPU",
+    "how1Title": "Inference ahead of time",
     "how1Body": "Heavy AI models run during development; only their results are stored, as compact data.",
     "how2Title": "Interactive analysis in your browser",
     "how2Body": "Search, measurement and comparison are computed live on your device from those stored results.",
@@ -53,10 +53,10 @@
   "mode": {
     "precomputed": "Precomputed AI Results",
     "simulation": "Precomputed Simulation Results",
-    "simulationHint": "A recording of a physics simulation run on a local PC during development. Nothing is being simulated right now, and no real robot was used.",
+    "simulationHint": "A recording of a physics simulation run in advance during development. Nothing is being simulated right now, and no real robot was used.",
     "interactive": "Interactive Analysis",
     "on-device": "On-device AI",
-    "precomputedHint": "Results were inferred ahead of time on a local PC and are loaded here. No model is running right now.",
+    "precomputedHint": "Results were inferred ahead of time and are loaded here. No model is running right now.",
     "interactiveHint": "Computed live on your device from stored results.",
     "on-deviceHint": "An AI model is running on your device. Nothing is sent anywhere."
   },
@@ -109,7 +109,7 @@
     "title": "Projects",
     "lead": "What Orimiru is building now, and what comes next.",
     "playgroundTitle": "Vision Playground",
-    "playgroundBody": "This site. Inference runs on a single local GPU and ships as a static site, so hands-on demos stay online at zero running cost.",
+    "playgroundBody": "This site. Inference runs ahead of time and ships as a static site, so hands-on demos stay online at zero running cost.",
     "nextTitle": "Up next",
     "nextBody": "Demos for burst super-resolution, object tracking, 6D pose estimation, Gaussian splatting and more."
   },
@@ -137,6 +137,6 @@
   },
   "footer": {
     "note": "Every demo runs entirely in your browser.",
-    "builtWith": "Inferred on a single local GPU, served as a static site."
+    "builtWith": "Inferred ahead of time, served as a static site."
   }
 }

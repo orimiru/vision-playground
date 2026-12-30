@@ -6,7 +6,7 @@
 |---|---|
 | OS | Ubuntu 22.04.5 LTS, kernel 6.8 |
 | CPU / RAM | Intel Core Ultra 9 285 (24 threads) / 125 GiB |
-| GPU | NVIDIA GeForce RTX 5080, 16 GB (the only GPU that may be used) |
+| GPU | one NVIDIA consumer GPU, 16 GB (the only GPU that may be used) |
 | Driver | kernel module 580.178.04; system user-space 580.196.07 (mismatch until reboot — see TROUBLESHOOTING) |
 | Disk | 1.4 TB free |
 

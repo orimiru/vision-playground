@@ -1,7 +1,7 @@
 # Image to 3D
 
 One photo in, a textured 3D mesh out; the visitor rotates it in the browser.
-Inference is precomputed on the local RTX 5080; the browser only loads a ~1 MB GLB.
+Inference is precomputed on the local GPU; the browser only loads a ~1 MB GLB.
 
 ## Model choice and licence readings (read on 2026-12-28)
 
@@ -55,7 +55,7 @@ Face DINOv2 port (last block output + parameter-free layer norm, mirroring upstr
 `x_prenorm`), which was not numerically compared against the `torch.hub` model upstream
 loads; the matting model and the texture bake differ from upstream by design.
 
-## Build notes for this machine (RTX 5080, driver 580, no CUDA compiler)
+## Build notes for this machine (project GPU, driver 580, no CUDA compiler)
 
 - Isolated env `pipelines/image-to-3d/` (own `pyproject.toml`, `uv.lock`, `.venv`):
   torch 2.14.1+cu130, torchvision 0.29.1, `spconv-cu126==2.3.8`, transformers 5.27.1,
@@ -63,7 +63,7 @@ loads; the matting model and the texture bake differ from upstream by design.
   for the independent GLB check below; the pipeline does not import it. `easydict`,
   required by upstream, is LGPL-3.0 — an offline tool dependency, nothing of it ships.)
 - **spconv**: there is no cu130 wheel. The prebuilt `spconv-cu126` wheel (Apache-2.0)
-  runs on the RTX 5080 next to torch cu130 — verified by the actual runs (sparse flow
+  runs on the project GPU next to torch cu130 — verified by the actual runs (sparse flow
   model + both sparse decoders), `SPCONV_ALGO=native`. No source builds were needed.
 - No nvcc on this machine → anything requiring a CUDA extension build (nvdiffrast,
   diffoctreerast, kaolin, flash-attn, torchmcubes, TRELLIS.2's extensions) was avoided
@@ -71,7 +71,7 @@ loads; the matting model and the texture bake differ from upstream by design.
 - BiRefNet's checkpoint is stored in fp16; it is cast to fp32 for inference.
 - The worker is started by `pipeline.py` via `uv run --frozen --project …` and inherits
   `CUDA_VISIBLE_DEVICES` (GPU UUID) and the driver-workaround `LD_LIBRARY_PATH` from
-  `make infer`. It refuses to run on a device whose name lacks "RTX 5080".
+  `make infer`. It refuses to run on a device whose name does not match `ALLOWED_GPU_SUBSTRING` (`gpu.py`).
 
 ## Pipeline (`pipelines/image-to-3d/`)
 

@@ -89,7 +89,7 @@ A demonstration lasts 4.5–6.3 simulated seconds (51 decisions on average; 10 1
   12×5 outputs. 2.0 M parameters.
 - Loss: L1 on normalised actions. AdamW, lr 5e-4 one-cycle, batch 128, **6000 steps for every
   dataset size**, bf16 autocast, augmentation: random shift ≤ 6 px and ±5 % brightness.
-- One training run per size, seed 0. PyTorch 2.11.0+cu130 on the RTX 5080.
+- One training run per size, seed 0. PyTorch 2.11.0+cu130 on the project GPU.
 
 No code was taken from LeRobot, ACT or Diffusion Policy; the ideas (action chunks, temporal
 ensembling, spatial soft-argmax, DART-style noise) are from the papers.

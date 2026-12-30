@@ -55,7 +55,7 @@
     "Registration: SIFT keypoints → mutual nearest-neighbour matching (ratio test) → homography with MAGSAC (OpenCV). No learned weights.",
     "Photometric normalisation: per-channel gain and offset fitted in CIELAB on pixels that appear unchanged (iteratively re-selected), plus a smooth correction for lighting gradients.",
     "Colour difference (classical): colour distance after normalisation, tolerant to ±2 px of residual misalignment.",
-    "Feature difference (AI): cosine distance between DINOv2 ViT-B/14 patch features (FP16, two passes with the patch grid shifted by half a patch). Computed offline on a local GPU.",
+    "Feature difference (AI): cosine distance between DINOv2 ViT-B/14 patch features (FP16, two passes with the patch grid shifted by half a patch). Computed offline, ahead of time.",
     "Regions: the 8-bit difference maps are shipped; thresholding and connected-component labelling (8-neighbourhood) run in your browser.",
     "Kinds are precomputed at the default threshold: added/removed is a classical colour heuristic against the surroundings; moved pairs regions by DINOv2 feature similarity.",
     "The game's answer key is the log of the script that edited the photos and is independent of the AI output. The AI is scored against the same key."

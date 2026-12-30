@@ -59,7 +59,7 @@ DEMO=product-studio FORCE=1` (review sheets: `outputs/product-studio/<sample>-co
 | BiRefNet_HR → trimap → `hustvl/vitmatte-base-composition-1k` | Apache-2.0 | `bf486d01a7d9…` | 9.1–9.3 GB at ≤ 2.4 MP; **OOM at 2048 × 1713** | 0.24 s | no visible gain on hard-edged products, some fringes at the pot base; memory-hungry (global attention), input had to be capped at 2.4 MP |
 
 ¹ `torch.cuda.max_memory_allocated` inside the worker process. ² forward pass only, model
-already loaded, RTX 5080, FP16 (ViTMatte under autocast).
+already loaded, project GPU, FP16 (ViTMatte under autocast).
 
 Not evaluated: BRIA RMBG-1.4/2.0 (non-commercial without a paid licence — excluded by
 rule), U²-Net / IS-Net / InSPyReNet (would need vendored model code; the `1038lab/inspyrenet`

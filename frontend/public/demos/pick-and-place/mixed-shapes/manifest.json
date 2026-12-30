@@ -30,7 +30,7 @@
   "generatedAt": "2026-12-29T04:06:51+00:00",
   "configHash": "38f5e36da29ee064",
   "dataKind": "classical-cv",
-  "device": "NVIDIA GeForce RTX 5080",
+  "device": "cuda",
   "durationSec": 0.4
  },
  "conventions": {

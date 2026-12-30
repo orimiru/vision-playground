@@ -57,7 +57,7 @@
     "Observation (35 dimensions): joint angles and velocities, cube position, target position, vector from the hand to the cube, previous action. No camera image is used (positions come straight from the simulator).",
     "Reward: hand–cube distance, lifting, cube–target distance (coarse and fine), penalties on action change and joint speed. The weights are those of Isaac Lab's lift task (BSD-3-Clause), re-implemented for this demo.",
     "Training: PPO (rsl_rl, BSD-3-Clause). Policy and value function are each a 3-layer fully connected network (256, 128, 64). Learning rate 1e-4 (adapted from the KL divergence), discount 0.98, GAE 0.95.",
-    "Simulator: PhysX in NVIDIA Isaac Sim 6.2 (rigid-body and articulation simulation on the GPU, 100 Hz), run in advance on one RTX 5080 in the development PC. Nothing was rendered.",
+    "Simulator: PhysX in NVIDIA Isaac Sim 6.2 (rigid-body and articulation simulation on the GPU, 100 Hz), run in advance on a single consumer GPU. Nothing was rendered.",
     "Robot: the public franka_description model (Apache-2.0) imported from URDF. Cube and table are simple shapes authored for this demo; no NVIDIA 3D asset is used.",
     "Evaluation: every saved policy, without exploration noise, on the same 100 initial layouts. Success = the cube's centre stays within 5 cm of the target for the whole last 0.5 s.",
     "Display: joint angles and cube pose recorded at 25 frames per second in 16 bits. The browser (Three.js) computes each link's position by forward kinematics and draws it."

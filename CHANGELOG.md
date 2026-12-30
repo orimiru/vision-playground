@@ -53,12 +53,12 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ### 2026-12-28 — Foundation and first vertical slice
 
-- Environment audit; project-local Node (`.tools/`), uv Python 3.12 env, PyTorch 2.14.1+cu130 verified on the RTX 5080 (sm_120)
+- Environment audit; project-local Node (`.tools/`), uv Python 3.12 env, PyTorch 2.14.1+cu130 verified on the project GPU (sm_120)
 - No-root workarounds: matching NVIDIA user-space libraries (driver upgraded without reboot); WebKit codec libraries for Playwright
 - Frontend foundation: React 19 + TypeScript strict + Vite 8 + Tailwind 4; design tokens; logo and favicon; hero concept animation; Home / Playground / Projects / About / Contact; ja/en
 - Demo registry (folder-discovered, lazy chunks), generic demo page (samples, manifest validation, loading/error/retry, error boundary, fixed page order)
 - Shared components: ImageStage (pinch zoom, pan, tap), BeforeAfterSlider, controls, states, contact CTA
-- Pipeline foundation: machine-wide GPU flock (RTX-5080-only), content-addressed cache, runner with atomic publish and job log, AssetWriter, manifest schema v1 shared by Python (jsonschema) and TypeScript (Zod) with common fixtures
+- Pipeline foundation: machine-wide GPU flock (single-allowed-GPU), content-addressed cache, runner with atomic publish and job log, AssetWriter, manifest schema v1 shared by Python (jsonschema) and TypeScript (Zod) with common fixtures
 - Makefile task runner, doctor script, demo scaffolding, CI and (manual) Pages deploy workflows
 - Count Anything: SAM 2.1 + DINOv2 pipeline, three samples, interactive similarity counting UI, unit + e2e tests
 - Documentation set under `docs/`, five ADRs

@@ -24,7 +24,7 @@
     { "industry": "Pre-purchase validation", "body": "Testing camera placement, cell layout, time per item and reach in simulation before buying hardware." }
   ],
   "tech": [
-    "Simulator: NVIDIA Isaac Sim 6.2 (PhysX rigid-body physics at 240 Hz on the CPU; the camera's colour and depth images come from the RTX renderer). Run in advance on the development PC.",
+    "Simulator: NVIDIA Isaac Sim 6.2 (PhysX rigid-body physics at 240 Hz on the CPU; the camera's colour and depth images come from the RTX renderer). Run in advance.",
     "Robot: the published Franka Research 3 model with its parallel gripper (franka_description, Apache-2.0), imported from URDF. Table, trays and objects are simple shapes authored for this demo; no NVIDIA 3D asset is used.",
     "Perception (no learning, geometry only): depth back-projection → RANSAC plane fit → segmentation by height and colour continuity → minimum-area rectangle of the top face → position, dimensions, orientation, shape, colour.",
     "Grasping: top-down parallel-jaw grasp across the short side, with fingertip depth and table clearance respected.",

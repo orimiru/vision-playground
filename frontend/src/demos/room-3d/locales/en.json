@@ -24,7 +24,7 @@
     "Input: hand-held sequences of the TUM RGB-D benchmark (CC BY 4.0): 640×480 colour, structured-light depth, camera poses from motion capture. From 2,000–3,000 frames, the sharpest frame (variance of the Laplacian) of each of 280 equal windows is kept; every 8th is used for evaluation only.",
     "Reconstruction: 3D Gaussian Splatting (gsplat 1.5.3, Apache-2.0), initialised from back-projected depth, MCMC densification with the count capped at 200,000. Loss: L1 + D-SSIM + depth L1, with per-photo exposure correction. No pretrained model is used (per-scene optimisation).",
     "Clean-up: the model is limited to the largest connected set of 4 cm voxels whose depth was measured in at least 6 % of the photos; Gaussians outside it, larger than 12 cm, or needle-shaped are removed during fitting.",
-    "On one RTX 5080 (16 GB): about 3–4 minutes per scene, about 2 GB of VRAM.",
+    "On a single consumer GPU (16 GB): about 3–4 minutes per scene, about 2 GB of VRAM.",
     "Delivery: 17 bytes per Gaussian — position 16 bit ×3, log-size 8 bit ×3, rotation 8 bit ×4, colour and opacity 8 bit ×4. No spherical harmonics: one fixed colour per Gaussian.",
     "Display: a splat renderer written on plain Three.js (WebGL2). Gaussians sit in data textures and are composited back to front after a 16-bit counting sort. No extra library.",
     "Dimensions are in metres (from the depth sensor and the motion capture). Each sample shows the median depth error at the photos that were held out."

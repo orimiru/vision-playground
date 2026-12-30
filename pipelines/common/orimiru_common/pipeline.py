@@ -111,7 +111,7 @@ def _run_one(demo_id: str, mod: ModuleType, sample: Sample, key: str, ctx: RunCo
         "generatedAt": datetime.now(UTC).isoformat(timespec="seconds"),
         "configHash": key[:16],
         "dataKind": result.data_kind,
-        "device": ctx.gpu_name or ctx.device,
+        "device": ctx.device,  # "cuda" / "cpu" — the hardware model is deliberately not published
         "durationSec": duration,
     }
     if peak is not None:

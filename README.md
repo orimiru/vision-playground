@@ -48,7 +48,7 @@ Every demo states how its results are produced: **Precomputed AI Results**,
 ## How it works
 
 ```
-local RTX 5080  ──►  pipelines/<demo>  ──►  frontend/public/demos/<demo>/<sample>/
+local GPU       ──►  pipelines/<demo>  ──►  frontend/public/demos/<demo>/<sample>/
  (offline)            SAM, DINOv2, OCR…      manifest.json + compact assets
                                                       │
                                     static site (GitHub Pages) ──► your browser
@@ -59,7 +59,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## Quick start
 
 Requirements: Linux, `make`, `curl`, [uv](https://docs.astral.sh/uv/). For inference: an
-NVIDIA GPU (the project targets one RTX 5080, 16 GB). Node.js is installed into the
+NVIDIA GPU (the project targets one 16 GB GPU). Node.js is installed into the
 project folder by the setup script — nothing global is touched.
 
 ```bash

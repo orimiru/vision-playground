@@ -45,7 +45,7 @@ Display order on the site is set by `order` in each demo's `metadata.ts` (most s
 
 | Item | State |
 |---|---|
-| RTX 5080 usable from torch | yes, through the user-space override (driver upgraded without reboot) |
+| project GPU usable from torch | yes, through the user-space override (driver upgraded without reboot) |
 | Forbidden environments | none contacted; no cloud credentials read |
 
 ## Repository and owner decisions

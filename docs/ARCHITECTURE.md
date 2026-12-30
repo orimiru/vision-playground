@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-            offline, on the one local RTX 5080                │   online: static files only
+            offline, on the one local GPU                      │   online: static files only
                                                                │
  data/raw/<demo>/ ──► pipelines/<demo>/pipeline.py             │
                         │   (run by orimiru_common.pipeline)   │
@@ -32,7 +32,7 @@ badges: **Precomputed AI Results**, **Interactive Analysis**, **On-device AI**.
 
 ## Pipelines
 
-`orimiru_common` provides: `gpu.py` (machine-wide flock, RTX-5080-only selection, VRAM
+`orimiru_common` provides: `gpu.py` (machine-wide flock, single-allowed-GPU selection, VRAM
 checks), `cache.py` (content-addressed keys), `export.py` (`AssetWriter`, manifest
 validation, `samples.json`), `pipeline.py` (the runner), `cli.py` (Makefile entry points).
 

@@ -29,7 +29,7 @@
     "Input: 160×120 RGB camera image plus the hand's position, yaw and finger opening. Output: hand target position, yaw and gripper open/close for the next 12 steps (1.2 s) — action chunking; overlapping predictions are averaged for smooth motion.",
     "Turning hand targets into joint angles is inverse kinematics (classical computation, not learned).",
     "Simulator: NVIDIA Isaac Sim 6.2 (PhysX rigid-body physics at 240 Hz, RTX-rendered camera images). Robot model: Franka Research 3 (franka_description, Apache-2.0).",
-    "All training and evaluation ran on one local PC (a single RTX 5080). No cloud, no external API.",
+    "All training and evaluation ran offline on a single consumer GPU. No cloud, no external API.",
     "Display: three.js. Link poses are computed in the browser from the recorded joint angles (forward kinematics)."
   ],
   "limits": [

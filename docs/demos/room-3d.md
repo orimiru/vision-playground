@@ -3,7 +3,7 @@
 A hand-held walk around a scene (a few hundred photos with measured depth and tracked camera
 positions) becomes a 3D Gaussian-splat model; the visitor follows the camera's route, looks
 around, compares any source photo with the 3D from the same spot, or spins the whole model
-from above. Fitting is precomputed on the local RTX 5080; the browser loads ~2.5 MB per scene
+from above. Fitting is precomputed on the local GPU; the browser loads ~2.5 MB per scene
 and renders it with its own WebGL2 splat renderer (plain three.js, no extra library).
 
 **What this is — and is not.** It is a real multi-view reconstruction: every Gaussian is
@@ -93,7 +93,7 @@ optimiser, used only for the quality numbers. 245 are used for fitting.
 own uv env and reports its peak VRAM through `Result.peak_vram_mb`). The fitted raw output is
 cached in `data/intermediate/room-3d/<sample>/`, so export-only changes do not need the GPU.
 
-## Measured (RTX 5080, 2026-12-29)
+## Measured (project GPU, 2026-12-29)
 
 | Sample | Gaussians published | Fit (GPU) | Whole worker run | Peak VRAM | Held-out PSNR | SSIM | Depth error | Splat data | Sample folder |
 |---|---|---|---|---|---|---|---|---|---|

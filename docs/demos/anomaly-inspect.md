@@ -152,7 +152,7 @@ default show a warning line.
   holes and same-colour spots are missed. The textured mat produces faint background
   response in a few photos.
 
-## Measured cost (RTX 5080, from `make report` and `outputs/anomaly-inspect/*-metrics.json`)
+## Measured cost (project GPU, from `make report` and `outputs/anomaly-inspect/*-metrics.json`)
 
 | Category | Time / category (features of all good photos + scoring + export) | Peak VRAM (torch) | Memory patches | Published |
 |---|---|---|---|---|

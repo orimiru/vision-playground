@@ -44,7 +44,7 @@
   "generatedAt": "2026-12-28T15:27:40+00:00",
   "configHash": "2ad492bf4b81888e",
   "dataKind": "model-output",
-  "device": "NVIDIA GeForce RTX 5080",
+  "device": "cuda",
   "durationSec": 48.21
  },
  "conventions": {

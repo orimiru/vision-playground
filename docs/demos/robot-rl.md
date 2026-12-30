@@ -282,7 +282,7 @@ including browser FK against the Python FK fixture); typecheck; oxlint; ruff;
 and autoplay, pause, scrub, stage buttons, curve taps, single view and layout stepping,
 stress-test note, failure view, tap-target sizes, failed download + retry, English);
 `make assets-check`. GPU PhysX with 4096 environments, training, evaluation and the stress
-test ran on the RTX 5080 under the GPU lock.
+test ran on the project GPU under the GPU lock.
 
 Not verified: a real iPhone (emulated WebKit only); frame rate of the 16-arm view on a
 low-end phone; variance across seeds; that no two links ever interpenetrate (self-collision

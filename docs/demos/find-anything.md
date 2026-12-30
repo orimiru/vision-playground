@@ -43,7 +43,7 @@ re-runs the text encoder.
 | `facebook/sam2.1-hiera-large` | region proposals | Apache-2.0 | `665f8e2ad61cf5f53d65644ff27c8ee525124610` | fp32 |
 | `google/siglip2-so400m-patch16-384` | image + multilingual text embeddings | Apache-2.0 (model card) | `dd658faac399427308559e2c3ac1e99cbe43845d` | fp16 |
 
-Measured on the RTX 5080 (job log, clean run without cached intermediates, 2026-12-28):
+Measured on the project GPU (job log, clean run without cached intermediates, 2026-12-28):
 **7.2–10.3 s per sample, peak 3.78 GB VRAM** (torch allocator; models loaded one after
 the other). With cached masks/embeddings (only text re-encoded): 2.5–4.2 s, 2.3 GB.
 The very first run also downloads the weights.

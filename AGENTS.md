@@ -6,14 +6,14 @@ Read it at the start of every session, then `docs/STATUS.md` and `docs/TASKS.md`
 ## What this is
 
 Orimiru (織る + 見る) — an interactive Computer Vision playground. Heavy models run
-**offline on one local RTX 5080**; the public site is **fully static** (GitHub Pages),
+**offline on one local GPU**; the public site is **fully static** (GitHub Pages),
 replaying precomputed results or running small models in the visitor's browser.
 Primary audience: non-engineers at networking events, on an iPhone. Success = they ask
 "could this work for my business?". Details: `docs/PROJECT.md`.
 
 ## Hard constraints (never negotiable)
 
-1. **Compute**: only this PC — the single RTX 5080 (16 GB), local CPU/RAM/disk, and the
+1. **Compute**: only this PC — the single project GPU (16 GB), local CPU/RAM/disk, and the
    visitor's browser. If another GPU is detected, do not use it.
 2. **Forbidden — do not connect to, configure, read credentials for, or submit jobs to**:
    AWS (EC2/S3/Lambda/SageMaker…), GCP, Azure, any employer/on-prem server, GPU cluster,
@@ -43,6 +43,10 @@ Primary audience: non-engineers at networking events, on an iPhone. Success = th
    says so.
 9. **Contacts**: only what is set in `frontend/src/config/site.ts`. Never invent addresses.
 10. Do not report something as working unless it was actually run and checked.
+11. **No hardware in public material** (owner's rule, 2026-12-30): do not name the GPU model
+    or the machine on the site, in shipped data (`manifest.json` records only `cuda` / `cpu`) or
+    in these documents, and do not describe where inference ran ("local PC", "local GPU") in
+    site copy — say it was computed in advance. Timings may say "a single consumer GPU (16 GB)".
 
 ## Layout
 

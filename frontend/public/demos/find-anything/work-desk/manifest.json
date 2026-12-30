@@ -37,7 +37,7 @@
   "generatedAt": "2026-12-28T16:07:18+00:00",
   "configHash": "90a6d758150d89f8",
   "dataKind": "model-output",
-  "device": "NVIDIA GeForce RTX 5080",
+  "device": "cuda",
   "durationSec": 4.05,
   "peakVramMb": 2282.7
  },

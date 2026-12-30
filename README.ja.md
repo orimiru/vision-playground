@@ -47,7 +47,7 @@
 ## 仕組み
 
 ```
-ローカルの RTX 5080 ──► pipelines/<demo> ──► frontend/public/demos/<demo>/<sample>/
+ローカルの GPU       ──► pipelines/<demo> ──► frontend/public/demos/<demo>/<sample>/
  （オフライン）           SAM, DINOv2, OCR…     manifest.json と軽量なアセット
                                                       │
                                     静的サイト（GitHub Pages）──► ブラウザ
@@ -58,7 +58,7 @@
 ## はじめかた
 
 必要なもの：Linux、`make`、`curl`、[uv](https://docs.astral.sh/uv/)。推論を実行する場合は
-NVIDIA GPU（本プロジェクトは RTX 5080 16GB 1枚を前提にしています）。Node.js はセットアップ
+NVIDIA GPU（本プロジェクトは GPU（16GB）1枚を前提にしています）。Node.js はセットアップ
 スクリプトがプロジェクトフォルダ内に導入するため、グローバル環境は変更しません。
 
 ```bash

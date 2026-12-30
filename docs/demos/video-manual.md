@@ -160,7 +160,7 @@ procedures were written and no accuracy number is claimed.
 
 ## Verified (2026-12-29)
 
-- `make infer DEMO=video-manual` → 3 × ok on the RTX 5080; second run → 3 × `cached`.
+- `make infer DEMO=video-manual` → 3 × ok on the project GPU; second run → 3 × `cached`.
 - `make assets-check` passes; `make report` lists the three runs.
 - `uv run pytest tests/test_video_manual.py` — 31 passed; ruff clean.
 - `tsc -b`, Vitest (22 tests), oxlint clean.

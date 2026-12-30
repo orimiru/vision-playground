@@ -1,6 +1,6 @@
 # GPU guide
 
-One RTX 5080 (16 GB) is shared by every pipeline, every agent and the desktop.
+One GPU (16 GB) is shared by every pipeline, every agent and the desktop.
 
 ## Rules
 
@@ -12,7 +12,7 @@ One RTX 5080 (16 GB) is shared by every pipeline, every agent and the desktop.
    `gpu.lock.json` beside it records pid, task and start time.
 3. A waiting job prints who holds the lock every few seconds. It never kills anything.
    While waiting, do CPU or frontend work.
-4. Only a device whose name contains "RTX 5080" is selected (`CUDA_VISIBLE_DEVICES` is
+4. Only a device whose name matches `ALLOWED_GPU_SUBSTRING` (`gpu.py`) is selected (`CUDA_VISIBLE_DEVICES` is
    pinned to its UUID). Other GPUs are ignored even if present.
 5. Before starting, free VRAM is read from the host driver (`nvidia-smi`), so memory held
    by other programs counts. If less than the pipeline's `NEED_FREE_MB` is free the job

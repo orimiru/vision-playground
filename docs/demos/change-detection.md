@@ -103,7 +103,7 @@ and its area ≤ 6× the key box. Item = one change (a moved object is one item,
 - These numbers are for an easy regime (exact homography, synthetic lighting change) with
   thresholds picked on the same data. They say nothing about real two-shot pairs.
 
-## Timing / VRAM (`make report`, RTX 5080)
+## Timing / VRAM (`make report`, project GPU)
 
 | Sample | Seconds | Peak VRAM (torch) |
 |---|---|---|
