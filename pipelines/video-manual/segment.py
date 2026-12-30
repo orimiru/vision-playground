@@ -170,6 +170,47 @@ def select_keyframe(
     return lo + int(best)
 
 
+def diverse_samples(feats: np.ndarray, start: int, end: int, count: int) -> list[int]:
+    """Up to `count` samples of [start, end) that look as different from each other as
+    possible, in time order — so the frames shown for a step cover its distinct moments
+    (hand in, tool applied, part removed, result) instead of near-duplicates.
+
+    Farthest-point sampling on cosine distance, seeded with the first and the last sample
+    of the range (the state before and after the step).
+    """
+    n = end - start
+    if n <= count:
+        return list(range(start, end))
+    f = l2_normalize(np.asarray(feats[start:end], dtype=np.float64))
+    chosen = [0, n - 1] if count >= 2 else [n // 2]
+    dist = np.min(1.0 - f @ f[chosen].T, axis=1)
+    while len(chosen) < count:
+        k = int(np.argmax(dist))
+        chosen.append(k)
+        dist = np.minimum(dist, 1.0 - f @ f[k])
+    return [start + k for k in sorted(chosen)]
+
+
+def snap_boundary(signal: np.ndarray, sample: int, radius: int, lo: int, hi: int) -> int:
+    """Move a coarse boundary to the strongest change within `radius` samples, staying
+    inside (lo, hi) so neighbouring boundaries keep their order. Ties keep the nearest."""
+    a, b = max(lo + 1, sample - radius), min(hi - 1, sample + radius)
+    if a > b:
+        return min(max(sample, lo + 1), max(lo + 1, hi - 1))
+    cand = range(a, b + 1)
+    return max(cand, key=lambda k: (float(signal[k]), -abs(k - sample)))
+
+
+def hard_cuts(signal: np.ndarray, threshold: float, min_gap: int) -> list[int]:
+    """Samples where the picture changes abruptly (camera cut / new view): local maxima of
+    the change signal above `threshold`, strongest first, at least `min_gap` apart."""
+    kept: list[int] = []
+    for k in sorted((k for k in _local_maxima(signal) if signal[k] >= threshold), key=lambda k: (-signal[k], k)):
+        if all(abs(k - j) >= min_gap for j in kept):
+            kept.append(k)
+    return sorted(kept)
+
+
 def spread_samples(start: int, end: int, count: int) -> list[int]:
     """`count` samples spread evenly inside [start, end) (centres of equal slices), in order."""
     n = end - start
@@ -220,6 +261,16 @@ def validate_steps(doc: dict) -> None:
             for key in ("ja", "en"):
                 if not str(s.get(field, {}).get(key, "")).strip():
                     raise ValueError(f"step {i + 1}: {field}.{key} is empty")
+        for key in ("ja", "en"):
+            tools = s.get("tools", {}).get(key)
+            if not isinstance(tools, list) or not all(isinstance(t, str) and t.strip() for t in tools):
+                raise ValueError(f"step {i + 1}: tools.{key} must be a list of non-empty strings")
+            if not isinstance(s.get("check", {}).get(key), str):
+                raise ValueError(f"step {i + 1}: check.{key} must be a string (may be empty)")
+        if bool(s["check"]["ja"].strip()) != bool(s["check"]["en"].strip()) or len(s["tools"]["ja"]) != len(
+            s["tools"]["en"]
+        ):
+            raise ValueError(f"step {i + 1}: Japanese and English differ in tools/check")
         if not str(s.get("keyframe", "")).strip():
             raise ValueError(f"step {i + 1}: keyframe asset key missing")
         prev_end = s["end"]

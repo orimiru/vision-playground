@@ -1,0 +1,16 @@
+{
+  "sample": "gel-loading",
+  "kind": "manual-annotation",
+  "writtenBy": "reviewer (coding agent), from contact sheets of the published clip, 2026-12-31 — not model output, used only for evaluation",
+  "note": "Real-time footage of a lecturer; between actions the hands gesture while she explains.",
+  "steps": [
+    { "start": 0.0, "end": 12.0, "en": "Take the gel tray, with the set gel in it, out of the casting stand.", "ja": "固まったゲルの入ったゲルトレイを、ゲル作製台から取り出す。" },
+    { "start": 12.0, "end": 29.0, "en": "Carry the gel tray to the electrophoresis tank and lower it into the tank.", "ja": "ゲルトレイを電気泳動槽まで運び、槽の中に置く。" },
+    { "start": 29.0, "end": 52.0, "en": "Pour running buffer from the measuring cylinder into the tank until the gel is covered.", "ja": "メスシリンダーから泳動バッファーを槽に注ぎ、ゲルが浸るまで入れる。" },
+    { "start": 52.0, "end": 60.0, "en": "Pick up the micropipette and set the volume by turning the dial.", "ja": "マイクロピペットを取り、ダイヤルを回して容量を合わせる。" },
+    { "start": 60.0, "end": 70.4, "en": "Press the pipette onto a disposable tip from the tip box.", "ja": "チップボックスのチップにピペットを押し当てて装着する。" },
+    { "start": 70.4, "end": 77.0, "en": "Draw up the sample from a tube in the rack.", "ja": "ラックのチューブからサンプルを吸い取る。" },
+    { "start": 77.0, "end": 84.0, "en": "Lower the tip into a well of the gel and dispense the sample.", "ja": "チップの先をゲルのウェルに入れ、サンプルを注入する。" },
+    { "start": 84.0, "end": 88.9, "en": "Open the tip box for the next tip.", "ja": "次のチップのためにチップボックスのふたを開ける。" }
+  ]
+}

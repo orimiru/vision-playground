@@ -40,7 +40,7 @@ Scan with a phone camera to open the site.
 | 14 | Count Anything | Tap one object. Every similar object is found and counted. |
 | 15 | Room 3D (beta) | A few hundred photos taken while walking become a 3D model of the space that you can look around in. |
 | 16 | Motion Coach (beta) | AI reads a person's movement from video and turns it into numbers: joint angles, repetitions, tempo and time spent in each posture. |
-| 17 | Video to Manual (beta) | AI splits a work video into steps and drafts an illustrated procedure. |
+| 17 | Video to Manual (beta) | AI watches a work video with no captions and no sound, and drafts the procedure. |
 
 Every demo states how its results are produced: **Precomputed AI Results**,
 **Interactive Analysis** (computed live in your browser from stored results) or

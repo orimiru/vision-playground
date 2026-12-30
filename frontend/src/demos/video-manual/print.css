@@ -57,6 +57,10 @@
     font-size: 13pt;
     margin: 0 0 1.5mm;
   }
+  .vm-print-root .vm-print-extra {
+    font-size: 10pt;
+    margin: 1mm 0 0;
+  }
   .vm-print-root .vm-print-time,
   .vm-print-root .vm-print-edited {
     font-size: 9pt;

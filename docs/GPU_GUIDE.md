@@ -45,7 +45,7 @@ invalidate caches — bump `VERSION` if a shared change alters outputs.
 | count-anything | SAM 2.1 Hiera-L (fp32) → DINOv2 ViT-B/14 (fp16), sequential | 4–8 s (first sample includes model load) | ≈ 3.8 GB |
 | change-detection | DINOv2 ViT-B/14 (fp16) | 2–4 s | ≈ 0.5 GB |
 | image-to-3d | TRELLIS-image-large + DINOv2-reg-L + BiRefNet (child process) | 48–71 s | 8.7–10.8 GB (device peak) |
-| video-manual | DINOv2 ViT-B/14 → Qwen3-VL-8B (4-bit LM, child process) | 37–62 s | 6.3 GB |
+| video-manual | DINOv2 ViT-B/14 → Qwen3.5-9B (8-bit LM, child process); 4-bit NF4 breaks this model's output | 180–263 s generation per sample | 13.3 GB allocated / 13.6 GB reserved |
 | product-studio | BiRefNet_HR fp16 (child process) | 6–7 s | 5.1 GB |
 | find-anything | SAM 2.1 Hiera-L (fp32) → SigLIP 2 So400m (fp16) | 7–10 s | 3.8 GB |
 | empty-room | Grounding DINO + SAM 2.1 + LaMa (runner) → SDXL inpainting (child process) | 82–254 s (≈ 5.6 s per SDXL job, 8–28 jobs) | runner 3.3 GB; SDXL worker 9.3 GB allocated / 10.5 GB reserved |

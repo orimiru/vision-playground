@@ -9,6 +9,7 @@ import type { DemoProps } from '@/types/demo'
 import {
   buildMarkdown,
   bytesToBase64,
+  currentNoteIndex,
   currentStepIndex,
   formatClock,
   formatDuration,
@@ -22,11 +23,12 @@ import {
   type StepText,
 } from './logic'
 import './print.css'
-import { signalFileSchema, stepsFileSchema, type Lang, type SignalFile, type Step, type StepsFile } from './types'
+import { notesFileSchema, signalFileSchema, stepsFileSchema, type Lang, type NotesFile, type SignalFile, type Step, type StepsFile } from './types'
 
 interface Loaded {
   doc: StepsFile
   signal: SignalFile
+  notes: NotesFile
 }
 
 type Edits = Record<Lang, Record<number, StepText>>
@@ -137,14 +139,15 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
     if (!manifest) return
     const ac = new AbortController()
     ;(async () => {
-      const [rawSteps, rawSignal] = await Promise.all([
+      const [rawSteps, rawSignal, rawNotes] = await Promise.all([
         fetchJson(assetUrl(manifest, assetBase, 'steps'), ac.signal),
         fetchJson(assetUrl(manifest, assetBase, 'signal'), ac.signal),
+        fetchJson(assetUrl(manifest, assetBase, 'notes'), ac.signal),
       ])
       const doc = stepsFileSchema.parse(rawSteps)
       for (const s of doc.steps) assetUrl(manifest, assetBase, s.keyframe)
       assetUrl(manifest, assetBase, 'video')
-      setData({ doc, signal: signalFileSchema.parse(rawSignal) })
+      setData({ doc, signal: signalFileSchema.parse(rawSignal), notes: notesFileSchema.parse(rawNotes) })
     })().catch((e: unknown) => {
       if (!ac.signal.aborted) setError(e instanceof Error ? e.message : String(e))
     })
@@ -221,7 +224,9 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
         }} />
   if (!data || !steps) return <LoadingState />
 
-  const { doc, signal } = data
+  const { doc, signal, notes } = data
+  const currentNote = currentNoteIndex(notes.notes, time)
+  const quality = doc.review ? ui('quality', { right: doc.review.right, total: steps.length, partly: doc.review.partly, wrong: doc.review.wrong }) : ui('qualityNone')
   const keyframeUrl = (s: Step) => assetUrl(manifest, assetBase, s.keyframe)
   const sourceLine = `${manifest.source.description} — ${manifest.source.license}${manifest.source.url ? ` — ${manifest.source.url}` : ''}`
   const anyEdited = texts.some((t) => t.edited)
@@ -229,7 +234,7 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
 
   const setEdit = (step: Step, patch: Partial<StepText>) =>
     setEdits((prev) => {
-      const base = prev[lang][step.index] ?? { title: step.title[lang], instruction: step.instruction[lang] }
+      const base = prev[lang][step.index] ?? { title: step.title[lang], instruction: step.instruction[lang], check: step.check[lang] }
       return { ...prev, [lang]: { ...prev[lang], [step.index]: { ...base, ...patch } } }
     })
   const restore = (step: Step) =>
@@ -249,7 +254,7 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
     lang,
     duration: doc.duration,
     source: sourceLine,
-    steps: steps.map((s, i) => ({ index: s.index, start: s.start, end: s.end, ...texts[i]!, image: images[i] })),
+    steps: steps.map((s, i) => ({ index: s.index, start: s.start, end: s.end, ...texts[i]!, tools: s.tools[lang], image: images[i] })),
     labels: {
       step: ui('stepWord'),
       time: ui('manualTime'),
@@ -257,6 +262,9 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
       aiNotice: ui('manualNotice'),
       source: ui('manualSource'),
       totalTime: ui('totalTime'),
+      tools: ui('tools'),
+      check: ui('check'),
+      quality,
     },
   })
 
@@ -356,9 +364,17 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
               <ResetButton onClick={reset} disabled={!anyEdited && editing === null} />
             </div>
           </div>
-          <p className="rounded-lg border border-warn/40 px-3 py-2 text-xs leading-relaxed text-warn" data-testid="vm-ai-note">
-            {ui('aiNote')}
-          </p>
+          <div className="card flex flex-col gap-2 p-4 text-sm leading-relaxed" data-testid="vm-evidence">
+            <p className="font-medium" data-testid="vm-inputs">
+              {ui('inputsNote')}
+            </p>
+            <p className="text-muted" data-testid="vm-quality">
+              {quality}
+            </p>
+            <p className="text-xs text-warn" data-testid="vm-ai-note">
+              {ui('aiNote')}
+            </p>
+          </div>
 
           <ol ref={listRef} className="flex flex-col gap-2 lg:max-h-[70dvh] lg:overflow-y-auto lg:pr-1" aria-label={ui('steps')} data-testid="vm-steps">
             {steps.map((s, i) => {
@@ -383,12 +399,32 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
                       <span className="mt-0.5 block text-sm leading-relaxed text-muted" data-testid={`vm-instruction-${s.index}`}>
                         {text.instruction}
                       </span>
+                      {text.check && (
+                        <span className="mt-1 block text-sm leading-relaxed text-muted" data-testid={`vm-check-${s.index}`}>
+                          <span className="text-faint">✓ {ui('check')}: </span>
+                          {text.check}
+                        </span>
+                      )}
+                      {s.tools[lang].length > 0 && (
+                        <span className="mt-1.5 flex flex-wrap gap-1" data-testid={`vm-tools-${s.index}`}>
+                          {s.tools[lang].map((tool) => (
+                            <span key={tool} className="rounded-full border border-line-strong px-2 py-0.5 text-xs text-muted">
+                              {tool}
+                            </span>
+                          ))}
+                        </span>
+                      )}
                     </span>
                   </button>
                   <div className="flex flex-wrap items-center gap-2 px-3 pb-3">
                     {text.edited && (
                       <span className="rounded-full border border-positive/50 px-2 py-0.5 text-xs text-positive" data-testid={`vm-edited-${s.index}`}>
                         ✎ {ui('edited')}
+                      </span>
+                    )}
+                    {!text.edited && s.review && s.review !== 'right' && (
+                      <span className="rounded-full border border-warn/50 px-2 py-0.5 text-xs text-warn" data-testid={`vm-review-${s.index}`}>
+                        {ui(s.review === 'wrong' ? 'reviewWrong' : 'reviewPartly')}
                       </span>
                     )}
                     <span className="flex-1" />
@@ -425,6 +461,17 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
                           data-testid={`vm-input-instruction-${s.index}`}
                         />
                       </label>
+                      <label className="flex flex-col gap-1 text-xs text-muted">
+                        {ui('checkField')}
+                        <input
+                          type="text"
+                          value={edits[lang][s.index]?.check ?? s.check[lang]}
+                          maxLength={300}
+                          onChange={(e) => setEdit(s, { check: e.target.value })}
+                          className="min-h-11 rounded-lg border border-line-strong bg-ink px-3 text-base text-text"
+                          data-testid={`vm-input-check-${s.index}`}
+                        />
+                      </label>
                     </div>
                   )}
                 </li>
@@ -458,6 +505,27 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
           <SignalChart signal={signal} duration={doc.duration} time={time} onSeek={seek} ui={ui} />
         </section>
       </div>
+
+      <section className="card p-4" data-testid="vm-notes">
+        <h3 className="text-sm font-medium">{ui('notesTitle')}</h3>
+        <p className="mb-3 mt-1 text-xs leading-relaxed text-muted">{ui('notesBody', { n: notes.framesPerNote, windows: notes.notes.length })}</p>
+        <ol className="flex max-h-80 flex-col gap-1 overflow-y-auto pr-1">
+          {notes.notes.map((n, i) => (
+            <li key={n.start}>
+              <button
+                type="button"
+                onClick={() => seek(Math.min(n.start + 0.02, (n.start + n.end) / 2))}
+                aria-current={i === currentNote ? 'true' : undefined}
+                className={`flex min-h-11 w-full items-start gap-3 rounded-lg border px-3 py-2 text-left text-sm leading-relaxed ${i === currentNote ? 'border-accent text-text' : 'border-line text-muted'}`}
+                data-testid={`vm-note-${i + 1}`}
+              >
+                <span className={`shrink-0 font-mono text-xs leading-6 ${i === currentNote ? 'text-accent' : 'text-faint'}`}>{formatClock(n.start)}</span>
+                <span className="min-w-0">{n.text[lang]}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section className="card p-4">
         <h3 className="text-sm font-medium">{ui('gallery')}</h3>
@@ -507,6 +575,12 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
             {printDoc.labels.totalTime}: {formatDuration(doc.duration, lang)}
             <br />
             {printDoc.labels.source}: {sourceLine}
+            {printDoc.labels.quality && (
+              <>
+                <br />
+                {printDoc.labels.quality}
+              </>
+            )}
           </p>
           {printDoc.steps.map((s) => (
             <div key={s.index} className="vm-print-step">
@@ -517,6 +591,16 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
                   {s.edited && <span className="vm-print-edited">{printDoc.labels.edited}</span>}
                 </h2>
                 <p>{s.instruction}</p>
+                {s.tools.length > 0 && (
+                  <p className="vm-print-extra">
+                    <strong>{printDoc.labels.tools}:</strong> {s.tools.join(lang === 'ja' ? '、' : ', ')}
+                  </p>
+                )}
+                {s.check && (
+                  <p className="vm-print-extra">
+                    <strong>{printDoc.labels.check}:</strong> {s.check}
+                  </p>
+                )}
                 <p className="vm-print-time">
                   {printDoc.labels.time}: {formatClock(s.start)}–{formatClock(s.end)} ({formatDuration(s.end - s.start, lang)})
                 </p>

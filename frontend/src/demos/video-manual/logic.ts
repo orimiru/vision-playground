@@ -55,15 +55,18 @@ export function formatDuration(seconds: number, lang: Lang): string {
 export interface StepText {
   title: string
   instruction: string
+  /** "What to see when done" — may be empty. */
+  check: string
 }
 
 /** Text shown for a step: the person's edit if there is one, otherwise the model output. */
 export function resolveText(step: Step, lang: Lang, edit: StepText | undefined): StepText & { edited: boolean } {
-  const original = { title: step.title[lang], instruction: step.instruction[lang] }
+  const original = { title: step.title[lang], instruction: step.instruction[lang], check: step.check[lang] }
   if (!edit) return { ...original, edited: false }
   const title = edit.title.trim() || original.title
   const instruction = edit.instruction.trim() || original.instruction
-  return { title, instruction, edited: title !== original.title || instruction !== original.instruction }
+  const check = edit.check.trim() // the check may be deleted on purpose
+  return { title, instruction, check, edited: title !== original.title || instruction !== original.instruction || check !== original.check }
 }
 
 /**
@@ -83,6 +86,7 @@ export interface ManualStep extends StepText {
   start: number
   end: number
   edited: boolean
+  tools: readonly string[]
   /** Image URL or data URI of the keyframe. */
   image?: string
 }
@@ -94,6 +98,10 @@ export interface ManualLabels {
   aiNotice: string
   source: string
   totalTime: string
+  tools: string
+  check: string
+  /** Quality statement (reviewer's counts), already plain text; '' to omit. */
+  quality: string
 }
 
 export interface ManualDoc {
@@ -115,7 +123,9 @@ export function buildMarkdown(doc: ManualDoc): string {
   const L = doc.labels
   const out: string[] = [`# ${escapeMarkdown(doc.title)}`, '', `> ${escapeMarkdown(L.aiNotice)}`, '']
   out.push(`- ${escapeMarkdown(L.totalTime)}: ${escapeMarkdown(formatDuration(doc.duration, doc.lang))}`)
-  out.push(`- ${escapeMarkdown(L.source)}: ${escapeMarkdown(doc.source)}`, '')
+  out.push(`- ${escapeMarkdown(L.source)}: ${escapeMarkdown(doc.source)}`)
+  if (L.quality) out.push(`- ${escapeMarkdown(L.quality)}`)
+  out.push('')
   const refs: string[] = []
   for (const s of doc.steps) {
     const mark = s.edited ? ` *(${escapeMarkdown(L.edited)})*` : ''
@@ -125,6 +135,9 @@ export function buildMarkdown(doc: ManualDoc): string {
       refs.push(`[step-${s.index}]: ${s.image}`)
     }
     out.push(escapeMarkdown(s.instruction), '')
+    if (s.tools.length) out.push(`- **${escapeMarkdown(L.tools)}**: ${s.tools.map(escapeMarkdown).join(doc.lang === 'ja' ? '、' : ', ')}`)
+    if (s.check) out.push(`- **${escapeMarkdown(L.check)}**: ${escapeMarkdown(s.check)}`)
+    if (s.tools.length || s.check) out.push('')
     out.push(`*${escapeMarkdown(L.time)}: ${formatClock(s.start)}–${formatClock(s.end)} (${escapeMarkdown(formatDuration(s.end - s.start, doc.lang))})*`, '')
   }
   if (refs.length) out.push(...refs, '')
@@ -149,4 +162,11 @@ export function seriesPoints(values: readonly number[], dt: number, duration: nu
   return values
     .map((v, k) => `${((Math.min(k * dt, duration) / duration) * width).toFixed(1)},${(height - (Math.min(Math.max(v, 0), top) / top) * height).toFixed(1)}`)
     .join(' ')
+}
+
+/** Index of the observation note covering time t (notes are contiguous windows); -1 when there are none. */
+export function currentNoteIndex(notes: readonly { start: number; end: number }[], t: number): number {
+  if (notes.length === 0) return -1
+  const i = notes.findIndex((n) => t < n.end)
+  return i === -1 ? notes.length - 1 : i
 }

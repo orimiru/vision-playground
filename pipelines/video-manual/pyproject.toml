@@ -15,7 +15,7 @@ dependencies = [
 [tool.uv]
 package = false
 
-# Same CUDA 13.0 wheels as the root project (RTX 5080 needs CUDA >= 12.8 builds).
+# Same CUDA 13.0 wheels as the root project (the project GPU needs CUDA >= 12.8 builds).
 [[tool.uv.index]]
 name = "pytorch-cu130"
 url = "https://download.pytorch.org/whl/cu130"
