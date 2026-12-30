@@ -56,7 +56,7 @@
     "on-device": "On-device AI",
     "precomputedHint": "Results were inferred ahead of time and are loaded here. No model is running right now.",
     "interactiveHint": "Computed live on your device from stored results.",
-    "on-deviceHint": "An AI model is running on your device. Nothing is sent anywhere."
+    "on-deviceHint": "When you start a “try it yourself” mode (your own photo or camera), a small AI model runs on your device. Nothing is sent anywhere."
   },
   "demo": {
     "back": "Back to Playground",

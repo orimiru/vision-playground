@@ -6,6 +6,8 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ### 2026-12-29 — First impressions, on `dev`
 
+- `anomaly-inspect`: "Try it with your own photos" (On-device AI) — register 2–8 good photos, check another, heat map of areas that differ; reproducible int8 export script; `PhotoInput` gains an optional `multiple`.
+- The shared on-device badge hint no longer reads as if AI were running before the visitor starts it.
 - `paper-to-excel`: "Try it with your own photo" (On-device AI) — in-browser OCR with PP-OCRv5 mobile models, TypeScript ports of page detection, rectification, lighting normalisation and ruled-grid detection, manual four-corner fallback, text-line list fallback, doubtful-reading warning.
 - Shared on-device runtime (`src/lib/ondevice`, `OnDevice` / `PhotoInput` components, `docs/ONDEVICE.md`) and `product-studio` 1.1.0: "Try it with your own photo" — the cut-out is computed in the browser by U²-Netp; nothing is downloaded before an explicit tap (19 MB), cached afterwards.
 - `video-manual` v2: the captioned samples are replaced by two caption-free work clips; six-stage watch → plan → write pipeline on Qwen3.5-9B; per-step tools and check point; the model's observation notes are shown; reference procedures and per-step verdicts, with the counts on the page (3 right / 4 partly / 3 wrong of 10); stays beta.

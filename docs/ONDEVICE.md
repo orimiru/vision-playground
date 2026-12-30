@@ -154,3 +154,9 @@ bundle; only the `ondevice.*` strings (≈ 6 kB for both languages) are in the m
 - There is no main-thread fallback: a browser without module workers gets `unsupported` /
   `runtime`.
 - One thread only. A model that needs > ~8 s per run on a desktop core is not usable here.
+
+## Users so far
+
+- **product-studio** — one model, one run per photo; the reference shape (`OwnPhotoPanel.tsx`, `ownPhoto.ts`).
+- **paper-to-excel** — two models in one worker (det + rec, dynamic input shapes, ~65 sequential runs), extra verified files (dictionary) fetched with `fetchVerified`, and a demo-owned worker for heavy classical pre/post-processing (`cv.worker.ts`).
+- **anomaly-inspect** — `PhotoInput` with `multiple` (one `onPhoto` call per file); a weightless ONNX graph loaded as a second "model" to run matrix work in the worker (`patch-search.onnx`).

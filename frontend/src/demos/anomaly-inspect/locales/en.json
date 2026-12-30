@@ -5,7 +5,8 @@
     "Tap a photo in the list: the places the AI finds “not like the usual” light up in red.",
     "“With answer” overlays the defect location recorded in the dataset (cyan line) so you can compare.",
     "Drag the threshold: verdicts and totals update instantly. Lower catches more defects and raises more false alarms.",
-    "Switch products with the buttons at the top."
+    "Switch products with the buttons at the top.",
+    "“Try it with your own photos” at the bottom: register a few photos of a good item and check another one. A small model runs in your browser; nothing is uploaded."
   ],
   "howItWorks": [
     { "title": "Remember good products only", "body": "A few hundred photos of good products go through a vision model (DINOv2). The features of every small patch of every photo are stored as a “memory of good”. No photo of a defect is used, and the model itself is not trained further." },
@@ -24,10 +25,11 @@
     "Anomaly: cosine distance from each patch to its nearest neighbour in the memory. Image score = mean of the top 1 % of patches.",
     "Default threshold: mean + 3σ of the held-out good scores. Scores are rescaled linearly so that this value reads 50.",
     "Evaluation: every test image of the VisA dataset's official split (1cls). The AUROC shown is threshold-free and is computed on all test images, not only the published ones.",
-    "Browser: receives the scores of all test images and patch-level anomaly maps (uint8) of the published photos; does verdicts, totals and heat-map rendering."
+    "Browser: receives the scores of all test images and patch-level anomaly maps (uint8) of the published photos; does verdicts, totals and heat-map rendering.",
+    "Your own photos (On-device AI): DINOv2 ViT-S/14, quantised to int8 (24 MB), on ONNX Runtime Web (WebAssembly, one thread). Input at 448 px on the short side; memory = every patch of the 2–8 registered photos; same distance and score definition; default threshold = 1.15 × the mean leave-one-out score of the registered photos."
   ],
   "limits": [
-    "The photos are fixed samples from a public dataset. Your own photos cannot be inspected on this page — that needs GPU pre-computation.",
+    "The photos above are fixed samples from a public dataset, computed in advance. “Try it with your own photos” uses a much smaller model and a handful of photos, so it is rougher: on the same public dataset it ranked good and defective photos less reliably than the prepared results, and with hand-held photos it got worse again. On your own photos it was not measured at all.",
     "There are misses and false alarms. For cashews and capsules in particular, 20–30 % of defects — holes and bubbles a few pixels wide — are missed at the default threshold. The totals and the list show this as it is.",
     "It reacts to anything unusual. Stains on the background mat or a change in lighting also turn red, and that is the main cause of false alarms.",
     "It assumes photos taken with consistent lighting, position and background. If the setup changes, the good photos must be retaken.",
@@ -79,6 +81,56 @@
     "legendGood": "good (bottom)",
     "legendThreshold": "threshold",
     "metrics": "Threshold-free: image-level AUROC {{auroc}}, pixel-level AUROC {{pixel}} (all test photos; 1.0 is perfect, 0.5 is guessing)",
-    "attribution": "Photos: Visual Anomaly (VisA) dataset (Zou et al., Amazon), CC BY 4.0 — resized and re-encoded. Heat maps and scores added by this project."
+    "attribution": "Photos: Visual Anomaly (VisA) dataset (Zou et al., Amazon), CC BY 4.0 — resized and re-encoded. Heat maps and scores added by this project.",
+    "own": {
+      "title": "Try it with your own photos",
+      "teaser": "Register a few photos of an item that is fine, then check another photo. Everything runs inside your browser.",
+      "open": "Open",
+      "close": "Close",
+      "intro": "Take a few photos of an item that is fine, then one more photo to check: the areas that differ from your good photos light up. A small AI model ({{mb}} MB; {{total}} MB in total with the runtime it needs, downloaded once) runs inside your browser. Your photos are not uploaded and not stored.",
+      "caveatShoot": "Register {{n}} or more photos of the good item, taken from the same distance and angle on a plain background, and take the photo to check the same way. With one or two photos the result is fragile.",
+      "caveatSmall": "This is a much smaller model than the one behind the samples above, and it learns from a handful of photos instead of hundreds. The accuracy figures on this page (AUROC) belong to the prepared results only; nothing was measured for your photos.",
+      "caveatFails": "Small things are often missed: dots, hairline scratches, small bubbles, a small part that sits slightly off. And anything that changed in the frame lights up too — background, shadows, lighting, where the item sits.",
+      "caveatThreshold": "The threshold is a rough default worked out from your good photos alone. Treat it as a starting point to adjust, not as a pass/fail judgement.",
+      "step1": "1. Register photos of a good item ({{n}} or more recommended, up to {{max}})",
+      "countNone": "No photo registered yet.",
+      "countOne": "1 photo registered. Add at least one more.",
+      "countFew": "{{k}} photos registered. {{n}} or more give steadier results.",
+      "countOk": "{{k}} photos registered.",
+      "looNote": "The number on each photo is its own score against the other registered photos. A photo with a much higher number than the rest was probably taken differently.",
+      "looHint": "Score of this photo against the other registered photos",
+      "goodAlt": "Registered good photo {{i}}",
+      "remove": "Remove good photo {{i}}",
+      "removeAll": "Remove all photos",
+      "full": "{{max}} photos are registered, which is the maximum. Remove one to add another.",
+      "skipped": "Not added: {{n}}. At most {{max}} photos can be registered.",
+      "step2": "2. Check another photo",
+      "needMore": "Register at least {{min}} good photos first. The comparison and its threshold need more than one.",
+      "progressGood": "Learning good photo {{i}} of {{n}} on this device…",
+      "progressCheck": "Comparing with your good photos on this device…",
+      "banner": "Computed just now in your browser by a small model, from your own photos. It is rougher than the prepared samples above.",
+      "stageLabel": "Your photo. Coloured areas differ from your good photos",
+      "viewHeat": "Differences",
+      "done": "Compared with {{k}} good photos on this device in {{s}} s",
+      "readingLabel": "Compared with your good photos",
+      "above": "Above the threshold: some areas differ",
+      "below": "Below the threshold: no large difference",
+      "score": "Difference score",
+      "threshold": "Threshold (rough default: 50)",
+      "thresholdNote": "50 is 1.15 × the average score your {{k}} good photos get against each other. Lower it to colour more, raise it to colour less.",
+      "thresholdReset": "Back to 50",
+      "disclaimer": "Coloured areas are “areas that differ from your good photos”. They do not prove a fault, and a photo without colour does not prove the item is fine.",
+      "sampleSwitchNote": "Switching the sample product at the top, or leaving this page, clears your photos and stops the model.",
+      "failure": {
+        "photo": {
+          "title": "A photo could not be opened",
+          "body": "Choose JPEG, PNG or WebP images. Some formats (such as HEIC or RAW) cannot be read by every browser."
+        },
+        "runtime": {
+          "title": "The comparison could not be computed",
+          "body": "The device may be short of memory. Close other tabs and try again, or register fewer photos. The samples above work as usual."
+        }
+      }
+    }
   }
 }
