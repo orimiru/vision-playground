@@ -52,7 +52,7 @@ def contact_sheet(doc: dict, signal: dict, keyframes: list[Image.Image], path: P
     """One row per step: keyframe, times, English and Japanese text. The plot shows the change
     signal (blue), motion energy (grey), threshold (orange), boundaries (red; grey = forced by
     the maximum step length) and keyframe positions (green dots)."""
-    width, row_h, kf_w = 1200, 190, 300
+    width, row_h, kf_w = 1200, 210, 300
     f, fb = _font(15), _font(17)
     sheet = Image.new("RGB", (width, 60 + 170 + row_h * len(doc["steps"])), "white")
     d = ImageDraw.Draw(sheet)
@@ -70,8 +70,36 @@ def contact_sheet(doc: dict, signal: dict, keyframes: list[Image.Image], path: P
             *textwrap.wrap(s["instruction"]["en"], 100),
             f"JA  {s['title']['ja']}",
             *textwrap.wrap(s["instruction"]["ja"], 52),
+            *textwrap.wrap("tools: " + ", ".join(s["tools"]["en"]) + "  |  check: " + s["check"]["en"], 100),
         ]
-        for j, line in enumerate(lines[:8]):
+        for j, line in enumerate(lines[:9]):
             d.text((kf_w + 30, y0 + 4 + j * 22), line, fill="black", font=fb if line[:2] in ("EN", "JA") else f)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(path, quality=88)
+
+
+def evidence_sheet(doc: dict, step_frames: list[list[Image.Image]], path: Path) -> None:
+    """One block per step: the frames the model was shown when it wrote the step, and what it
+    wrote (English, Japanese, tools, check). This is what a reviewer judges against."""
+    width, f, fb = 1680, _font(15), _font(17)
+    fh = max(im.height for frames in step_frames for im in frames)
+    block = fh + 150
+    sheet = Image.new("RGB", (width, 40 + block * len(doc["steps"])), "white")
+    d = ImageDraw.Draw(sheet)
+    d.text((12, 8), f"{doc['task']['en']}  /  {doc['task']['ja']}   (text {doc['textHash']})", fill="black", font=fb)
+    for i, (s, frames) in enumerate(zip(doc["steps"], step_frames, strict=True)):
+        y0 = 40 + i * block
+        for j, im in enumerate(frames):
+            sheet.paste(im, (10 + j * (im.width + 6), y0))
+        lines = [
+            f"{s['index']}. {s['start']:.1f}–{s['end']:.1f} s   EN  {s['title']['en']}  —  {s['instruction']['en']}"[
+                :200
+            ],
+            f"      tools: {', '.join(s['tools']['en'])}   check: {s['check']['en']}"[:200],
+            f"      JA  {s['title']['ja']}  —  {s['instruction']['ja']}"[:110],
+            f"      道具: {'、'.join(s['tools']['ja'])}   確認: {s['check']['ja']}"[:110],
+        ]
+        for j, line in enumerate(lines):
+            d.text((12, y0 + fh + 8 + j * 26), line, fill="black", font=f)
     path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(path, quality=88)

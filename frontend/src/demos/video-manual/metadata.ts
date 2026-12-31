@@ -5,14 +5,17 @@ const metadata: DemoMetadata = {
   order: 17,
   category: 'video',
   tags: ['video', 'manual', 'procedure', 'vision-language'],
-  technologies: ['DINOv2', 'Change-point detection', 'Qwen3-VL', 'HTML5 Video', 'SVG'],
+  technologies: ['Qwen3.5 (vision-language)', 'DINOv2', 'HTML5 Video', 'SVG'],
   inferenceModes: ['precomputed', 'interactive'],
-  thumbnail: 'demos/video-manual/syphon-coffee/thumb.webp',
-  sampleOrder: ['syphon-coffee', 'chip-polishing', 'slicing-steak'],
+  thumbnail: 'demos/video-manual/laptop-service/thumb.webp',
+  sampleOrder: ['laptop-service', 'gel-loading'],
   hasSamples: true,
   status: 'beta', // generated step text is draft quality (see docs/demos/video-manual.md)
+  // Held back from the published site until footage that gives a presentable result is ready
+  // (owner's decision, 2026-12-31; docs/TASKS.md P1-13). Delete this line to publish it again.
+  unlisted: true,
   supportedDevices: ['mobile', 'desktop'],
-  version: '1.0.0',
+  version: '2.0.0',
 }
 
 export default metadata

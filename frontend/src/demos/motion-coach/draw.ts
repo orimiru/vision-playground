@@ -39,11 +39,11 @@ const JOINT_TONE: ReadonlyArray<readonly [number, Tone]> = [
 ]
 
 /** Draw the pose over a canvas that has the same aspect ratio as the video frame. */
-export function drawSkeleton(ctx: CanvasRenderingContext2D, landmarks: readonly Landmark[], width: number, height: number): void {
+export function drawSkeleton(ctx: CanvasRenderingContext2D, landmarks: readonly Landmark[], width: number, height: number, minVisibility: number = MIN_VISIBILITY, withNose = true): void {
   ctx.clearRect(0, 0, width, height)
   if (!landmarks.length) return
   const unit = Math.max(2, Math.min(width, height) / 110)
-  const seen = (i: number) => (landmarks[i]?.visibility ?? 1) >= MIN_VISIBILITY
+  const seen = (i: number) => (landmarks[i]?.visibility ?? 1) >= minVisibility
   ctx.lineCap = 'round'
   ctx.lineWidth = unit
   for (const [a, b, tone] of BONES) {
@@ -61,7 +61,7 @@ export function drawSkeleton(ctx: CanvasRenderingContext2D, landmarks: readonly 
   }
   for (const [i, tone] of JOINT_TONE) {
     const p = landmarks[i]
-    if (!p) continue
+    if (!p || (i === LM.nose && !withNose)) continue
     ctx.globalAlpha = seen(i) ? 1 : 0.3
     ctx.fillStyle = '#050607'
     ctx.beginPath()
@@ -145,4 +145,160 @@ export function drawSeries(canvas: HTMLCanvasElement, series: readonly SeriesPoi
     }
     ctx.stroke()
   }
+}
+
+/** A small number label on the video overlay (e.g. the knee angle next to the knee). */
+export function drawBadge(ctx: CanvasRenderingContext2D, x: number, y: number, text: string, width: number, height: number, color: string = COLOR.center): void {
+  const size = Math.max(11, Math.round(Math.min(width, height) / 26))
+  ctx.font = `600 ${size}px ui-monospace, Menlo, Consolas, monospace`
+  const w = ctx.measureText(text).width + size * 0.8
+  const h = size * 1.5
+  // keep the label inside the frame
+  const bx = Math.min(width - w - 2, Math.max(2, x))
+  const by = Math.min(height - h - 2, Math.max(2, y - h / 2))
+  ctx.fillStyle = 'rgba(5, 6, 7, 0.78)'
+  ctx.beginPath()
+  ctx.roundRect?.(bx, by, w, h, size * 0.35)
+  if (!ctx.roundRect) ctx.rect(bx, by, w, h)
+  ctx.fill()
+  ctx.fillStyle = color
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(text, bx + size * 0.4, by + h / 2 + 0.5)
+}
+
+/** Trunk line from the hips to the shoulders, with a dashed vertical to read the lean against. */
+export function drawLeanGuide(ctx: CanvasRenderingContext2D, landmarks: readonly Landmark[], width: number, height: number, minVisibility: number): { x: number; y: number } | null {
+  const mid = (a: number, b: number) => {
+    const pts = [landmarks[a], landmarks[b]].filter((p): p is Landmark => !!p && (p.visibility ?? 1) >= minVisibility)
+    if (!pts.length) return null
+    return { x: (pts.reduce((s, p) => s + p.x, 0) / pts.length) * width, y: (pts.reduce((s, p) => s + p.y, 0) / pts.length) * height }
+  }
+  const hip = mid(LM.leftHip, LM.rightHip)
+  const shoulder = mid(LM.leftShoulder, LM.rightShoulder)
+  if (!hip || !shoulder) return null
+  const len = Math.hypot(shoulder.x - hip.x, shoulder.y - hip.y)
+  ctx.lineWidth = Math.max(2, Math.min(width, height) / 160)
+  ctx.setLineDash([6, 6])
+  ctx.strokeStyle = COLOR.center
+  ctx.globalAlpha = 0.7
+  ctx.beginPath()
+  ctx.moveTo(hip.x, hip.y)
+  ctx.lineTo(hip.x, hip.y - len)
+  ctx.stroke()
+  ctx.setLineDash([])
+  ctx.globalAlpha = 1
+  ctx.strokeStyle = COLOR.positive
+  ctx.lineWidth = Math.max(3, Math.min(width, height) / 100)
+  ctx.beginPath()
+  ctx.moveTo(hip.x, hip.y)
+  ctx.lineTo(shoulder.x, shoulder.y)
+  ctx.stroke()
+  return shoulder
+}
+
+export interface TimelineOptions {
+  /** One value per video frame; null = not measured. */
+  values: ReadonlyArray<number | null>
+  /** Optional per-side traces drawn thinner behind the main line. */
+  left?: ReadonlyArray<number | null>
+  right?: ReadonlyArray<number | null>
+  range: readonly [number, number]
+  /** Shaded spans (repetitions), in frames. */
+  spans: ReadonlyArray<{ start: number; end: number; ok: boolean }>
+  /** The adjustable target / caution line, in degrees. */
+  target: number
+  /** Current frame (playhead). */
+  frame: number
+}
+
+/** The whole clip as one curve, with repetitions shaded, the target line and a playhead. */
+export function drawTimeline(canvas: HTMLCanvasElement, o: TimelineOptions): void {
+  const { width, height, ctx } = fitCanvas(canvas)
+  if (!ctx || !width || !height) return
+  ctx.clearRect(0, 0, width, height)
+  const n = o.values.length
+  if (n < 2) return
+  const padL = 30
+  const padR = 6
+  const padY = 8
+  const plotW = width - padL - padR
+  const plotH = height - padY * 2
+  const [lo, hi] = o.range
+  const y = (deg: number) => padY + plotH * (1 - (Math.min(hi, Math.max(lo, deg)) - lo) / (hi - lo))
+  const x = (f: number) => padL + (plotW * f) / (n - 1)
+
+  for (const s of o.spans) {
+    ctx.fillStyle = s.ok ? 'rgba(74, 222, 128, 0.14)' : 'rgba(251, 191, 36, 0.14)'
+    ctx.fillRect(x(s.start), padY, Math.max(1, x(s.end) - x(s.start)), plotH)
+  }
+  ctx.font = '10px ui-monospace, Menlo, Consolas, monospace'
+  ctx.textAlign = 'right'
+  ctx.textBaseline = 'middle'
+  ctx.lineWidth = 1
+  for (const deg of [lo, (lo + hi) / 2, hi]) {
+    ctx.strokeStyle = COLOR.grid
+    ctx.beginPath()
+    ctx.moveTo(padL, Math.round(y(deg)) + 0.5)
+    ctx.lineTo(width - padR, Math.round(y(deg)) + 0.5)
+    ctx.stroke()
+    ctx.fillStyle = COLOR.faint
+    ctx.fillText(`${Math.round(deg)}°`, padL - 5, y(deg))
+  }
+  ctx.setLineDash([4, 4])
+  ctx.strokeStyle = COLOR.center
+  ctx.globalAlpha = 0.8
+  ctx.beginPath()
+  ctx.moveTo(padL, Math.round(y(o.target)) + 0.5)
+  ctx.lineTo(width - padR, Math.round(y(o.target)) + 0.5)
+  ctx.stroke()
+  ctx.setLineDash([])
+  ctx.globalAlpha = 1
+
+  const trace = (values: ReadonlyArray<number | null>, color: string, lineWidth: number, alpha: number) => {
+    ctx.strokeStyle = color
+    ctx.lineWidth = lineWidth
+    ctx.globalAlpha = alpha
+    ctx.lineJoin = 'round'
+    ctx.beginPath()
+    let pen = false
+    for (let f = 0; f < values.length; f++) {
+      const v = values[f]
+      if (v === null || v === undefined) {
+        pen = false
+        continue
+      }
+      if (pen) ctx.lineTo(x(f), y(v))
+      else ctx.moveTo(x(f), y(v))
+      pen = true
+    }
+    ctx.stroke()
+    ctx.globalAlpha = 1
+  }
+  if (o.left) trace(o.left, COLOR.left, 1.25, 0.7)
+  if (o.right) trace(o.right, COLOR.right, 1.25, 0.7)
+  trace(o.values, COLOR.center, 2.25, 1)
+
+  const f = Math.min(n - 1, Math.max(0, o.frame))
+  ctx.strokeStyle = COLOR.positive
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(x(f), padY - 4)
+  ctx.lineTo(x(f), height - padY + 4)
+  ctx.stroke()
+  const v = o.values[f]
+  if (v !== null && v !== undefined) {
+    ctx.fillStyle = COLOR.positive
+    ctx.beginPath()
+    ctx.arc(x(f), y(v), 4, 0, Math.PI * 2)
+    ctx.fill()
+  }
+}
+
+/** Fraction (0–1) of the timeline's plot area at a pointer x, for seeking. */
+export function timelineFraction(canvas: HTMLCanvasElement, clientX: number): number {
+  const r = canvas.getBoundingClientRect()
+  const padL = 30
+  const padR = 6
+  return Math.min(1, Math.max(0, (clientX - r.left - padL) / Math.max(1, r.width - padL - padR)))
 }

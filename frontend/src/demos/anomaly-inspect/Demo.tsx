@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ParameterSlider, ResetButton, Segmented, Stat } from '@/components/Controls'
 import { ImageStage } from '@/components/ImageStage'
-import { ErrorState, LoadingState } from '@/components/States'
+import { ErrorBoundary, ErrorState, LoadingState } from '@/components/States'
 import { useDemoText } from '@/hooks/useDemoText'
 import { fetchBinary, fetchJson } from '@/lib/assets'
 import { ManifestError, typedArrayFor } from '@/lib/manifest'
 import type { DemoProps } from '@/types/demo'
 import { AXIS_END, axisX, dotPlot, initialIndex, isFlagged, LINEAR_END, outcomeOf, paintHeat, polysToPath, tally, upsample, type Outcome } from './logic'
+import OwnPhotosPanel from './OwnPhotosPanel'
 import { itemsFileSchema, sampleDataSchema, type Item, type SampleData } from './types'
 
 type View = 'heat' | 'answer' | 'photo'
@@ -269,6 +270,10 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
         </div>
       </div>
       <p className="text-xs leading-relaxed text-faint" data-testid="attribution">{ui('attribution')}</p>
+      {/* On-device AI, an addition: a failure inside it must not take the samples above with it */}
+      <ErrorBoundary>
+        <OwnPhotosPanel />
+      </ErrorBoundary>
     </div>
   )
 }

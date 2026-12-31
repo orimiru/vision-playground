@@ -2,7 +2,9 @@
 
 Photo of a paper form → editable table → Excel / CSV / JSON, with every cell linked to the
 place on the photo it was read from. Inference modes: **precomputed** (OCR ran offline) +
-**interactive** (linking, editing, totals and file export run in the browser).
+**interactive** (linking, editing, totals and file export run in the browser) + **on-device**
+("Try it with your own photo": two small OCR models run in the visitor's browser — see
+[On-device mode](#on-device-mode-try-it-with-your-own-photo)).
 
 Code: `pipelines/paper-to-excel/` · `frontend/src/demos/paper-to-excel/` ·
 tests `tests/test_paper_to_excel.py`, `frontend/src/demos/paper-to-excel/*.test.ts`,
@@ -100,7 +102,7 @@ Fonts (downloaded from `github.com/google/fonts` at commit
 The fonts are not redistributed (they stay in git-ignored `data/raw/`); only rendered images are
 published, which the OFL does not restrict. Sample documents and photos: CC0-1.0.
 
-## Measured results (2026-12-28, this PC, CPU)
+## Measured results (2026-12-28, CPU)
 
 Against the generator's ground truth. *Normalized* = NFKC + whitespace removed (so `（円）` = `(円)`,
 `A4 500枚` = `A4500枚`); *strict* = raw strings.
@@ -122,7 +124,7 @@ flag is a hint, not a guarantee — the UI and the limitations say so.
 
 Three documents is a sanity check, not a benchmark.
 
-Timing (CPU, Intel Core Ultra 9 285, other jobs running on the machine): worker model load ≈ 1 s
+Timing (a desktop CPU, other jobs running on the machine): worker model load ≈ 1 s
 (after the first download), layout ≈ 1.4 s, OCR 18.6–32.5 s per page; whole sample 23–38 s.
 VRAM: none (GPU not used).
 
@@ -158,6 +160,118 @@ score, `null` when empty), `bbox` `[x0,y0,x1,y1]` in rectified px, `quad` TL,TR,
 - **Formula injection**: a cell starting (after optional whitespace) with `= + - @`, tab, CR or the
   full-width `＝＋－＠` gets a leading `'` in CSV. XLSX cells are only ever typed `String` or `Number`
   (numeric-column cells that parse become numbers), never `Formula`.
+
+## On-device mode ("Try it with your own photo")
+
+Built on the shared runtime (`docs/ONDEVICE.md`). The prepared samples stay the default; nothing
+of this mode is fetched until the visitor opens the panel and taps the load button (which states
+36 MB). The photo never leaves the page.
+
+| Step | Where it runs | Code |
+|---|---|---|
+| decode, EXIF-upright, long side ≤ 2000 px | page | `decodePhoto` (shared) |
+| page corners | demo worker | `cv.ts` `detectPageQuad` — port of `postprocess.detect_page_quad` |
+| homography, bicubic warp to 1240 px, lighting normalisation | demo worker | `cv.ts` `homographyFromQuad`, `warpPerspective`, `normalizeIllumination` |
+| text-line detection (PP-OCRv5_mobile_det, input long side 1280) | shared ORT worker | `ocr.ts` `detInput`, `detBoxes` |
+| recognition, one run per line (PP-OCRv5_mobile_rec, height 48) | shared ORT worker | `ocr.ts` `recInput`, `ctcDecode`, `cleanText` |
+| rows / columns / merged cells from ruled lines | demo worker | `cv.ts` `detectTableGrid` — port of `postprocess.detect_table_grid` |
+| text → cells, row kinds, numeric columns, fields | page (cheap) | `structure.ts` — ports of `assign_lines_to_cells`, `cell_text`, `classify_rows`, `numeric_columns`, `extract_fields` |
+
+Orchestration: `ownPhoto.ts` (`readDocument`), UI: `OwnPhotoPanel.tsx`, `CornerEditor.tsx`,
+worker: `cv.worker.ts`. The result is the same table model as `table.json` minus `evaluation`
+(`OwnTable`), so the editor, cell ↔ image linking, tint, totals and XLSX / CSV / JSON export are
+the sample code paths unchanged.
+
+Differences from the offline pipeline: mobile instead of server OCR models; no layout model (the
+grid search covers the whole page); axis-aligned text boxes from connected components instead of
+DB polygons; a text line detected across a cell border is cut at the border and each part read
+again (`splitAcrossCells`; the offline pipeline re-runs detection inside the cells); detector
+input long side 1280 instead of the offline evaluation's 1760 (measured as accurate on the three
+samples at a third of the time and memory). No OpenCV.js or other new dependency: the OpenCV
+operations used (8-bit Gaussian blur, Otsu, elliptical morphology, connected components, contour
+tracing, polygon approximation, Huber line fit, perspective warp, adaptive threshold) are
+re-implemented in `cv.ts`.
+
+**Fallback chain**: automatic corners → when no sheet is found the corner editor opens (and it
+can be opened from any result with "Adjust the corners and read again") → when no ruled grid with
+at least 2 × 2 cells is found, the text lines are listed in reading order as a one-column table
+(`mode: lines`). No text at all → a message. When ≥ 30 % of the cells with text are below the
+confidence threshold, the result carries a "the whole reading is doubtful" warning.
+
+### Files shipped (`frontend/public/demos/paper-to-excel/models/`, 21.5 MB)
+
+| File | Bytes | SHA-256 | Source |
+|---|---|---|---|
+| `ppocrv5_mobile_det.onnx` | 4,826,518 | `a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d` | `PaddlePaddle/PP-OCRv5_mobile_det_onnx` @ `e6f4fa85f00e168c862bc462aebca69eef9b3d3d`, `inference.onnx` |
+| `ppocrv5_mobile_rec.onnx` | 16,534,782 | `da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092` | `PaddlePaddle/PP-OCRv5_mobile_rec_onnx` @ `ed152b8b495f84de93cda5709d768548a9127622`, `inference.onnx` |
+| `ppocrv5_dict.txt` | 74,012 | `d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b` | `PostProcess.character_dict` of `inference.yml` in the rec repository, same revision |
+| `japanize_map.json` | 19,133 | `91f4a65619447b86bbad70b4288562295b3b4fa74b1cb8487c32276d405ccb47` | derived from OpenCC 1.4.2 (`s2t` → `t2jp`) for the characters of the dictionary; 1,593 entries |
+| `LICENSE.txt`, `NOTICE.txt` | 11,376 / 3,021 | — | Apache-2.0 text (PaddleOCR repository); sources, revisions, hashes |
+
+All Apache-2.0 (model cards `license: apache-2.0`, PaddleOCR `LICENSE`, OpenCC README / `LICENSE` /
+PyPI metadata), re-checked 2026-12-31; the LFS hashes reported by the Hugging Face API equal the
+local files; the dictionary and the kanji table were regenerated from their sources and are
+byte-identical. Download for a visitor: 21.5 MB + the shared 14.85 MB runtime = 36.3 MB, once.
+
+### Measured in the browser (2026-12-31)
+
+Production build, headless Chromium and WebKit (Playwright), desktop and phone viewport —
+identical results in all four. Input: the published `photo.webp` of each sample; ground truth: the
+generator's (rebuilt in the e2e spec from `table.json` + its `evaluation.errors`).
+
+| Sample | Cell match (normalized) | Structure | Misreads | Low-confidence cells | Precomputed (server models) |
+|---|---|---|---|---|---|
+| invoice | 97.9 % (47/48) | 100 % | `冊→册` | 4 | 93.8 % |
+| order-form | 100 % (45/45) | 100 % | — | 3 | 100 % |
+| inventory | 97.4 % (76/78) | 100 % | `段ボール箱60サイズ→段術ール箱60サイズ`, `梱包テープ 50m→捆包テープ50m` | 8 | 96.2 % |
+
+All three misreads were flagged low-confidence; all numeric cells were right. With the original
+JPEGs instead of the WebP copies: 97.9 % / — / 96.2 %. Page corners agree with the offline
+pipeline's within 4 px. **Three synthetic documents are a sanity check, not a benchmark.**
+
+Time per page (one browser at a time, desktop CPU, WebAssembly, one thread): corners 0.5 s,
+straighten + lighting 1.4–1.6 s, detector 0.55–0.7 s, recognition 43–78 lines × 40–50 ms =
+1.8–3.3 s, grid 0.12 s; **5–6.5 s in total**. Not timed on any phone.
+
+Photograph-like degradations of the invoice / inventory photos (`outputs/paper-to-excel/ondevice/
+make_degraded.py`, read through the page by the opt-in e2e test `extra photos from a folder`):
+
+| Degradation | invoice | inventory | What happens |
+|---|---|---|---|
+| extra perspective (12 %, 22 % keystone), rotation 12° / 35° | 97.9–100 % | 93.6–97.4 % | fine |
+| JPEG quality 25; noise σ 12 | 93.8 % | 93.6–97.4 % | a few more misreads |
+| half resolution (750 × 1000) | 95.8 % | 89.7 % | small kanji degrade |
+| a third of the resolution (500 × 667) | 81.2 % | 66.7 % | structure still right, text unreliable |
+| Gaussian blur σ 2 / σ 3 | 87.5 % / 70.8 % | 80.8 % / 11.5 % | text collapses; at σ 3 the grid starts to break |
+| motion blur 9 px | 4.2 % | 14.1 % | grid and text both wrong |
+| strong light ramp + hard-edged shadow band | 97.9 % | 9.0 % | the shadow splits the sheet: wrong corners (silently) → needs manual corners |
+| perspective + blur 1.5 + shadow + JPEG 40 | 79.2 % | 9.0 % (3 lines, list mode) | as above |
+| desk as bright as the paper | — | — | no sheet found → manual corner editor |
+| photo turned 90° without EXIF | 0 % | 6.4 % | garbage, but flagged by the "doubtful reading" warning |
+
+### Tests
+
+Vitest (`cv.test.ts`, `ocr.test.ts`, `structure.test.ts`, 77 tests) against
+`fixtures/cv-fixtures.json`, written by `fixtures/make_cv_fixtures.py` from the Python functions
+and OpenCV 5.1.0 on small synthetic images: Gaussian blur, Otsu, page mask, contour, lighting
+normalisation, grey conversion, adaptive threshold and line masks are bit-exact; page corners
+within 0.1 px; the bicubic warp within 2 grey levels (99 % within 1); grid positions, merged
+cells, cell assignment, row kinds, numeric columns, fields and the katakana rule equal.
+e2e (`e2e/paper-to-excel.spec.ts`, block "your own photo"): nothing fetched before the tap; the
+three sample photos against ground truth; model 404 + retry; stalled download; missing character
+table + retry; bad file / no sheet / no text; list mode; manual corners (mouse drag + keyboard);
+EXIF-rotated, 12-megapixel and sideways photos. Screenshots and measured numbers:
+`P2E_OUT=<dir>`; a folder of extra photos: `P2E_PHOTOS=<dir>`.
+
+### Not verified
+
+- **No real phone and no real photograph.** Memory use (the detector runs at 896 × 1280), speed
+  and Cache Storage on iOS Safari are unknown; every input was a simulated or degraded photo.
+- Handwriting, vertical text, curled or folded paper, borderless tables, several tables per page.
+- The "line across a cell border" re-read is unit-tested for the geometry and ran on blurred
+  inputs, but no clean sample triggers it.
+- The Huber line fit starts from least squares, OpenCV from random subsets: equal to 0.1 px on
+  the fixture, not bit for bit.
 
 ## Reproduce
 

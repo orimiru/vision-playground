@@ -45,7 +45,7 @@ invalidate caches — bump `VERSION` if a shared change alters outputs.
 | count-anything | SAM 2.1 Hiera-L (fp32) → DINOv2 ViT-B/14 (fp16), sequential | 4–8 s (first sample includes model load) | ≈ 3.8 GB |
 | change-detection | DINOv2 ViT-B/14 (fp16) | 2–4 s | ≈ 0.5 GB |
 | image-to-3d | TRELLIS-image-large + DINOv2-reg-L + BiRefNet (child process) | 48–71 s | 8.7–10.8 GB (device peak) |
-| video-manual | DINOv2 ViT-B/14 → Qwen3-VL-8B (4-bit LM, child process) | 37–62 s | 6.3 GB |
+| video-manual | DINOv2 ViT-B/14 → Qwen3.5-9B (8-bit LM, child process); 4-bit NF4 breaks this model's output | 180–263 s generation per sample | 13.3 GB allocated / 13.6 GB reserved |
 | product-studio | BiRefNet_HR fp16 (child process) | 6–7 s | 5.1 GB |
 | find-anything | SAM 2.1 Hiera-L (fp32) → SigLIP 2 So400m (fp16) | 7–10 s | 3.8 GB |
 | empty-room | Grounding DINO + SAM 2.1 + LaMa (runner) → SDXL inpainting (child process) | 82–254 s (≈ 5.6 s per SDXL job, 8–28 jobs) | runner 3.3 GB; SDXL worker 9.3 GB allocated / 10.5 GB reserved |
@@ -54,6 +54,7 @@ invalidate caches — bump `VERSION` if a shared change alters outputs.
 | robot-rl | Isaac Sim 6.2 PhysX on the GPU (4096 environments) + PPO (rsl_rl), run by `pipelines/robot-rl/run_gpu.py`; export is CPU | not published | not published — see `docs/demos/robot-rl.md`, "Numbers kept internal" |
 | anomaly-inspect | DINOv2 ViT-B/14 (fp16) + exact nearest-neighbour on a 1.0–2.3 M-patch memory kept on the GPU | 21–60 s / category | 2.9–5.0 GB |
 | room-3d | gsplat 3DGS fitting, 20k steps, ≤ 200k Gaussians (child process); `room`: 30k steps, ≤ 400k | 211–244 s; `room` 298 s (fit) | 2.1 GB reserved (worker); `room` 2.9 GB |
+| motion-coach | RT-DETR R50vd + ViTPose+ Huge, FP16, 115–282 frames | 17–48 s per sample incl. load | 1.9 GB |
 | load-rate | SAM 2.1 Hiera-L (fp32), only when masks are not cached; geometry on CPU | 3.6–7.6 s | 3.8 GB |
 | paper-to-excel | PP-OCRv5 (CPU) | 23–38 s | 0 |
 

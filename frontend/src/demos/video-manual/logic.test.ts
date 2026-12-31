@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildMarkdown,
   bytesToBase64,
+  currentNoteIndex,
   currentStepIndex,
   escapeMarkdown,
   formatClock,
@@ -14,7 +15,7 @@ import {
   timelineLayout,
   type ManualDoc,
 } from './logic'
-import { signalFileSchema, stepsFileSchema, type Step } from './types'
+import { notesFileSchema, signalFileSchema, stepsFileSchema, type Step } from './types'
 
 const step = (index: number, start: number, end: number): Step => ({
   index,
@@ -22,6 +23,8 @@ const step = (index: number, start: number, end: number): Step => ({
   end,
   title: { ja: `見出し${index}`, en: `Title ${index}` },
   instruction: { ja: `説明${index}します。`, en: `Do thing ${index}.` },
+  tools: { ja: ['ドライバー'], en: ['screwdriver'] },
+  check: { ja: `確認${index}。`, en: `Check ${index}.` },
   keyframe: `keyframe-0${index}`,
   keyframeTime: (start + end) / 2,
 })
@@ -98,14 +101,35 @@ describe('formatting', () => {
 })
 
 describe('resolveText', () => {
+  const original = { title: 'Title 1', instruction: 'Do thing 1.', check: 'Check 1.' }
   it('returns model output when there is no edit', () => {
-    expect(resolveText(STEPS[0]!, 'en', undefined)).toEqual({ title: 'Title 1', instruction: 'Do thing 1.', edited: false })
+    expect(resolveText(STEPS[0]!, 'en', undefined)).toEqual({ ...original, edited: false })
     expect(resolveText(STEPS[0]!, 'ja', undefined).title).toBe('見出し1')
+    expect(resolveText(STEPS[0]!, 'ja', undefined).check).toBe('確認1。')
   })
-  it('marks a real change as edited, and an unchanged or emptied field as not', () => {
-    expect(resolveText(STEPS[0]!, 'en', { title: 'New', instruction: 'Do thing 1.' })).toEqual({ title: 'New', instruction: 'Do thing 1.', edited: true })
-    expect(resolveText(STEPS[0]!, 'en', { title: 'Title 1', instruction: 'Do thing 1.' }).edited).toBe(false)
-    expect(resolveText(STEPS[0]!, 'en', { title: '   ', instruction: '' })).toEqual({ title: 'Title 1', instruction: 'Do thing 1.', edited: false })
+  it('marks a real change as edited, and an unchanged or emptied title/instruction as not', () => {
+    expect(resolveText(STEPS[0]!, 'en', { ...original, title: 'New' })).toEqual({ ...original, title: 'New', edited: true })
+    expect(resolveText(STEPS[0]!, 'en', { ...original }).edited).toBe(false)
+    expect(resolveText(STEPS[0]!, 'en', { title: '   ', instruction: '', check: 'Check 1.' })).toEqual({ ...original, edited: false })
+  })
+  it('lets a person change or delete the check', () => {
+    expect(resolveText(STEPS[0]!, 'en', { ...original, check: 'Cover sits flush.' })).toEqual({ ...original, check: 'Cover sits flush.', edited: true })
+    expect(resolveText(STEPS[0]!, 'en', { ...original, check: '  ' })).toEqual({ ...original, check: '', edited: true })
+  })
+})
+
+describe('currentNoteIndex', () => {
+  const notes = [
+    { start: 0, end: 4 },
+    { start: 4, end: 8 },
+    { start: 8, end: 10 },
+  ]
+  it('finds the window covering a time and clamps at the ends', () => {
+    expect(currentNoteIndex(notes, 0)).toBe(0)
+    expect(currentNoteIndex(notes, 3.99)).toBe(0)
+    expect(currentNoteIndex(notes, 4)).toBe(1)
+    expect(currentNoteIndex(notes, 99)).toBe(2)
+    expect(currentNoteIndex([], 1)).toBe(-1)
   })
 })
 
@@ -132,10 +156,10 @@ describe('buildMarkdown', () => {
     lang: 'en',
     duration: 12.5,
     source: 'Video by Someone — CC BY 3.0 — https://example.org/v',
-    labels: { step: 'Step', time: 'Time', edited: 'Edited by a person', aiNotice: 'AI draft. Review before use.', source: 'Source video', totalTime: 'Total time' },
+    labels: { step: 'Step', time: 'Time', edited: 'Edited by a person', aiNotice: 'AI draft. Review before use.', source: 'Source video', totalTime: 'Total time', tools: 'Tools and parts', check: 'Check', quality: 'Our check: 1 of 2 steps right.' },
     steps: [
-      { index: 1, start: 0, end: 4.25, title: 'Pour water', instruction: 'Pour the water.', edited: false, image: 'data:image/webp;base64,AAAA' },
-      { index: 2, start: 4.25, end: 12.5, title: 'Stir *well*', instruction: 'Stir.\n# Title', edited: true, image: 'data:image/webp;base64,BBBB' },
+      { index: 1, start: 0, end: 4.25, title: 'Pour water', instruction: 'Pour the water.', check: 'Water covers the *mark*.', tools: ['kettle', 'cup'], edited: false, image: 'data:image/webp;base64,AAAA' },
+      { index: 2, start: 4.25, end: 12.5, title: 'Stir *well*', instruction: 'Stir.\n# Title', check: '', tools: [], edited: true, image: 'data:image/webp;base64,BBBB' },
     ],
   }
   const md = buildMarkdown(doc)
@@ -158,10 +182,19 @@ describe('buildMarkdown', () => {
     expect(md).toContain('[step-1]: data:image/webp;base64,AAAA')
     expect(md.indexOf('[step-2]: data:')).toBeGreaterThan(md.indexOf('Stir\\.'))
   })
+  it('lists tools, the check and the quality statement; omits empty ones', () => {
+    expect(md).toContain('- Our check: 1 of 2 steps right\\.')
+    expect(md).toContain('- **Tools and parts**: kettle, cup')
+    expect(md).toContain('- **Check**: Water covers the \\*mark\\*\\.')
+    expect(md.match(/\*\*Check\*\*/g)).toHaveLength(1)
+    expect(md.match(/\*\*Tools and parts\*\*/g)).toHaveLength(1)
+    expect(buildMarkdown({ ...doc, labels: { ...doc.labels, quality: '' } })).not.toContain('Our check')
+  })
   it('works without images and in Japanese', () => {
     const ja = buildMarkdown({ ...doc, lang: 'ja', steps: doc.steps.map((s) => ({ ...s, image: undefined })) })
     expect(ja).not.toContain('data:')
     expect(ja).toContain('(4秒)')
+    expect(ja).toContain('kettle、cup')
   })
 })
 
@@ -176,6 +209,24 @@ describe('schemas', () => {
     expect(stepsFileSchema.safeParse({ ...file, steps: [] }).success).toBe(false)
     expect(stepsFileSchema.safeParse({ ...file, steps: [{ ...STEPS[0], title: { ja: '', en: 'x' } }, STEPS[1], STEPS[2]] }).success).toBe(false)
     expect(stepsFileSchema.safeParse({ ...file, steps: [{ ...STEPS[0], keyframeTime: 5 }, STEPS[1], STEPS[2]] }).success).toBe(false)
+  })
+  it('accepts review verdicts only when they are complete and add up', () => {
+    const reviewed = STEPS.map((s, i) => ({ ...s, review: i === 0 ? 'right' : 'partly' }))
+    const review = { right: 1, partly: 2, wrong: 0, reviewedOn: '2026-12-31', method: 'compared with a reference procedure' }
+    expect(stepsFileSchema.safeParse({ ...file, steps: reviewed, review }).success).toBe(true)
+    expect(stepsFileSchema.safeParse({ ...file, steps: reviewed, review: { ...review, right: 2 } }).success).toBe(false)
+    expect(stepsFileSchema.safeParse({ ...file, review }).success).toBe(false) // counts without per-step verdicts
+    expect(stepsFileSchema.safeParse({ ...file, steps: [{ ...STEPS[0], review: 'fine' }, STEPS[1], STEPS[2]] }).success).toBe(false)
+  })
+  it('requires tools and check fields (check may be empty)', () => {
+    const { tools: _t, ...noTools } = STEPS[0]!
+    expect(stepsFileSchema.safeParse({ ...file, steps: [noTools, STEPS[1], STEPS[2]] }).success).toBe(false)
+    expect(stepsFileSchema.safeParse({ ...file, steps: [{ ...STEPS[0], check: { ja: '', en: '' }, tools: { ja: [], en: [] } }, STEPS[1], STEPS[2]] }).success).toBe(true)
+  })
+  it('checks the notes file', () => {
+    const notes = { framesPerNote: 5, notes: [{ start: 0, end: 4, text: { ja: '手がカバーを外している。', en: 'The hands lift the cover.' } }] }
+    expect(notesFileSchema.safeParse(notes).success).toBe(true)
+    expect(notesFileSchema.safeParse({ ...notes, notes: [] }).success).toBe(false)
   })
   it('checks the signal file', () => {
     const sig = { dt: 0.5, change: [0, 0.1, 0.4], motion: [0, 0.01, 0.02], threshold: 0.2, boundaries: [{ time: 0.75, strength: 0.4, forced: false }] }

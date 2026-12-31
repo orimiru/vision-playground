@@ -3,18 +3,26 @@
  "demoId": "motion-coach",
  "samples": [
   {
-   "id": "half-squat",
+   "id": "lunge",
    "title": {
-    "ja": "スクワット",
-    "en": "Squats"
+    "ja": "ランジ（横から）",
+    "en": "Lunges (side view)"
+   },
+   "thumbnail": "thumb.webp"
+  },
+  {
+   "id": "lift",
+   "title": {
+    "ja": "床から持ち上げる",
+    "en": "Lifting from the floor"
    },
    "thumbnail": "thumb.webp"
   },
   {
    "id": "overhead-press",
    "title": {
-    "ja": "腕上げ",
-    "en": "Arm raises"
+    "ja": "腕を上げる",
+    "en": "Overhead press"
    },
    "thumbnail": "thumb.webp"
   }

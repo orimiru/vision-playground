@@ -1,0 +1,170 @@
+{
+ "schemaVersion": 1,
+ "demoId": "video-manual",
+ "sampleId": "gel-loading",
+ "title": {
+  "ja": "ラボ作業（電気泳動の準備）",
+  "en": "Lab work (gel setup)"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-image",
+  "description": "Video \"Electrophoresis: Assembling The Rig & Loading/Running The Gel\" by The Community College Consortium for Bioscience Credentials / Forsyth Tech (via Wikimedia Commons; four excerpts joined, resized, re-encoded, audio removed)",
+  "url": "https://commons.wikimedia.org/wiki/File:Agarose_Gel_Electrophoresis_-_Assembling_the_Rig_and_Loading-Running_the_Gel.webm",
+  "author": "The Community College Consortium for Bioscience Credentials",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ "models": [
+  {
+   "name": "facebook/dinov2-base",
+   "role": "per-frame visual features for step segmentation and keyframe choice",
+   "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/dinov2-base"
+  },
+  {
+   "name": "Qwen/Qwen3.5-9B",
+   "role": "vision-language model: watches the frames, groups them into steps and writes the manual in English and Japanese (language model 8-bit, vision encoder BF16, reasoning mode off)",
+   "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+  }
+ ],
+ "generation": {
+  "pipeline": "video-manual",
+  "pipelineVersion": "2",
+  "generatedAt": "2026-12-30T17:16:09+00:00",
+  "configHash": "90e3ca605c5bc11b",
+  "dataKind": "model-output",
+  "device": "cuda",
+  "durationSec": 48.77,
+  "peakVramMb": 359.4
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 640,
+  "imageHeight": 360,
+  "notes": {
+   "time": "all times are seconds from the start of video.mp4",
+   "frames": "video.mp4 has a constant 15 fps; frame n (0-based) is shown during [n/fps, (n+1)/fps)",
+   "steps": "start/end are half-open [start, end); steps are contiguous and cover the whole video",
+   "keyframeTime": "middle of the keyframe's frame, (n + 0.5)/fps — seek here to show exactly that frame",
+   "signal": "change[k] and motion[k] belong to time k·dt (dt = 8/15 s); change is the cosine distance between the mean DINOv2 feature of the 1.5 s before and after that time; motion is the mean absolute grey-level difference to the previous sample (0–1)",
+   "boundaries": "a step starts where the vision-language model's plan starts it (window edge), moved to the strongest change within 1.5 s; time is midway between the two feature samples it separates",
+   "notes": "notes.json: one model observation per window [start, end) in seconds",
+   "text": "task, title, instruction, tools, check and the notes are unedited output of the vision-language model, written from frames only (no audio, no subtitles); Japanese is the same model's translation of its English",
+   "review": "steps[].review and review counts are a reviewer's judgement against a reference procedure (manual annotation, not model output); absent when the text has not been reviewed"
+  }
+ },
+ "assets": {
+  "video": {
+   "path": "video.mp4",
+   "kind": "video",
+   "description": "H.264, 15 fps constant, no audio",
+   "bytes": 2256710
+  },
+  "keyframe-01": {
+   "path": "keyframe-01.webp",
+   "kind": "image",
+   "bytes": 13534
+  },
+  "keyframe-02": {
+   "path": "keyframe-02.webp",
+   "kind": "image",
+   "bytes": 17646
+  },
+  "keyframe-03": {
+   "path": "keyframe-03.webp",
+   "kind": "image",
+   "bytes": 13320
+  },
+  "keyframe-04": {
+   "path": "keyframe-04.webp",
+   "kind": "image",
+   "bytes": 14196
+  },
+  "keyframe-05": {
+   "path": "keyframe-05.webp",
+   "kind": "image",
+   "bytes": 14186
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 6350
+  },
+  "steps": {
+   "path": "steps.json",
+   "kind": "json",
+   "description": "steps with times in seconds, generated text (title, instruction, tools, check), keyframe asset keys and the reviewer's verdicts",
+   "bytes": 4770
+  },
+  "notes": {
+   "path": "notes.json",
+   "kind": "json",
+   "description": "the model's observation per window of a few seconds (raw model output and its Japanese translation)",
+   "bytes": 4723
+  },
+  "signal": {
+   "path": "signal.json",
+   "kind": "json",
+   "description": "per-sample change signal, motion energy and step boundaries",
+   "bytes": 2569
+  }
+ },
+ "license": {
+  "assets": "CC BY 3.0 (video and frames © The Community College Consortium for Bioscience Credentials; excerpts joined, resized and re-encoded; generated text and analysis data: CC0 1.0)",
+  "notes": "CC BY 3.0"
+ },
+ "data": {
+  "duration": 88.933,
+  "fps": 15,
+  "frameCount": 1334,
+  "numSteps": 5,
+  "numObservations": 21,
+  "task": {
+   "en": "Setting up an electrophoresis experiment",
+   "ja": "電気泳動実験のセットアップ"
+  },
+  "textHash": "91784d89fc301b80",
+  "review": {
+   "right": 1,
+   "partly": 2,
+   "wrong": 2,
+   "reviewedOn": "2026-12-31",
+   "method": "each generated step compared with reference/gel-loading.json and with the frames of its time range (outputs/video-manual/gel-loading-evidence.jpg); one reviewer, no second opinion"
+  },
+  "inputs": {
+   "audio": "none (the audio track is removed before analysis)",
+   "subtitles": "none (the clip has no captions; regions masked in the source are listed under masks)",
+   "masks": [],
+   "crop": null,
+   "clips": [
+    [
+     12.6,
+     41.5
+    ],
+    [
+     75.0,
+     98.0
+    ],
+    [
+     131.5,
+     150.0
+    ],
+    [
+     271.5,
+     290.0
+    ]
+   ]
+  },
+  "vlm": {
+   "calls": 33,
+   "peakVramMb": 12690.0,
+   "peakVramReservedMb": 13128.0,
+   "loadSec": 14.3,
+   "generateSec": 262.82
+  }
+ }
+}

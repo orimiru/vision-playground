@@ -3,22 +3,36 @@
  "demoId": "motion-coach",
  "sampleId": "overhead-press",
  "title": {
-  "ja": "腕上げ",
-  "en": "Arm raises"
+  "ja": "腕を上げる",
+  "en": "Overhead press"
  },
- "inferenceMode": "on-device",
+ "inferenceMode": "precomputed",
  "source": {
   "origin": "public-image",
-  "description": "CDC “Muscle Strengthening at Home – Overhead Press” (2017), 12 s excerpt, 320×212 source upscaled 2×",
-  "url": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
-  "author": "Centers for Disease Control and Prevention (U.S. federal government work)",
-  "license": "Public domain (PD-USGov-HHS-CDC)",
-  "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC"
+  "description": "U.S. Army “Strength Training Circuit: Overhead Push Press” (2018), 4 s excerpt (42.5–46.3 s), cropped to 3:4 and scaled to 540×720; face blurred, shirt wordmark removed",
+  "url": "https://commons.wikimedia.org/wiki/File:Strength_Training_Circuit-_Overhead_Push_Press.webm",
+  "author": "U.S. Army (channel “Army Combat Fitness Test”; U.S. federal government work)",
+  "license": "Public domain (PD-USGov-Military-Army)",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Army"
  },
  "models": [
   {
-   "name": "MediaPipe Pose Landmarker (lite / full, float16, v1)",
-   "role": "pose estimation in the visitor's browser — not run by this pipeline",
+   "name": "ViTPose+ Huge",
+   "role": "2-D body keypoints (17 points, COCO layout) for every frame of the sample clip — computed in advance",
+   "revision": "9f36d7aec1800d23e97f10c2e74393aee92aa53f",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/usyd-community/vitpose-plus-huge"
+  },
+  {
+   "name": "RT-DETR R50vd (COCO + Objects365)",
+   "role": "finds the person's bounding box for the keypoint model — computed in advance",
+   "revision": "457857cec8ac28ddede40ecee9eed2beca321af8",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/PekingU/rtdetr_r50vd_coco_o365"
+  },
+  {
+   "name": "MediaPipe Pose Landmarker (lite, float16, v1)",
+   "role": "live-camera mode only: runs in the visitor's browser — not run by this pipeline, not used for the sample analysis",
    "revision": "float16/1 (2023-04-27)",
    "license": "Apache-2.0",
    "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker"
@@ -26,47 +40,90 @@
  ],
  "generation": {
   "pipeline": "motion-coach",
-  "pipelineVersion": "1",
-  "generatedAt": "2026-12-28T14:50:00+00:00",
-  "configHash": "a10e0c295943c59d",
-  "dataKind": "source-media",
-  "device": "cpu",
-  "durationSec": 0.08
+  "pipelineVersion": "2",
+  "generatedAt": "2026-12-30T16:06:16+00:00",
+  "configHash": "1d7b1e01493e883b",
+  "dataKind": "model-output",
+  "device": "cuda",
+  "durationSec": 17.3,
+  "peakVramMb": 1931.7
  },
  "conventions": {
   "imageOrigin": "top-left",
-  "imageWidth": 640,
-  "imageHeight": 424,
+  "imageWidth": 540,
+  "imageHeight": 720,
   "notes": {
-   "content": "Input video only. No pose, keypoints or angles are stored: they are computed live in the browser by MediaPipe Pose Landmarker."
+   "pose": "Model output: 17 COCO keypoints per frame from ViTPose+ Huge on the person box found by RT-DETR, then a 5-frame score-weighted moving average on x/y. 2-D image coordinates, no depth. Left/right are the person's own.",
+   "derived": "Angles, repetitions, tempo, range of motion and posture shares are not stored: the browser computes them from the keypoints (interactive analysis).",
+   "faceBlur": "The face is pixelated and blurred in the published clip and poster, using a disc placed from the head keypoints of every frame. The yellow wordmark printed on the shirt and shorts is painted out (colour-keyed inpainting between shoulders and knees). Pose estimation ran on the unedited frames."
   }
  },
  "assets": {
   "video": {
    "path": "clip.mp4",
    "kind": "video",
-   "description": "H.264 yuv420p, no audio, faststart",
-   "bytes": 1202157
+   "description": "H.264 yuv420p, no audio, faststart; face blurred, clothing wordmark removed",
+   "bytes": 222003
   },
   "poster": {
    "path": "poster.webp",
    "kind": "image",
-   "description": "first frame of the clip",
-   "bytes": 26540
+   "description": "frame 45 of the clip, face blurred",
+   "bytes": 7686
   },
   "thumbnail": {
    "path": "thumb.webp",
    "kind": "image",
-   "bytes": 10862
+   "bytes": 2658
+  },
+  "pose": {
+   "path": "pose.bin",
+   "kind": "binary",
+   "dtype": "int16",
+   "shape": [
+    115,
+    17,
+    3
+   ],
+   "description": "int16 [frame, keypoint, (x, y, score)]; x, y in 1/8 px of the clip, score in 1/1000",
+   "bytes": 11730
   }
  },
  "license": {
-  "assets": "Public domain (U.S. federal government work; excerpt re-encoded without creative changes)",
-  "notes": "Use of this U.S. government footage does not imply endorsement by the CDC or HHS."
+  "assets": "Public domain (U.S. federal government work); excerpt cropped, face blurred and the wordmark on the clothing removed",
+  "notes": "The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement. The person shown is not identified; the face is blurred and the wordmark on the clothing was removed."
  },
  "data": {
-  "suggest": "armRaise",
-  "durationSec": 12.2,
-  "fps": 30.0
+  "exercise": "press",
+  "view": "front",
+  "fps": 30.0,
+  "frameCount": 115,
+  "durationSec": 3.833,
+  "posterFrame": 45,
+  "keypoints": [
+   "nose",
+   "left_eye",
+   "right_eye",
+   "left_ear",
+   "right_ear",
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "coordScale": 8,
+  "scoreScale": 1000,
+  "faceBlurred": true,
+  "wordmarkRemoved": true,
+  "meanBodyScore": 0.951,
+  "lowScoreShare": 0.0
  }
 }

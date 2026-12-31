@@ -1,0 +1,14 @@
+{
+  "sample": "laptop-service",
+  "kind": "manual-annotation",
+  "textHash": "585814a758089707",
+  "reviewedOn": "2026-12-31",
+  "method": "each generated step compared with reference/laptop-service.json and with the frames of its time range (outputs/video-manual/laptop-service-evidence.jpg); one reviewer, no second opinion",
+  "steps": [
+    { "index": 1, "verdict": "wrong", "note": "The clip shows the cover screws being undone (very briefly); the text invents an inspection for damage and never mentions the screws being removed." },
+    { "index": 2, "verdict": "right", "note": "Plastic pry tool worked around the edge, cover comes off — matches reference steps 2 and 3." },
+    { "index": 3, "verdict": "partly", "note": "The battery is removed, but the connector is unplugged, not 'pressed down to secure it', and the battery screws are not mentioned." },
+    { "index": 4, "verdict": "right", "note": "Metal shield pried up with the plastic tool, memory slots revealed. The name 'battery shield' is off — it covers the memory." },
+    { "index": 5, "verdict": "partly", "note": "The memory module is taken out; 'insert a new one' does not happen in the clip." }
+  ]
+}

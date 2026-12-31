@@ -1,0 +1,205 @@
+{
+ "schemaVersion": 1,
+ "demoId": "video-manual",
+ "sampleId": "laptop-service",
+ "title": {
+  "ja": "ノートPCの分解",
+  "en": "Laptop teardown"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-image",
+  "description": "Video \"How to open HP ProBook 440 G11 - disassembly and upgrade options\" by LaptopMedia (via Wikimedia Commons; five excerpts joined, on-screen spec graphics blurred, resized, re-encoded, audio removed)",
+  "url": "https://commons.wikimedia.org/wiki/File:How_to_open_HP_ProBook_440_G11_-_disassembly_and_upgrade_options.webm",
+  "author": "LaptopMedia",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ "models": [
+  {
+   "name": "facebook/dinov2-base",
+   "role": "per-frame visual features for step segmentation and keyframe choice",
+   "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/facebook/dinov2-base"
+  },
+  {
+   "name": "Qwen/Qwen3.5-9B",
+   "role": "vision-language model: watches the frames, groups them into steps and writes the manual in English and Japanese (language model 8-bit, vision encoder BF16, reasoning mode off)",
+   "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+  }
+ ],
+ "generation": {
+  "pipeline": "video-manual",
+  "pipelineVersion": "2",
+  "generatedAt": "2026-12-30T17:15:20+00:00",
+  "configHash": "677ed46633505b16",
+  "dataKind": "model-output",
+  "device": "cuda",
+  "durationSec": 68.82,
+  "peakVramMb": 359.4
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 640,
+  "imageHeight": 360,
+  "notes": {
+   "time": "all times are seconds from the start of video.mp4",
+   "frames": "video.mp4 has a constant 30 fps; frame n (0-based) is shown during [n/fps, (n+1)/fps)",
+   "steps": "start/end are half-open [start, end); steps are contiguous and cover the whole video",
+   "keyframeTime": "middle of the keyframe's frame, (n + 0.5)/fps — seek here to show exactly that frame",
+   "signal": "change[k] and motion[k] belong to time k·dt (dt = 15/30 s); change is the cosine distance between the mean DINOv2 feature of the 1.5 s before and after that time; motion is the mean absolute grey-level difference to the previous sample (0–1)",
+   "boundaries": "a step starts where the vision-language model's plan starts it (window edge), moved to the strongest change within 1.5 s; time is midway between the two feature samples it separates",
+   "notes": "notes.json: one model observation per window [start, end) in seconds",
+   "text": "task, title, instruction, tools, check and the notes are unedited output of the vision-language model, written from frames only (no audio, no subtitles); Japanese is the same model's translation of its English",
+   "review": "steps[].review and review counts are a reviewer's judgement against a reference procedure (manual annotation, not model output); absent when the text has not been reviewed"
+  }
+ },
+ "assets": {
+  "video": {
+   "path": "video.mp4",
+   "kind": "video",
+   "description": "H.264, 30 fps constant, no audio",
+   "bytes": 2320480
+  },
+  "keyframe-01": {
+   "path": "keyframe-01.webp",
+   "kind": "image",
+   "bytes": 10588
+  },
+  "keyframe-02": {
+   "path": "keyframe-02.webp",
+   "kind": "image",
+   "bytes": 10576
+  },
+  "keyframe-03": {
+   "path": "keyframe-03.webp",
+   "kind": "image",
+   "bytes": 22416
+  },
+  "keyframe-04": {
+   "path": "keyframe-04.webp",
+   "kind": "image",
+   "bytes": 24904
+  },
+  "keyframe-05": {
+   "path": "keyframe-05.webp",
+   "kind": "image",
+   "bytes": 24192
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 10280
+  },
+  "steps": {
+   "path": "steps.json",
+   "kind": "json",
+   "description": "steps with times in seconds, generated text (title, instruction, tools, check), keyframe asset keys and the reviewer's verdicts",
+   "bytes": 4367
+  },
+  "notes": {
+   "path": "notes.json",
+   "kind": "json",
+   "description": "the model's observation per window of a few seconds (raw model output and its Japanese translation)",
+   "bytes": 3763
+  },
+  "signal": {
+   "path": "signal.json",
+   "kind": "json",
+   "description": "per-sample change signal, motion energy and step boundaries",
+   "bytes": 2076
+  }
+ },
+ "license": {
+  "assets": "CC BY 3.0 (video and frames © LaptopMedia; excerpts joined, on-screen graphics blurred, resized and re-encoded; generated text and analysis data: CC0 1.0)",
+  "notes": "CC BY 3.0"
+ },
+ "data": {
+  "duration": 66.267,
+  "fps": 30,
+  "frameCount": 1988,
+  "numSteps": 5,
+  "numObservations": 16,
+  "task": {
+   "en": "Laptop battery and RAM replacement",
+   "ja": "ノート PC バッテリーとメモリの交換"
+  },
+  "textHash": "585814a758089707",
+  "review": {
+   "right": 2,
+   "partly": 2,
+   "wrong": 1,
+   "reviewedOn": "2026-12-31",
+   "method": "each generated step compared with reference/laptop-service.json and with the frames of its time range (outputs/video-manual/laptop-service-evidence.jpg); one reviewer, no second opinion"
+  },
+  "inputs": {
+   "audio": "none (the audio track is removed before analysis)",
+   "subtitles": "none (the clip has no captions; regions masked in the source are listed under masks)",
+   "masks": [
+    {
+     "box": [
+      1560,
+      900,
+      900,
+      220
+     ],
+     "from": 66.0,
+     "to": 80.5
+    },
+    {
+     "box": [
+      1040,
+      1300,
+      1240,
+      280
+     ],
+     "from": 97.5,
+     "to": 105.0
+    },
+    {
+     "box": [
+      2200,
+      1400,
+      1640,
+      760
+     ],
+     "from": 97.5,
+     "to": 105.0
+    }
+   ],
+   "crop": null,
+   "clips": [
+    [
+     9.0,
+     42.5
+    ],
+    [
+     60.0,
+     73.3
+    ],
+    [
+     78.7,
+     80.2
+    ],
+    [
+     84.0,
+     97.0
+    ],
+    [
+     99.5,
+     104.5
+    ]
+   ]
+  },
+  "vlm": {
+   "calls": 27,
+   "peakVramMb": 13308.6,
+   "peakVramReservedMb": 13604.0,
+   "loadSec": 16.9,
+   "generateSec": 180.14
+  }
+ }
+}

@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -19,9 +19,13 @@ function spaFallback(): Plugin {
       const dist = resolve(import.meta.dirname, outDir)
       const index = resolve(dist, 'index.html')
       copyFileSync(index, resolve(dist, '404.html'))
-      const demos = readdirSync(resolve(import.meta.dirname, 'src/demos'), { withFileTypes: true })
+      const demoIds = readdirSync(resolve(import.meta.dirname, 'src/demos'), { withFileTypes: true })
         .filter((d) => d.isDirectory() && existsSync(resolve(import.meta.dirname, 'src/demos', d.name, 'metadata.ts')))
-        .map((d) => `playground/${d.name}`)
+        .map((d) => d.name)
+      // A demo marked `unlisted: true` is not published: no page, and its files are removed.
+      const unlisted = demoIds.filter((id) => /^\s*unlisted:\s*true\b/m.test(readFileSync(resolve(import.meta.dirname, 'src/demos', id, 'metadata.ts'), 'utf8')))
+      for (const id of unlisted) rmSync(resolve(dist, 'demos', id), { recursive: true, force: true })
+      const demos = demoIds.filter((id) => !unlisted.includes(id)).map((id) => `playground/${id}`)
       mkdirSync(resolve(dist, 'playground'), { recursive: true })
       for (const route of [...STATIC_ROUTES, ...demos]) copyFileSync(index, resolve(dist, `${route}.html`))
       // `/playground` is also a folder (it holds the demo pages), which Pages may answer first.

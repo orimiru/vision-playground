@@ -6,7 +6,8 @@
     "Tap a cell in the table to see which part of the photo it was read from. Tapping the photo selects the matching cell.",
     "Yellow cells are where the AI was unsure. Compare with the photo and fix them on the spot.",
     "Number columns are added up automatically, and the totals update as you edit.",
-    "Download the corrected table as Excel, CSV or JSON."
+    "Download the corrected table as Excel, CSV or JSON.",
+    "Optional: open “Try it with your own photo”, load the small AI model and pick or take a photo of a form. It is read inside your browser and can then be checked, fixed and exported like the samples."
   ],
   "howItWorks": [
     { "title": "Find the sheet", "body": "Locate the four corners of the paper in the photo, even when it lies at an angle on a desk." },
@@ -24,20 +25,21 @@
     { "industry": "Order processing", "body": "Read orders that arrive by fax or handwriting and automate entry into the order system, stopping at a review screen where misreads are likely." }
   ],
   "tech": [
-    "Text detection and recognition: PP-OCRv5 (server, Apache-2.0). Layout analysis (table region): PP-DocLayout_plus-L (Apache-2.0). Both were run ahead of time on the developer's PC (on CPU for this demo, about 20 s per page).",
+    "Text detection and recognition: PP-OCRv5 (server, Apache-2.0). Layout analysis (table region): PP-DocLayout_plus-L (Apache-2.0). The sample results were computed in advance (on CPU for this demo, about 20 s per page).",
     "Page-corner detection, perspective correction (homography), lighting correction and row/column recovery from ruled lines are classical image processing (OpenCV), not AI models.",
     "Recognised text passes exactly two fixed rules (kanji shapes that do not exist in Japanese are mapped to the Japanese form; look-alikes such as 一 next to katakana become ー). Nothing is corrected by hand.",
     "Every cell stores its position in both the corrected image and the original photo; the photo ↔ cell linking uses those coordinates.",
     "Excel, CSV and JSON files are built entirely in your browser. Nothing is uploaded.",
     "Cells starting with =, +, - or @ are written as text so Excel never runs them as formulas (in CSV they get a leading ').",
-    "Accuracy is measured against the ground truth produced when the samples were generated (cell-level match rate and character error rate)."
+    "Accuracy is measured against the ground truth produced when the samples were generated (cell-level match rate and character error rate).",
+    "“Try it with your own photo”: text detection and recognition use the mobile variants of PP-OCRv5 (Apache-2.0, about 21 MB together), run in the browser with ONNX Runtime Web (WebAssembly, one thread). Corner detection, straightening and row/column recovery are the same steps as for the samples, ported to TypeScript. No layout-analysis model is used."
   ],
   "limits": [
     "All three samples are fictional documents made for this demo — no real company, person, address or phone number. The photos are those documents processed to look like phone photos on a desk.",
     "\"Order form (handwriting-style)\" is filled in with a handwriting-style font. It is not real handwriting; real handwriting, especially messy writing, is read far less accurately.",
     "Misreads remain (dropped katakana, look-alike characters such as 冊/册). The yellow flag is a hint — an unflagged cell is not guaranteed to be right.",
     "Only tables with ruled lines are handled. Borderless tables, folded or curled paper, and photos that cut off part of the sheet are not handled by the current pipeline.",
-    "No AI is running on this page. You are looking at results computed in advance; you cannot scan your own document here.",
+    "No AI runs while you look at the samples — those are results computed in advance. Your own document can be read under “Try it with your own photo”, but that is a simplified version with a small model running on your device, and it is less accurate than the samples. It has not been tested on real photographs, handwriting or vertical text.",
     "Real use requires measuring accuracy on your own forms and designing a human review step."
   ],
   "ui": {
@@ -69,6 +71,67 @@
     "accuracyNote": "Match rate compares the AI's reading with the ground truth made when the sample was generated ({{cells}} cells); full-width/half-width and spacing differences are ignored. Character error rate {{cer}}%.",
     "syntheticHandwriting": "The filled-in entries of this sample were made with a handwriting-style font. They are not real handwriting.",
     "fieldsTitle": "Items read outside the table",
-    "badManifest": "Could not read the sample information."
+    "badManifest": "Could not read the sample information.",
+    "own": {
+      "title": "Try it with your own photo",
+      "open": "Open",
+      "close": "Close",
+      "intro": "Turn a photo of your own paper form into a table, right here. A small AI model runs inside this browser, so the photo is not uploaded anywhere and is not stored. It needs a first download of about {{mb}} MB (the text-reading AI models, about {{ownMb}} MB, plus the runtime shared with the other demos, about {{runtimeMb}} MB).",
+      "caveatPrinted": "It reads printed Japanese, letters and digits. Handwriting and vertical text have not been tested.",
+      "caveatPhoto": "Use a sharp photo that shows the whole sheet. Put the paper on a surface darker than the paper, keep the text upright (not sideways) and shoot from roughly straight above. A hard shadow across the sheet, folds or curls make it fail.",
+      "caveatTable": "Only tables drawn with ruled lines become a table. When no ruled table is found you get a plain list of the text, one line per row.",
+      "caveatCheck": "There will be misreads. The yellow tint is only a hint — an untinted cell is not guaranteed to be right. Check every cell against the photo.",
+      "caveatSmaller": "This is a much smaller model than the one that read the samples below. Its accuracy has only been measured on three fictional documents made for this demo (cell match rate 96–100%). Accuracy on real photographs has not been verified.",
+      "caveatSpeed": "Reading one page took about 5–7 seconds in a desktop browser. It has not been timed on a phone yet.",
+      "stage": {
+        "photo": "Opening the photo…",
+        "page": "Looking for the corners of the sheet…",
+        "rectify": "Straightening the page and evening out the light…",
+        "detect": "Looking for text…",
+        "read": "Reading text… line {{done}} of {{total}}",
+        "table": "Building the table…"
+      },
+      "done": "Read on this device ({{s}} s, {{lines}} lines of text, a table of {{rows}} rows × {{cols}} columns). The result is shown below.",
+      "doneLines": "Read on this device ({{s}} s, {{lines}} lines of text). No ruled table was found, so the result below is a list, one line per row.",
+      "backToSample": "Back to the sample",
+      "banner": "This is your photo, read by a small AI model inside this device. The photo was not sent anywhere. Expect more misreads than in the prepared samples. The yellow tint is only a hint — check every cell against the photo.",
+      "bannerUnsure": "Many cells are low-confidence, so the whole reading is doubtful. The photo may be blurred, dark, or the text may be sideways. Retake the photo, or try “Adjust the corners and read again”.",
+      "bannerLines": "No table with ruled lines was found, so the text is listed from top to bottom, one line per row.",
+      "note": "This table was read just now, in this browser, by a small AI model (PP-OCRv5 mobile). There is no ground truth for your document, so no match rate can be shown. Finding the corners, straightening the page and finding the ruled lines are classical image processing, not AI.",
+      "corners": {
+        "title": "Mark the four corners of the sheet",
+        "hint": "Drag the four circles onto the corners of the paper, then press “Read with these corners”.",
+        "imageAlt": "Your photo. The circles mark the corners of the sheet",
+        "tl": "Top-left corner",
+        "tr": "Top-right corner",
+        "br": "Bottom-right corner",
+        "bl": "Bottom-left corner",
+        "read": "Read with these corners",
+        "cancel": "Cancel",
+        "adjust": "Adjust the corners and read again"
+      },
+      "failure": {
+        "photo": {
+          "title": "This photo could not be opened",
+          "body": "Choose a JPEG, PNG or WebP image. Some formats (such as HEIC or RAW) cannot be read by every browser."
+        },
+        "noPage": {
+          "title": "The corners of the sheet could not be found automatically",
+          "body": "The paper may be about as bright as the background, or it may fill the whole picture. Mark the four corners on the photo below and it can be read."
+        },
+        "noText": {
+          "title": "No text was found",
+          "body": "The photo may be blurred, or the marked area may miss the paper. Check the corners, or retake the photo in good light and in focus."
+        },
+        "runtime": {
+          "title": "The reading could not be completed",
+          "body": "The device may be short of memory. Close other tabs and try again. The samples below work as usual."
+        },
+        "resources": {
+          "title": "The character tables could not be loaded",
+          "body": "The connection may have dropped. Check your signal and choose the photo again."
+        }
+      }
+    }
   }
 }

@@ -339,3 +339,271 @@ test.describe('review screenshots', () => {
       await download.saveAs(`${dir}/${name}-export.png`)
     })
 })
+
+// --- "Try it with your own photo" (On-device AI) ---------------------------------------------
+
+const PUBLIC = new URL('../public/demos/product-studio/', import.meta.url)
+const samplePhoto = (id: string) => readFileSync(new URL(`${id}/original.webp`, PUBLIC))
+
+async function openOwnPanel(page: Page) {
+  await page.goto(DEMO)
+  await ready(page)
+  await page.getByTestId('own-toggle').click()
+  await expect(page.getByTestId('ondevice-load')).toBeVisible()
+}
+
+async function loadOnDevice(page: Page) {
+  await openOwnPanel(page)
+  await page.getByTestId('ondevice-load').click()
+  await expect(page.getByTestId('photo-input')).toBeVisible({ timeout: 60_000 })
+}
+
+async function cutOutOwn(page: Page, name: string, buffer: Buffer, mimeType = 'image/webp') {
+  await page.getByTestId('photo-file').setInputFiles({ name, mimeType, buffer })
+  await expect(page.getByTestId('own-done')).toBeVisible({ timeout: 60_000 })
+}
+
+/**
+ * IoU (alpha ≥ 0.5) between the cut-out computed in this browser and the published,
+ * precomputed cut-out of the same sample, both placed back into the photo's frame.
+ */
+function iouAgainstPublished(page: Page, id: string): Promise<{ iou: number; missed: number; extra: number }> {
+  return page.evaluate(async (sampleId) => {
+    const base = `/vision-playground/demos/product-studio/${sampleId}/`
+    const manifest = (await (await fetch(`${base}manifest.json`)).json()) as { data: { bbox: number[] }; conventions: { imageWidth: number; imageHeight: number } }
+    const own = document.querySelector<HTMLCanvasElement>('canvas[data-testid="own-cutout"]')!
+    const [w, h] = own.dataset.work!.split(',').map(Number) as [number, number]
+    const [ox, oy] = own.dataset.bbox!.split(',').map(Number) as [number, number]
+    const alphaOf = (draw: (ctx: CanvasRenderingContext2D) => void) => {
+      const c = document.createElement('canvas')
+      c.width = w
+      c.height = h
+      const ctx = c.getContext('2d')!
+      draw(ctx)
+      return ctx.getImageData(0, 0, w, h).data
+    }
+    const img = new Image()
+    img.src = `${base}cutout.webp`
+    await img.decode()
+    const k = w / manifest.conventions.imageWidth
+    const [bx, by, bw, bh] = manifest.data.bbox as [number, number, number, number]
+    const ref = alphaOf((ctx) => ctx.drawImage(img, bx * k, by * k, bw * k, bh * k))
+    const got = alphaOf((ctx) => ctx.drawImage(own, ox, oy))
+    let inter = 0
+    let union = 0
+    let refArea = 0
+    let missed = 0
+    let extra = 0
+    for (let i = 3; i < ref.length; i += 4) {
+      const r = ref[i]! >= 128
+      const g = got[i]! >= 128
+      if (r) refArea++
+      if (r && g) inter++
+      if (r || g) union++
+      if (r && !g) missed++
+      if (g && !r) extra++
+    }
+    return { iou: inter / union, missed: missed / refArea, extra: extra / refArea }
+  }, id)
+}
+
+test.describe('your own photo (on-device)', () => {
+  test('the panel is honest before anything is loaded, and loads nothing by itself', async ({ page }) => {
+    const heavy: string[] = []
+    page.context().on('request', (r) => {
+      if (/\.wasm(\?|$)|\.onnx(\?|$)|\/worker-/.test(r.url())) heavy.push(r.url())
+    })
+    await page.goto(DEMO)
+    await ready(page)
+    await expect(page.getByTestId('mode-on-device').first()).toBeVisible()
+    const panel = page.getByTestId('own-panel')
+    await expect(panel.getByTestId('mode-on-device')).toBeVisible()
+    await expect(page.getByTestId('own-caveats')).toHaveCount(0)
+    await page.getByTestId('own-toggle').click()
+    await expect(panel).toContainText('アップロードされません')
+    await expect(panel).toContainText('ずっと小さいモデル')
+    await expect(page.getByTestId('own-caveats')).toContainText('ガラス')
+    await expect(page.getByTestId('own-caveats')).toContainText('ぼやけます')
+    const button = page.getByTestId('ondevice-load')
+    await expect(button).toContainText('19 MB')
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+    expect((await page.getByTestId('own-toggle').boundingBox())!.height).toBeGreaterThanOrEqual(44)
+    // the sample is still what is shown, and nothing heavy was requested
+    await expect(page.getByTestId('own-banner')).toHaveCount(0)
+    await page.waitForTimeout(300)
+    expect(heavy).toEqual([])
+  })
+
+  // Agreement with the published BiRefNet_HR cut-outs, measured offline with the same model:
+  // 0.994 / 0.993 / 0.965, and 0.515 for the glass bottles (the clear bottle is dropped).
+  const EXPECTED: Array<[id: string, min: number, max: number]> = [
+    ['sneakers', 0.97, 1],
+    ['mug', 0.97, 1],
+    ['coffee-pot', 0.93, 1],
+    ['bottle', 0.35, 0.7],
+  ]
+  test('the browser cut-out of each sample photo agrees with the published cut-out as measured offline', async ({ page }, info) => {
+    test.setTimeout(120_000)
+    await loadOnDevice(page)
+    const rows: string[] = []
+    for (const [id, min, max] of EXPECTED) {
+      await cutOutOwn(page, `${id}.webp`, samplePhoto(id))
+      await expect(page.getByTestId('own-banner')).toBeVisible()
+      const m = await iouAgainstPublished(page, id)
+      const diag = (await page.getByTestId('ondevice-diag').textContent()) ?? ''
+      rows.push(`${info.project.name} ${id} iou=${m.iou.toFixed(4)} missed=${m.missed.toFixed(4)} extra=${m.extra.toFixed(4)} | ${diag}`)
+      expect(m.iou, `${id} IoU`).toBeGreaterThanOrEqual(min)
+      expect(m.iou, `${id} IoU`).toBeLessThanOrEqual(max)
+    }
+    console.log(`\n${rows.join('\n')}`)
+  })
+
+  test('the cut-out feeds the same compositor: backgrounds, drag, original view, export, back to the sample', async ({ page }) => {
+    test.setTimeout(90_000)
+    await loadOnDevice(page)
+    const sampleShot = await fingerprint(page)
+    await afterRender(page, () => cutOutOwn(page, 'mug.webp', samplePhoto('mug')))
+    await expect(page.getByTestId('own-banner')).toContainText('簡易版')
+    await expect(page.getByTestId('own-banner').getByTestId('mode-on-device')).toBeVisible()
+    await expect(page.getByTestId('studio-note')).toContainText('U²-Netp')
+    expect(await fingerprint(page)).not.toBe(sampleShot)
+    // a product is drawn in the middle (not the studio backdrop)
+    const centre = await pixel(page, 0.5, 0.55)
+    const corner = await pixel(page, 0.03, 0.03)
+    expect(Math.abs(centre[0]! - corner[0]!) + Math.abs(centre[1]! - corner[1]!) + Math.abs(centre[2]! - corner[2]!)).toBeGreaterThan(40)
+
+    const own = await fingerprint(page)
+    await afterRender(page, () => page.getByTestId('bg-dark').click())
+    expect(await fingerprint(page)).not.toBe(own)
+    await setSlider(page, '大きさ', '0.4')
+    expect(await attr(page, 'data-product-size')).toBeCloseTo(0.4, 2)
+
+    await page.getByRole('radio', { name: '元の写真' }).click()
+    const before = page.getByTestId('before')
+    await expect(before).toContainText('あなたの写真')
+    await expect(before.locator('img')).toHaveAttribute('src', /^blob:/)
+    await page.getByRole('radio', { name: '仕上がり' }).click()
+
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('download-png').click()])
+    expect(download.suggestedFilename()).toBe('orimiru-product-studio-my-photo-1x1.png')
+    expect(pngSize(readFileSync(await download.path()))).toEqual({ width: 1600, height: 1600 })
+
+    await afterRender(page, () => page.getByTestId('own-banner-back').click())
+    await expect(page.getByTestId('own-banner')).toHaveCount(0)
+    await expect(page.getByTestId('studio-note')).not.toContainText('U²-Netp')
+    // the model stays loaded: another photo needs no new download
+    await expect(page.getByTestId('photo-input')).toBeVisible()
+  })
+
+  test('a missing model file is reported, can be retried, and leaves the sample working', async ({ page }) => {
+    let fail = true
+    await page.route('**/models/u2netp.onnx', (route) => (fail ? route.fulfill({ status: 404, body: 'not found' }) : route.continue()))
+    await openOwnPanel(page)
+    await page.getByTestId('ondevice-load').click()
+    const error = page.getByTestId('ondevice-error')
+    await expect(error).toHaveAttribute('data-kind', 'notFound', { timeout: 30_000 })
+    await expect(error).toContainText('見つかりませんでした')
+    await expect(page.getByTestId('ondevice-diag')).toContainText('http 404')
+    // the precomputed sample still composes
+    await afterRender(page, () => page.getByTestId('bg-white').click())
+    await expect(page.getByTestId('own-banner')).toHaveCount(0)
+    fail = false
+    await page.getByTestId('ondevice-load').click()
+    await expect(page.getByTestId('photo-input')).toBeVisible({ timeout: 60_000 })
+  })
+
+  test('a host answering with its HTML page instead of the model is refused', async ({ page }) => {
+    await page.route('**/models/u2netp.onnx', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>404</title>' }))
+    await openOwnPanel(page)
+    await page.getByTestId('ondevice-load').click()
+    await expect(page.getByTestId('ondevice-error')).toHaveAttribute('data-kind', 'notFound', { timeout: 30_000 })
+  })
+
+  test('a corrupted model file is refused before it reaches the runtime', async ({ page }) => {
+    await page.route('**/models/u2netp.onnx', async (route) => {
+      const res = await route.fetch()
+      const body = await res.body()
+      body[1000] = body[1000]! ^ 0xff
+      await route.fulfill({ response: res, body })
+    })
+    await openOwnPanel(page)
+    await page.getByTestId('ondevice-load').click()
+    const error = page.getByTestId('ondevice-error')
+    await expect(error).toHaveAttribute('data-kind', 'integrity', { timeout: 30_000 })
+    await expect(page.getByTestId('ondevice-diag')).toContainText('sha256')
+  })
+
+  test('a stalled download times out with its own message', async ({ page }) => {
+    test.setTimeout(90_000)
+    // never answer: no byte arrives
+    await page.route('**/models/u2netp.onnx', () => undefined)
+    await openOwnPanel(page)
+    await page.getByTestId('ondevice-load').click()
+    await expect(page.getByTestId('ondevice-progress')).toBeVisible()
+    const error = page.getByTestId('ondevice-error')
+    await expect(error).toHaveAttribute('data-kind', 'stalled', { timeout: 40_000 })
+    await expect(error).toContainText('時間がかかっています')
+    await expect(page.getByTestId('ondevice-load')).toBeVisible()
+  })
+
+  test('a file that is not an image is reported and the previous state is kept', async ({ page }) => {
+    test.setTimeout(90_000)
+    await loadOnDevice(page)
+    await page.getByTestId('photo-file').setInputFiles({ name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('this is not a jpeg') })
+    const failure = page.getByTestId('own-failure')
+    await expect(failure).toHaveAttribute('data-kind', 'photo')
+    await expect(failure).toContainText('開けませんでした')
+    await expect(page.getByTestId('own-banner')).toHaveCount(0)
+    await page.getByTestId('photo-file').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') })
+    await expect(failure).toHaveAttribute('data-kind', 'photo')
+    // a blank image has no product
+    const blank = await page.evaluate(async () => {
+      const c = document.createElement('canvas')
+      c.width = c.height = 64
+      const ctx = c.getContext('2d')!
+      ctx.fillStyle = '#808080'
+      ctx.fillRect(0, 0, 64, 64)
+      const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/png'))
+      return [...new Uint8Array(await blob!.arrayBuffer())]
+    })
+    await page.getByTestId('photo-file').setInputFiles({ name: 'blank.png', mimeType: 'image/png', buffer: Buffer.from(blank) })
+    await expect(failure).toHaveAttribute('data-kind', /noProduct|photo/, { timeout: 30_000 })
+    // and a real photo still works afterwards
+    await cutOutOwn(page, 'sneakers.webp', samplePhoto('sneakers'))
+    await expect(failure).toHaveCount(0)
+  })
+
+  test('english strings for the on-device mode', async ({ page }) => {
+    await page.goto(`${DEMO}?lang=en`)
+    await ready(page)
+    await page.getByTestId('own-toggle').click()
+    const panel = page.getByTestId('own-panel')
+    await expect(panel).toContainText('Try it with your own photo')
+    await expect(panel).toContainText('not uploaded')
+    await expect(panel).toContainText('much smaller model')
+    await expect(page.getByTestId('own-caveats')).toContainText('Glass')
+    await expect(page.getByTestId('ondevice-load')).toHaveText('Load the AI model (19 MB)')
+    await expect(panel.getByTestId('mode-on-device')).toHaveText('On-device AI')
+  })
+
+  // Visual review (no assertions): PS_SHOTS=1 E2E_PORT=4187 make e2e ARGS="product-studio -g own-shot"
+  test('own-shot: screenshots of every sample photo cut out on-device', async ({ page }, info) => {
+    test.skip(!process.env.PS_SHOTS, 'set PS_SHOTS=1 to capture screenshots')
+    test.setTimeout(180_000)
+    const dir = `../outputs/product-studio/ondevice/${info.project.name}`
+    await openOwnPanel(page)
+    await page.screenshot({ path: `${dir}/00-panel-open.png`, fullPage: true })
+    await page.getByTestId('ondevice-load').click()
+    await expect(page.getByTestId('photo-input')).toBeVisible({ timeout: 60_000 })
+    await page.screenshot({ path: `${dir}/01-ready.png`, fullPage: true })
+    for (const id of ['sneakers', 'mug', 'coffee-pot', 'bottle']) {
+      await afterRender(page, () => cutOutOwn(page, `${id}.webp`, samplePhoto(id)))
+      for (const bg of ['studio', 'dark', 'pastel']) {
+        await afterRender(page, () => page.getByTestId(`bg-${bg}`).click()).catch(() => undefined)
+        await canvasOf(page).screenshot({ path: `${dir}/${id}-${bg}.png` })
+      }
+      await afterRender(page, () => page.getByTestId('bg-studio').click()).catch(() => undefined)
+    }
+    await page.screenshot({ path: `${dir}/02-result-page.png`, fullPage: true })
+  })
+})

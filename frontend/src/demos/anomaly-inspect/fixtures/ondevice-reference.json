@@ -1,0 +1,715 @@
+{
+ "model": "dinov2-small-int8.onnx",
+ "register": [
+  0,
+  3,
+  6,
+  9
+ ],
+ "samples": {
+  "chewinggum": {
+   "registered": [
+    {
+     "file": "img11",
+     "path": "t11.webp",
+     "loo": 0.169447
+    },
+    {
+     "file": "img14",
+     "path": "t14.webp",
+     "loo": 0.197897
+    },
+    {
+     "file": "img18",
+     "path": "t18.webp",
+     "loo": 0.163806
+    },
+    {
+     "file": "img21",
+     "path": "t21.webp",
+     "loo": 0.176941
+    }
+   ],
+   "thresholdRaw": 0.203576,
+   "grid": [
+    38,
+    32
+   ],
+   "checks": [
+    {
+     "file": "img00",
+     "path": "t00.webp",
+     "defect": true,
+     "raw": 0.542572,
+     "published": 276.47
+    },
+    {
+     "file": "img01",
+     "path": "t01.webp",
+     "defect": true,
+     "raw": 0.59062,
+     "published": 251.77
+    },
+    {
+     "file": "img02",
+     "path": "t02.webp",
+     "defect": true,
+     "raw": 0.580563,
+     "published": 236.6
+    },
+    {
+     "file": "img03",
+     "path": "t03.webp",
+     "defect": true,
+     "raw": 0.477089,
+     "published": 225.62
+    },
+    {
+     "file": "img04",
+     "path": "t04.webp",
+     "defect": true,
+     "raw": 0.605208,
+     "published": 204.25
+    },
+    {
+     "file": "img05",
+     "path": "t05.webp",
+     "defect": true,
+     "raw": 0.417988,
+     "published": 183.81
+    },
+    {
+     "file": "img06",
+     "path": "t06.webp",
+     "defect": true,
+     "raw": 0.415938,
+     "published": 168.04
+    },
+    {
+     "file": "img07",
+     "path": "t07.webp",
+     "defect": true,
+     "raw": 0.328108,
+     "published": 146.87
+    },
+    {
+     "file": "img08",
+     "path": "t08.webp",
+     "defect": true,
+     "raw": 0.303265,
+     "published": 125.55
+    },
+    {
+     "file": "img09",
+     "path": "t09.webp",
+     "defect": true,
+     "raw": 0.356063,
+     "published": 111.02
+    },
+    {
+     "file": "img10",
+     "path": "t10.webp",
+     "defect": true,
+     "raw": 0.249817,
+     "published": 76.83
+    },
+    {
+     "file": "img12",
+     "path": "t12.webp",
+     "defect": false,
+     "raw": 0.215131,
+     "published": 46.77
+    },
+    {
+     "file": "img13",
+     "path": "t13.webp",
+     "defect": false,
+     "raw": 0.171361,
+     "published": 42.12
+    },
+    {
+     "file": "img15",
+     "path": "t15.webp",
+     "defect": false,
+     "raw": 0.177306,
+     "published": 40.67
+    },
+    {
+     "file": "img16",
+     "path": "t16.webp",
+     "defect": true,
+     "raw": 0.242382,
+     "published": 40.3
+    },
+    {
+     "file": "img17",
+     "path": "t17.webp",
+     "defect": false,
+     "raw": 0.225681,
+     "published": 39.72
+    },
+    {
+     "file": "img19",
+     "path": "t19.webp",
+     "defect": false,
+     "raw": 0.192142,
+     "published": 37.83
+    },
+    {
+     "file": "img20",
+     "path": "t20.webp",
+     "defect": false,
+     "raw": 0.269087,
+     "published": 37.45
+    },
+    {
+     "file": "img22",
+     "path": "t22.webp",
+     "defect": false,
+     "raw": 0.165771,
+     "published": 36.17
+    },
+    {
+     "file": "img23",
+     "path": "t23.webp",
+     "defect": false,
+     "raw": 0.159641,
+     "published": 35.16
+    }
+   ],
+   "auroc": 0.9792,
+   "aboveThreshold": {
+    "defect": 12,
+    "good": 3
+   }
+  },
+  "pcb4": {
+   "registered": [
+    {
+     "file": "img09",
+     "path": "t09.webp",
+     "loo": 0.195987
+    },
+    {
+     "file": "img15",
+     "path": "t15.webp",
+     "loo": 0.190296
+    },
+    {
+     "file": "img18",
+     "path": "t18.webp",
+     "loo": 0.174029
+    },
+    {
+     "file": "img21",
+     "path": "t21.webp",
+     "loo": 0.157861
+    }
+   ],
+   "thresholdRaw": 0.206475,
+   "grid": [
+    39,
+    32
+   ],
+   "checks": [
+    {
+     "file": "img00",
+     "path": "t00.webp",
+     "defect": true,
+     "raw": 0.363318,
+     "published": 141.5
+    },
+    {
+     "file": "img01",
+     "path": "t01.webp",
+     "defect": true,
+     "raw": 0.237899,
+     "published": 114.86
+    },
+    {
+     "file": "img02",
+     "path": "t02.webp",
+     "defect": true,
+     "raw": 0.236865,
+     "published": 100.96
+    },
+    {
+     "file": "img03",
+     "path": "t03.webp",
+     "defect": true,
+     "raw": 0.31463,
+     "published": 95.47
+    },
+    {
+     "file": "img04",
+     "path": "t04.webp",
+     "defect": true,
+     "raw": 0.225734,
+     "published": 88.11
+    },
+    {
+     "file": "img05",
+     "path": "t05.webp",
+     "defect": true,
+     "raw": 0.23145,
+     "published": 79.43
+    },
+    {
+     "file": "img06",
+     "path": "t06.webp",
+     "defect": true,
+     "raw": 0.27306,
+     "published": 75.83
+    },
+    {
+     "file": "img07",
+     "path": "t07.webp",
+     "defect": true,
+     "raw": 0.20018,
+     "published": 71.76
+    },
+    {
+     "file": "img08",
+     "path": "t08.webp",
+     "defect": true,
+     "raw": 0.19452,
+     "published": 69.27
+    },
+    {
+     "file": "img10",
+     "path": "t10.webp",
+     "defect": true,
+     "raw": 0.195755,
+     "published": 61.38
+    },
+    {
+     "file": "img11",
+     "path": "t11.webp",
+     "defect": true,
+     "raw": 0.282392,
+     "published": 53.03
+    },
+    {
+     "file": "img12",
+     "path": "t12.webp",
+     "defect": false,
+     "raw": 0.180833,
+     "published": 47.05
+    },
+    {
+     "file": "img13",
+     "path": "t13.webp",
+     "defect": true,
+     "raw": 0.28444,
+     "published": 46.3
+    },
+    {
+     "file": "img14",
+     "path": "t14.webp",
+     "defect": false,
+     "raw": 0.167952,
+     "published": 41.26
+    },
+    {
+     "file": "img16",
+     "path": "t16.webp",
+     "defect": false,
+     "raw": 0.153572,
+     "published": 34.27
+    },
+    {
+     "file": "img17",
+     "path": "t17.webp",
+     "defect": false,
+     "raw": 0.143751,
+     "published": 31.76
+    },
+    {
+     "file": "img19",
+     "path": "t19.webp",
+     "defect": false,
+     "raw": 0.160237,
+     "published": 28.87
+    },
+    {
+     "file": "img20",
+     "path": "t20.webp",
+     "defect": false,
+     "raw": 0.151527,
+     "published": 27.63
+    },
+    {
+     "file": "img22",
+     "path": "t22.webp",
+     "defect": false,
+     "raw": 0.185048,
+     "published": 25.6
+    },
+    {
+     "file": "img23",
+     "path": "t23.webp",
+     "defect": false,
+     "raw": 0.126176,
+     "published": 23.81
+    }
+   ],
+   "auroc": 1.0,
+   "aboveThreshold": {
+    "defect": 9,
+    "good": 0
+   }
+  },
+  "capsules": {
+   "registered": [
+    {
+     "file": "img07",
+     "path": "t07.webp",
+     "loo": 0.287567
+    },
+    {
+     "file": "img15",
+     "path": "t15.webp",
+     "loo": 0.144589
+    },
+    {
+     "file": "img18",
+     "path": "t18.webp",
+     "loo": 0.167145
+    },
+    {
+     "file": "img21",
+     "path": "t21.webp",
+     "loo": 0.155264
+    }
+   ],
+   "thresholdRaw": 0.216937,
+   "grid": [
+    48,
+    32
+   ],
+   "checks": [
+    {
+     "file": "img00",
+     "path": "t00.webp",
+     "defect": true,
+     "raw": 0.51172,
+     "published": 206.47
+    },
+    {
+     "file": "img01",
+     "path": "t01.webp",
+     "defect": true,
+     "raw": 0.443606,
+     "published": 139.41
+    },
+    {
+     "file": "img02",
+     "path": "t02.webp",
+     "defect": true,
+     "raw": 0.260666,
+     "published": 115.62
+    },
+    {
+     "file": "img03",
+     "path": "t03.webp",
+     "defect": true,
+     "raw": 0.37871,
+     "published": 97.77
+    },
+    {
+     "file": "img04",
+     "path": "t04.webp",
+     "defect": true,
+     "raw": 0.204659,
+     "published": 78.04
+    },
+    {
+     "file": "img05",
+     "path": "t05.webp",
+     "defect": true,
+     "raw": 0.311885,
+     "published": 69.04
+    },
+    {
+     "file": "img06",
+     "path": "t06.webp",
+     "defect": true,
+     "raw": 0.215399,
+     "published": 59.23
+    },
+    {
+     "file": "img08",
+     "path": "t08.webp",
+     "defect": true,
+     "raw": 0.222892,
+     "published": 54.89
+    },
+    {
+     "file": "img09",
+     "path": "t09.webp",
+     "defect": true,
+     "raw": 0.170554,
+     "published": 50.88
+    },
+    {
+     "file": "img10",
+     "path": "t10.webp",
+     "defect": true,
+     "raw": 0.232576,
+     "published": 47.69
+    },
+    {
+     "file": "img11",
+     "path": "t11.webp",
+     "defect": true,
+     "raw": 0.211969,
+     "published": 45.42
+    },
+    {
+     "file": "img12",
+     "path": "t12.webp",
+     "defect": false,
+     "raw": 0.160487,
+     "published": 43.79
+    },
+    {
+     "file": "img13",
+     "path": "t13.webp",
+     "defect": false,
+     "raw": 0.174923,
+     "published": 41.31
+    },
+    {
+     "file": "img14",
+     "path": "t14.webp",
+     "defect": true,
+     "raw": 0.145813,
+     "published": 39.53
+    },
+    {
+     "file": "img16",
+     "path": "t16.webp",
+     "defect": false,
+     "raw": 0.207577,
+     "published": 37.98
+    },
+    {
+     "file": "img17",
+     "path": "t17.webp",
+     "defect": false,
+     "raw": 0.177142,
+     "published": 37.9
+    },
+    {
+     "file": "img19",
+     "path": "t19.webp",
+     "defect": false,
+     "raw": 0.14092,
+     "published": 36.87
+    },
+    {
+     "file": "img20",
+     "path": "t20.webp",
+     "defect": false,
+     "raw": 0.143049,
+     "published": 36.46
+    },
+    {
+     "file": "img22",
+     "path": "t22.webp",
+     "defect": false,
+     "raw": 0.157853,
+     "published": 35.48
+    },
+    {
+     "file": "img23",
+     "path": "t23.webp",
+     "defect": false,
+     "raw": 0.150425,
+     "published": 34.04
+    }
+   ],
+   "auroc": 0.8958,
+   "aboveThreshold": {
+    "defect": 7,
+    "good": 0
+   }
+  },
+  "cashew": {
+   "registered": [
+    {
+     "file": "img09",
+     "path": "t09.webp",
+     "loo": 0.205432
+    },
+    {
+     "file": "img14",
+     "path": "t14.webp",
+     "loo": 0.15714
+    },
+    {
+     "file": "img18",
+     "path": "t18.webp",
+     "loo": 0.178211
+    },
+    {
+     "file": "img21",
+     "path": "t21.webp",
+     "loo": 0.171241
+    }
+   ],
+   "thresholdRaw": 0.204707,
+   "grid": [
+    35,
+    32
+   ],
+   "checks": [
+    {
+     "file": "img00",
+     "path": "t00.webp",
+     "defect": true,
+     "raw": 0.40742,
+     "published": 185.27
+    },
+    {
+     "file": "img01",
+     "path": "t01.webp",
+     "defect": true,
+     "raw": 0.384716,
+     "published": 113.35
+    },
+    {
+     "file": "img02",
+     "path": "t02.webp",
+     "defect": true,
+     "raw": 0.276198,
+     "published": 86.59
+    },
+    {
+     "file": "img03",
+     "path": "t03.webp",
+     "defect": true,
+     "raw": 0.34528,
+     "published": 75.86
+    },
+    {
+     "file": "img04",
+     "path": "t04.webp",
+     "defect": true,
+     "raw": 0.271884,
+     "published": 66.79
+    },
+    {
+     "file": "img05",
+     "path": "t05.webp",
+     "defect": true,
+     "raw": 0.206916,
+     "published": 59.72
+    },
+    {
+     "file": "img06",
+     "path": "t06.webp",
+     "defect": true,
+     "raw": 0.218304,
+     "published": 56.35
+    },
+    {
+     "file": "img07",
+     "path": "t07.webp",
+     "defect": true,
+     "raw": 0.174026,
+     "published": 53.5
+    },
+    {
+     "file": "img08",
+     "path": "t08.webp",
+     "defect": true,
+     "raw": 0.240065,
+     "published": 47.94
+    },
+    {
+     "file": "img10",
+     "path": "t10.webp",
+     "defect": true,
+     "raw": 0.22571,
+     "published": 43.88
+    },
+    {
+     "file": "img11",
+     "path": "t11.webp",
+     "defect": false,
+     "raw": 0.154024,
+     "published": 37.1
+    },
+    {
+     "file": "img12",
+     "path": "t12.webp",
+     "defect": true,
+     "raw": 0.181233,
+     "published": 36.61
+    },
+    {
+     "file": "img13",
+     "path": "t13.webp",
+     "defect": false,
+     "raw": 0.161092,
+     "published": 33.46
+    },
+    {
+     "file": "img15",
+     "path": "t15.webp",
+     "defect": true,
+     "raw": 0.171773,
+     "published": 31.78
+    },
+    {
+     "file": "img16",
+     "path": "t16.webp",
+     "defect": false,
+     "raw": 0.201992,
+     "published": 31.36
+    },
+    {
+     "file": "img17",
+     "path": "t17.webp",
+     "defect": false,
+     "raw": 0.142887,
+     "published": 30.47
+    },
+    {
+     "file": "img19",
+     "path": "t19.webp",
+     "defect": false,
+     "raw": 0.145736,
+     "published": 29.36
+    },
+    {
+     "file": "img20",
+     "path": "t20.webp",
+     "defect": false,
+     "raw": 0.169261,
+     "published": 28.46
+    },
+    {
+     "file": "img22",
+     "path": "t22.webp",
+     "defect": false,
+     "raw": 0.154398,
+     "published": 26.23
+    },
+    {
+     "file": "img23",
+     "path": "t23.webp",
+     "defect": false,
+     "raw": 0.155396,
+     "published": 24.42
+    }
+   ],
+   "auroc": 0.9688,
+   "aboveThreshold": {
+    "defect": 9,
+    "good": 0
+   }
+  }
+ }
+}

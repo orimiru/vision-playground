@@ -1,0 +1,11 @@
+ONNX Runtime Web 1.31.1 (npm package "onnxruntime-web", https://github.com/microsoft/onnxruntime)
+
+This site runs small AI models in the visitor's browser with ONNX Runtime Web. Its
+WebAssembly binary (ort-wasm-simd-threaded.wasm, 14,848,852 bytes,
+sha256 4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d) is copied
+unmodified from the npm package at build time and served from this site's /assets/ folder;
+the matching JavaScript is bundled into the site's scripts.
+
+Licence: MIT — see LICENSE.txt in this folder (upstream LICENSE at tag v1.31.1).
+Third-party components included in the binary: see ThirdPartyNotices.txt in this folder
+(upstream ThirdPartyNotices.txt at tag v1.31.1).

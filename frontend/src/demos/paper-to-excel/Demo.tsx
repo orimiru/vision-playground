@@ -2,11 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DownloadButton, ResetButton, Segmented, Stat } from '@/components/Controls'
 import { ImageStage } from '@/components/ImageStage'
+import { InferenceModeBadge } from '@/components/InferenceModeBadge'
 import { ErrorState, LoadingState } from '@/components/States'
 import { AssetError, fetchJson } from '@/lib/assets'
 import type { DemoProps } from '@/types/demo'
 import { columnWidths, toCsv, toJson, toMatrix, toXlsxBlob, toXlsxRows } from './export'
 import { bboxToQuad, cellAt, cellKey, cellValue, columnTotals, formatNumber, isLowConfidence, toGrid, type Point } from './table'
+import OwnPhotoPanel, { type OwnResult } from './OwnPhotoPanel'
+import type { OwnTable } from './structure'
 import { manifestDataSchema, tableSchema, type TableCell, type TableData } from './types'
 
 type View = 'photo' | 'rectified'
@@ -21,7 +24,27 @@ function displayWidth(s: string): number {
   return w
 }
 
-export default function Demo({ manifest, assetBase }: DemoProps) {
+/** Name used for the files exported from the visitor's own photo. */
+const OWN_PHOTO_ID = 'my-photo'
+/** Share of low-confidence cells (among cells with text) from which an on-device reading is flagged as doubtful as a whole. */
+const UNSURE_SHARE = 0.3
+
+export default function Demo(props: DemoProps) {
+  // the visitor's own photo, read on this device; null = a prepared sample is shown
+  const [own, setOwn] = useState<OwnResult | null>(null)
+  return (
+    <div className="flex flex-col gap-4">
+      <OwnPhotoPanel result={own} onResult={setOwn} />
+      {own ? (
+        <Workbench key={`own-${own.id}`} table={own.table} sampleId={OWN_PHOTO_ID} photoUrl={own.photoUrl} rectifiedUrl={own.rectifiedUrl} handwritingStyle={false} own={own} onBack={() => setOwn(null)} />
+      ) : (
+        <SampleView {...props} />
+      )}
+    </div>
+  )
+}
+
+function SampleView({ manifest, assetBase }: DemoProps) {
   const { t } = useTranslation()
   // Results are tagged with the request they belong to, so a retry or a new sample shows
   // "loading" again without resetting state inside the effect.
@@ -72,12 +95,18 @@ function Workbench({
   photoUrl,
   rectifiedUrl,
   handwritingStyle,
+  own,
+  onBack,
 }: {
-  table: TableData
+  /** A prepared sample (with its comparison against the ground truth) or the visitor's own page (without). */
+  table: OwnTable & { evaluation?: TableData['evaluation'] }
   sampleId: string
   photoUrl: string
   rectifiedUrl: string
   handwritingStyle: boolean
+  /** Set when the table was read on this device from the visitor's photo. */
+  own?: OwnResult
+  onBack?: () => void
 }) {
   const { t } = useTranslation()
   const { cells, nRows, nCols, rowKinds, numericCols } = table.table
@@ -86,12 +115,19 @@ function Workbench({
   const [edits, setEdits] = useState<ReadonlyMap<string, string>>(() => new Map())
   const [showConfidence, setShowConfidence] = useState(true)
   const scroller = useRef<HTMLDivElement>(null)
+  const banner = useRef<HTMLDivElement>(null)
+  // a fresh on-device result appears below a long panel: bring it into view
+  useEffect(() => {
+    banner.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }, [])
 
   const grid = useMemo(() => toGrid(cells, nRows, nCols), [cells, nRows, nCols])
   const byKey = useMemo(() => new Map(cells.map((c) => [cellKey(c), c])), [cells])
   const totals = useMemo(() => columnTotals(cells, rowKinds, numericCols, edits), [cells, rowKinds, numericCols, edits])
   const lowCount = useMemo(() => cells.filter((c) => isLowConfidence(c, table.lowConfidence)).length, [cells, table.lowConfidence])
   const editedCount = useMemo(() => cells.filter((c) => edits.has(cellKey(c)) && edits.get(cellKey(c)) !== c.text).length, [cells, edits])
+  // many doubtful cells = the whole reading is doubtful (blurred, dark or sideways photo)
+  const unsure = !!own && lowCount >= UNSURE_SHARE * Math.max(1, cells.filter((c) => c.confidence !== null).length)
   const colSize = useMemo(
     () =>
       Array.from({ length: nCols }, (_, col) =>
@@ -136,7 +172,35 @@ function Workbench({
   const position = (c: TableCell) => t(`${K}.position`, { row: c.row + 1, col: c.col + 1 })
 
   return (
-    <div className="flex flex-col gap-4" data-testid="paper-to-excel">
+    <div className="flex flex-col gap-4" data-testid="paper-to-excel" data-source={own ? 'own' : 'sample'}>
+      {own && (
+        <div
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line px-3 py-2.5"
+          data-testid="own-banner"
+          style={{ scrollMarginTop: '5rem' }}
+          data-mode={own.mode}
+          data-auto-quad={own.autoQuad}
+          data-info={JSON.stringify(own.info)}
+          data-unsure={unsure || undefined}
+          ref={banner}
+        >
+          <InferenceModeBadge mode="on-device" />
+          <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1.5 text-sm leading-relaxed text-muted">
+            <p>
+              {t(`${K}.own.banner`)}
+              {own.mode === 'lines' && ` ${t(`${K}.own.bannerLines`)}`}
+            </p>
+            {unsure && (
+              <p className="text-warn" role="alert" data-testid="own-unsure">
+                {t(`${K}.own.bannerUnsure`)}
+              </p>
+            )}
+          </div>
+          <button type="button" className="btn" onClick={onBack} data-testid="own-banner-back">
+            {t(`${K}.own.backToSample`)}
+          </button>
+        </div>
+      )}
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -327,13 +391,19 @@ function Workbench({
         </div>
       </div>
 
-      <div className="card grid grid-cols-2 gap-4 p-4 sm:grid-cols-4">
+      <div className={`card grid grid-cols-2 gap-4 p-4 ${table.evaluation ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
         <Stat label={t(`${K}.statCells`)} value={<span data-testid="stat-cells">{cells.length}</span>} />
         <Stat label={t(`${K}.statLow`)} value={<span data-testid="stat-low">{lowCount}</span>} />
         <Stat label={t(`${K}.statEdited`)} value={<span data-testid="stat-edited">{editedCount}</span>} />
-        <Stat label={t(`${K}.statAccuracy`)} value={(table.evaluation.cellAccuracyNormalized * 100).toFixed(1)} unit="%" />
+        {table.evaluation && <Stat label={t(`${K}.statAccuracy`)} value={(table.evaluation.cellAccuracyNormalized * 100).toFixed(1)} unit="%" />}
       </div>
-      <p className="text-xs text-faint">{t(`${K}.accuracyNote`, { cells: table.evaluation.cells, cer: (table.evaluation.cerNormalized * 100).toFixed(1) })}</p>
+      {table.evaluation ? (
+        <p className="text-xs text-faint">{t(`${K}.accuracyNote`, { cells: table.evaluation.cells, cer: (table.evaluation.cerNormalized * 100).toFixed(1) })}</p>
+      ) : (
+        <p className="text-xs leading-relaxed text-faint" data-testid="own-note">
+          {t(`${K}.own.note`)}
+        </p>
+      )}
       {handwritingStyle && (
         <p className="rounded-lg border border-line-strong px-3 py-2 text-xs text-muted" data-testid="synthetic-note">
           {t(`${K}.syntheticHandwriting`)}

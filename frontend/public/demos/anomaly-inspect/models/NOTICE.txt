@@ -1,0 +1,43 @@
+dinov2-small-int8.onnx — DINOv2 ViT-S/14 (image feature extractor), converted to ONNX and quantised to int8
+patch-search.onnx      — nearest-neighbour search between two sets of patch vectors (no weights)
+
+Used by: Inspection that learns from good products only (anomaly-inspect), "Try it with your
+own photos" (runs in the visitor's browser).
+
+File:      dinov2-small-int8.onnx, 24,429,256 bytes
+SHA-256:   ae39ab6749eedc3cdada14a133149b296fb920f758ab8b21532e6483d736e785
+Source:    https://huggingface.co/facebook/dinov2-small
+           revision ed25f3a31f01632728cabb09d1542f84ab7b0056, file model.safetensors
+           (88,249,960 bytes, SHA-256 ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1)
+Original:  DINOv2 by Meta AI Research (Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo,
+           Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa,
+           Alaaeldin El-Nouby, Mahmoud Assran, Nicolas Ballas, Wojciech Galuba, Russell Howes,
+           Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael Rabbat, Vasu Sharma, Gabriel Synnaeve,
+           Hu Xu, Hervé Jegou, Julien Mairal, Patrick Labatut, Armand Joulin, Piotr Bojanowski) —
+           https://github.com/facebookresearch/dinov2
+           ("DINOv2: Learning Robust Visual Features without Supervision", arXiv:2304.07193).
+           Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Licence:   Apache License 2.0 — full text in LICENSE.txt in this folder (copied from
+           https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/LICENSE).
+           Upstream README, section "License": "DINOv2 code and model weights are released
+           under the Apache License 2.0. See LICENSE for additional details."
+           Hugging Face model card (at the revision above): "license: apache-2.0".
+           (The upstream repository also hosts other models under non-commercial licences —
+           XRay-DINO, Cell-DINO. They are not used here.)
+
+Changes made by this project (Apache-2.0, section 4(b)): the weights were converted and
+quantised by us; this file is not the original.
+  1. exported from the PyTorch weights to ONNX (opset 17, dynamic image height / width; the
+     output is the last hidden state, [CLS] token first);
+  2. dynamically quantised to 8-bit integer weights (onnxruntime quantize_dynamic, QInt8,
+     per channel, reduced range), 88 MB → 24 MB. This changes the outputs slightly (mean
+     cosine similarity of patch tokens to the original: 0.987 on random inputs).
+  Script: pipelines/anomaly-inspect/export_ondevice.py in this project's repository
+  (torch 2.16.0, transformers 5.27.1, onnx 1.24.0, onnxruntime 1.32.0, numpy 2.6.0, Python 3.12,
+  CPU). With these versions the script reproduces this file byte for byte.
+
+File:      patch-search.onnx, 334 bytes
+SHA-256:   6dddbbcfe11a0d9c6ca1c4ed97af7269e37142bdf5d81c747bc96ef724f94c9f
+           Written by this project with the same script (four operators: Transpose, MatMul,
+           ReduceMax ×2). It contains no trained weights and nothing from DINOv2.

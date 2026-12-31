@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { downloadBlob, ParameterSlider, ResetButton, Segmented } from '@/components/Controls'
+import { InferenceModeBadge } from '@/components/InferenceModeBadge'
 import { ErrorState, LoadingState } from '@/components/States'
 import { useDemoText } from '@/hooks/useDemoText'
 import { loadImage } from '@/lib/assets'
@@ -30,6 +31,7 @@ import {
   type ExportFormat,
   type Size,
 } from './compose'
+import OwnPhotoPanel, { type OwnResult } from './OwnPhotoPanel'
 import { canEncodeWebp, canvasToBlob, renderScene, type Scene, type StudioAssets } from './render'
 import { sampleDataSchema } from './types'
 
@@ -38,8 +40,12 @@ type View = 'after' | 'before'
 interface Loaded {
   assets: StudioAssets
   hull: ReadonlyArray<readonly [number, number]>
-  original: HTMLImageElement
+  /** The unedited photo for the "original" view. */
+  original: { src: string; width: number; height: number }
 }
+
+/** Name used in export file names for the visitor's own photo. */
+const OWN_PHOTO_ID = 'my-photo'
 
 const DEFAULT_SCENE: Scene = { background: 'studio', customColor: DEFAULT_CUSTOM_COLOR, placement: DEFAULT_PLACEMENT, shadow: DEFAULT_SHADOW }
 const DEFAULT_ASPECT: AspectId = '1:1'
@@ -48,7 +54,9 @@ const MAX_STAGE_VH = 0.62
 
 export default function Demo({ manifest, assetBase }: DemoProps) {
   const ui = useDemoText('product-studio')
-  const [data, setData] = useState<Loaded | null>(null)
+  const [sample, setSample] = useState<Loaded | null>(null)
+  /** The visitor's own photo, cut out on this device; null = show the precomputed sample. */
+  const [own, setOwn] = useState<OwnResult | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [scene, setScene] = useState<Scene>(DEFAULT_SCENE)
@@ -79,10 +87,10 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
       if (!cut || !orig) throw new ManifestError('manifest lacks cutout/original')
       const [cutout, original] = await Promise.all([loadImage(assetBase + cut.path), loadImage(assetBase + orig.path)])
       if (cancelled) return
-      setData({
+      setSample({
         assets: { cutout, cutoutSize: d.cutout, outline: [...contactPoints(d.contact), ...d.hull] },
         hull: d.hull,
-        original,
+        original: { src: original.src, width: manifest.conventions.imageWidth ?? original.naturalWidth, height: manifest.conventions.imageHeight ?? original.naturalHeight },
       })
     })().catch((e: unknown) => {
       if (!cancelled) setError(e instanceof Error ? e.message : String(e))
@@ -98,6 +106,25 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
     return () => {
       alive = false
     }
+  }, [])
+
+  const ownData = useMemo<Loaded | null>(
+    () =>
+      own && {
+        assets: { cutout: own.cutout.canvas, cutoutSize: own.cutout.size, outline: [...contactPoints(own.cutout.contact), ...own.cutout.hull] },
+        hull: own.cutout.hull,
+        original: { src: own.photoUrl, ...own.photoSize },
+      },
+    [own],
+  )
+  const data = ownData ?? sample
+
+  const onOwnResult = useCallback((r: OwnResult | null) => {
+    setOwn(r)
+    // a different product: start again from the default placement, keep background and shadow
+    setScene((s) => ({ ...s, placement: DEFAULT_PLACEMENT }))
+    setView('after')
+    if (r) requestAnimationFrame(() => wrapRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
   }, [])
 
   // CSS size of the stage: as wide as the column allows, never taller than MAX_STAGE_VH of the viewport
@@ -243,7 +270,7 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
       // name the file after what the browser really produced, never after what was asked for
       const actual = actualFormat(format, blob.type)
       if (format === 'webp' && actual !== 'webp') setWebp(false)
-      downloadBlob(blob, exportFilename(manifest.sampleId, aspect, actual))
+      downloadBlob(blob, exportFilename(own ? OWN_PHOTO_ID : manifest.sampleId, aspect, actual))
     } catch {
       setExportError(true)
     } finally {
@@ -257,8 +284,21 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
   const deg = (v: number) => `${Math.round(v)}°`
 
   return (
+    <div className="flex flex-col gap-4">
+      <OwnPhotoPanel result={own} onResult={onOwnResult} />
+      {/* kept in the document (hidden) so tests can read the on-device cut-out's pixels */}
+      {own && <div hidden ref={(el) => el?.replaceChildren(own.cutout.canvas)} />}
     <div className="grid gap-4 lg:grid-cols-[1fr_21rem]">
       <div className="flex min-w-0 flex-col gap-3">
+        {own && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line px-3 py-2.5" data-testid="own-banner">
+            <InferenceModeBadge mode="on-device" />
+            <p className="min-w-0 flex-1 basis-56 text-sm leading-relaxed text-muted">{ui('own.banner')}</p>
+            <button type="button" className="btn" onClick={() => onOwnResult(null)} data-testid="own-banner-back">
+              {ui('own.backToSample')}
+            </button>
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Segmented
             label={ui('view')}
@@ -309,14 +349,14 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
             <figure className="stage" data-testid="before">
               <img
                 src={data.original.src}
-                alt={ui('beforeAlt')}
-                width={manifest.conventions.imageWidth}
-                height={manifest.conventions.imageHeight}
+                alt={ui(own ? 'own.beforeAlt' : 'beforeAlt')}
+                width={data.original.width}
+                height={data.original.height}
                 className="block h-auto w-auto max-w-full"
                 style={{ maxHeight: `${MAX_STAGE_VH * 100}dvh` }}
                 draggable={false}
               />
-              <figcaption className="pointer-events-none absolute left-2 top-2 rounded-md bg-ink/75 px-2 py-0.5 text-xs">{ui('beforeBadge')}</figcaption>
+              <figcaption className="pointer-events-none absolute left-2 top-2 rounded-md bg-ink/75 px-2 py-0.5 text-xs">{ui(own ? 'own.beforeBadge' : 'beforeBadge')}</figcaption>
             </figure>
           )}
         </div>
@@ -405,8 +445,11 @@ export default function Demo({ manifest, assetBase }: DemoProps) {
           <ParameterSlider label={ui('shadowBlur')} value={s.blur} min={0} max={1} step={0.01} onChange={(v) => setScene((sc) => ({ ...sc, shadow: { ...sc.shadow, blur: v } }))} format={pct} />
         </fieldset>
 
-        <p className="text-xs leading-relaxed text-faint">{ui('note')}</p>
+        <p className="text-xs leading-relaxed text-faint" data-testid="studio-note">
+          {ui(own ? 'own.note' : 'note')}
+        </p>
       </div>
+    </div>
     </div>
   )
 }

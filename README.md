@@ -39,8 +39,7 @@ Scan with a phone camera to open the site.
 | 13 | Spot the Difference | From two photos taken on different days, AI finds what was added, removed or moved. |
 | 14 | Count Anything | Tap one object. Every similar object is found and counted. |
 | 15 | Room 3D (beta) | A few hundred photos taken while walking become a 3D model of the space that you can look around in. |
-| 16 | Motion Coach (beta) | Step in front of the camera: AI reads your movement and measures joint angles and reps on the spot. |
-| 17 | Video to Manual (beta) | AI splits a work video into steps and drafts an illustrated procedure. |
+| 16 | Motion Coach (beta) | AI reads a person's movement from video and turns it into numbers: joint angles, repetitions, tempo and time spent in each posture. |
 
 Every demo states how its results are produced: **Precomputed AI Results**,
 **Interactive Analysis** (computed live in your browser from stored results) or

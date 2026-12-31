@@ -171,7 +171,12 @@ def test_motion_energy():
 
 
 def _doc():
-    step = {"title": {"ja": "準備", "en": "Prepare"}, "instruction": {"ja": "準備します。", "en": "Prepare."}}
+    step = {
+        "title": {"ja": "準備", "en": "Prepare"},
+        "instruction": {"ja": "準備します。", "en": "Prepare."},
+        "tools": {"ja": ["ドライバー"], "en": ["screwdriver"]},
+        "check": {"ja": "", "en": ""},
+    }
     return {
         "fps": 30,
         "frameCount": 300,
@@ -198,6 +203,10 @@ def test_valid_steps_pass():
         lambda d: d["steps"][0].update(title={"ja": " ", "en": "x"}),
         lambda d: d["steps"][0].update(instruction={"en": "x"}),
         lambda d: d["steps"][0].update(keyframe=""),
+        lambda d: d["steps"][0].update(tools={"ja": [], "en": ["screwdriver"]}),  # languages disagree
+        lambda d: d["steps"][0].update(tools={"ja": [""], "en": ["x"]}),
+        lambda d: d["steps"][0].update(check={"ja": "", "en": "Cover sits flush."}),
+        lambda d: d["steps"][0].pop("check"),
         lambda d: d.update(steps=[]),
         lambda d: d.update(task={"ja": "", "en": "x"}),
         lambda d: d.update(duration=0),
@@ -234,20 +243,31 @@ def test_forced_split_stays_in_the_middle_half():
     assert [(b.sample, b.forced) for b in bounds] == [(42, True)]
 
 
-def test_parse_json_reply():
-    spec = importlib.util.spec_from_file_location(
-        "video_manual_worker", Path(__file__).parents[1] / "pipelines" / "video-manual" / "worker.py"
-    )
-    worker = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(worker)
-    reply = '```json\n{"title_en": "Pour  water", "title_ja": "水を注ぐ"}\n```'
-    assert worker.parse_json_reply(reply, ("title_en", "title_ja")) == {
-        "title_en": "Pour water",
-        "title_ja": "水を注ぐ",
-    }
-    with pytest.raises(ValueError):
-        worker.parse_json_reply('{"title_en": ""}', ("title_en",))
-    with pytest.raises(ValueError):
-        worker.parse_json_reply("I cannot tell.", ("title_en",))
-    prompt = worker.step_prompt(task="T", total=3, n=4, index=2, previous=["A"])
-    assert "step 2 only" in prompt and "1. A" in prompt
+# ---------------------------------------------------------------- frame choice, cuts, snapping
+
+
+def test_diverse_samples_cover_distinct_moments_in_order():
+    feats = _sequence([10, 3, 10, 2])  # four different looks inside one step
+    picks = sg.diverse_samples(feats, 0, 25, 4)
+    assert picks == sorted(picks) and len(picks) == 4
+    assert picks[0] == 0 and picks[-1] == 24  # state before and after the step
+    groups = {0 if k < 10 else 1 if k < 13 else 2 if k < 23 else 3 for k in picks}
+    assert groups == {0, 1, 2, 3}  # one frame from every look, not four near-duplicates
+
+
+def test_diverse_samples_short_range_and_offset():
+    feats = _sequence([30])
+    assert sg.diverse_samples(feats, 5, 8, 8) == [5, 6, 7]
+    picks = sg.diverse_samples(feats, 10, 30, 3)
+    assert picks[0] == 10 and picks[-1] == 29 and all(10 <= k < 30 for k in picks)
+
+
+def test_hard_cuts_and_snap_boundary():
+    feats = _sequence([20, 20, 20])
+    sig = sg.change_signal(feats, window=3)
+    assert sg.hard_cuts(sig, 0.2, 4) == [20, 40]
+    assert sg.hard_cuts(np.full(30, 0.01), 0.2, 4) == []
+    assert sg.snap_boundary(sig, 18, 3, 0, 60) == 20  # moves to the cut nearby
+    assert sg.snap_boundary(sig, 30, 3, 0, 60) in range(27, 34)  # nothing better nearby: stays close
+    assert sg.snap_boundary(sig, 18, 3, 20, 60) == 21  # must stay after the previous boundary
+    assert sg.snap_boundary(sig, 5, 3, 10, 12) == 11

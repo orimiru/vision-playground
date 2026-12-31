@@ -1,0 +1,14 @@
+{
+  "sample": "gel-loading",
+  "kind": "manual-annotation",
+  "textHash": "91784d89fc301b80",
+  "reviewedOn": "2026-12-31",
+  "method": "each generated step compared with reference/gel-loading.json and with the frames of its time range (outputs/video-manual/gel-loading-evidence.jpg); one reviewer, no second opinion",
+  "steps": [
+    { "index": 1, "verdict": "wrong", "note": "The gel tray is taken out of the casting stand and carried over; nothing is moved 'to the center of the bench', and the tank is not touched yet." },
+    { "index": 2, "verdict": "partly", "note": "Tray into the tank and buffer poured from the measuring cylinder are right; 'place the glass plate into the casting tray' does not happen." },
+    { "index": 3, "verdict": "wrong", "note": "The pipette volume is set and a tip is fitted; no cover is removed and no liquid is transferred here." },
+    { "index": 4, "verdict": "right", "note": "Sample drawn from a tube in the rack and loaded into a well of the gel (the step starts while the tip is still being shown)." },
+    { "index": 5, "verdict": "partly", "note": "The box that is opened is the tip box; nothing is dispensed into tubes." }
+  ]
+}

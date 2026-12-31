@@ -3,8 +3,8 @@
     uv run python pipelines/video-manual/fetch_samples.py
 
 Each entry records its Wikimedia Commons page, author, licence and SHA-1; the download is
-verified against the SHA-1. Only CC0 / CC BY files whose licence was reviewed on Commons
-are listed.
+verified against the SHA-1. Only CC0 / CC BY files are listed, and only when the licence
+was confirmed at the source (see docs/demos/video-manual.md for what was read, and when).
 """
 
 from __future__ import annotations

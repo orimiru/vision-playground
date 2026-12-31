@@ -1,0 +1,15 @@
+{
+  "sample": "laptop-service",
+  "kind": "manual-annotation",
+  "writtenBy": "reviewer (coding agent), from contact sheets of the published clip, 2026-12-31 — not model output, used only for evaluation",
+  "note": "The clip is time-lapsed footage: the cover screws are undone in a fraction of a second around 0:02–0:04 and no screwdriver is clearly visible.",
+  "steps": [
+    { "start": 0.0, "end": 10.0, "en": "Lay the laptop upside down and undo the screws of the bottom cover.", "ja": "ノートPCを裏返して置き、底面カバーのネジを外す。" },
+    { "start": 10.0, "end": 32.0, "en": "Slide a plastic opening pick along the edge of the bottom cover, all the way round, to release the clips.", "ja": "樹脂製のピックを底面カバーの縁に沿って一周滑らせ、ツメを外す。" },
+    { "start": 32.0, "end": 34.0, "en": "Lift the bottom cover off.", "ja": "底面カバーを持ち上げて外す。" },
+    { "start": 34.0, "end": 38.5, "en": "Unplug the battery connector from the motherboard.", "ja": "バッテリーのコネクタを基板から抜く。" },
+    { "start": 38.5, "end": 48.0, "en": "Undo the battery screws and lift the battery out.", "ja": "バッテリーの固定ネジを外し、バッテリーを取り出す。" },
+    { "start": 48.0, "end": 61.0, "en": "Pry up the metal shield over the memory with a plastic spudger and remove it.", "ja": "メモリを覆う金属シールドを樹脂ヘラでこじって外す。" },
+    { "start": 61.0, "end": 66.3, "en": "Spread the retaining clips and pull the memory module out of its slot.", "ja": "固定クリップを広げ、メモリモジュールをスロットから抜く。" }
+  ]
+}

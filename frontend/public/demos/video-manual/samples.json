@@ -3,26 +3,18 @@
  "demoId": "video-manual",
  "samples": [
   {
-   "id": "syphon-coffee",
+   "id": "laptop-service",
    "title": {
-    "ja": "サイフォンでコーヒーを淹れる",
-    "en": "Brewing syphon coffee"
+    "ja": "ノートPCの分解",
+    "en": "Laptop teardown"
    },
    "thumbnail": "thumb.webp"
   },
   {
-   "id": "slicing-steak",
+   "id": "gel-loading",
    "title": {
-    "ja": "炒め物用に肉を切る",
-    "en": "Slicing steak for stir-fry"
-   },
-   "thumbnail": "thumb.webp"
-  },
-  {
-   "id": "chip-polishing",
-   "title": {
-    "ja": "CPUチップを取り出して研磨する",
-    "en": "Exposing a CPU die"
+    "ja": "ラボ作業（電気泳動の準備）",
+    "en": "Lab work (gel setup)"
    },
    "thumbnail": "thumb.webp"
   }

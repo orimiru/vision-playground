@@ -4,15 +4,17 @@ const metadata: DemoMetadata = {
   id: 'motion-coach',
   order: 16,
   category: 'human',
-  tags: ['pose', 'camera', 'real-time', 'fitness'],
-  technologies: ['MediaPipe Pose Landmarker', 'WebAssembly', 'WebGL', 'getUserMedia', 'Canvas 2D'],
-  // The model runs in the visitor's browser for both the sample clip and the live camera.
-  inferenceModes: ['on-device'],
-  thumbnail: 'demos/motion-coach/half-squat/poster.webp',
+  tags: ['pose', 'video', 'ergonomics', 'fitness', 'camera'],
+  technologies: ['ViTPose+', 'RT-DETR', 'MediaPipe Pose Landmarker', 'WebAssembly', 'Canvas 2D'],
+  // Sample analysis: keypoints computed in advance, replayed; angles/reps/tempo computed in
+  // the browser from them. Live camera: a smaller model runs in the visitor's browser.
+  inferenceModes: ['precomputed', 'interactive', 'on-device'],
+  thumbnail: 'demos/motion-coach/lunge/poster.webp',
+  sampleOrder: ['lunge', 'lift', 'overhead-press'],
   hasSamples: true,
-  status: 'beta', // until checked on a real iPhone
+  status: 'beta', // the live-camera mode has not been checked on a real iPhone
   supportedDevices: ['mobile', 'desktop'],
-  version: '0.1.0',
+  version: '0.2.0',
 }
 
 export default metadata

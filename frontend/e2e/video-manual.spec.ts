@@ -2,18 +2,34 @@ import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
 const DEMO = './playground/video-manual'
-const FIRST = 'syphon-coffee'
-const SECOND = 'slicing-steak'
 
+// The demo is held back from the published site (`unlisted: true` in its metadata), so its
+// page does not exist in the build. These tests run again as soon as that line is removed.
+const UNLISTED = /^\s*unlisted:\s*true\b/m.test(await readFile(new URL('../src/demos/video-manual/metadata.ts', import.meta.url), 'utf8'))
+test.skip(UNLISTED, 'video-manual is unlisted')
+const FIRST = 'laptop-service'
+const SECOND = 'gel-loading'
+
+type L<T = string> = { ja: T; en: T }
 interface StepsFile {
   duration: number
-  task: { ja: string; en: string }
-  steps: Array<{ index: number; start: number; end: number; keyframeTime: number; title: { ja: string; en: string }; instruction: { ja: string; en: string } }>
+  task: L
+  review?: { right: number; partly: number; wrong: number }
+  steps: Array<{ index: number; start: number; end: number; keyframeTime: number; title: L; instruction: L; tools: L<string[]>; check: L; review?: 'right' | 'partly' | 'wrong' }>
+}
+interface NotesFile {
+  framesPerNote: number
+  notes: Array<{ start: number; end: number; text: L }>
 }
 
 async function loadSteps(page: Page, sample: string): Promise<StepsFile> {
   const url = new URL(`./demos/video-manual/${sample}/steps.json`, new URL('/vision-playground/', page.url()))
   return (await (await page.request.get(url.href)).json()) as StepsFile
+}
+
+async function loadNotes(page: Page, sample: string): Promise<NotesFile> {
+  const url = new URL(`./demos/video-manual/${sample}/notes.json`, new URL('/vision-playground/', page.url()))
+  return (await (await page.request.get(url.href)).json()) as NotesFile
 }
 
 const videoTime = (page: Page) => page.getByTestId('vm-video').evaluate((v: HTMLVideoElement) => v.currentTime)
@@ -33,6 +49,14 @@ test('loads the video, the AI-written steps and the honest labels', async ({ pag
   await expect(page.getByTestId('vm-task')).toHaveText(data.task.ja)
   await expect(page.getByTestId('vm-title-1')).toHaveText(data.steps[0]!.title.ja)
   await expect(page.getByTestId('vm-ai-note')).toContainText('AIが生成した下書き')
+  // what the model was given, and how good the result is — stated on the page
+  await expect(page.getByTestId('vm-inputs')).toContainText('音声も字幕も使っていません')
+  if (data.review) {
+    await expect(page.getByTestId('vm-quality')).toContainText(`${data.steps.length}手順のうち、正しい ${data.review.right}・一部正しい ${data.review.partly}・誤り ${data.review.wrong}`)
+    expect(data.review.right + data.review.partly + data.review.wrong).toBe(data.steps.length)
+  } else {
+    await expect(page.getByTestId('vm-quality')).toContainText('まだ人による照合をしていません')
+  }
   await expect(page.getByTestId('vm-boundary')).toHaveCount(data.steps.length - 1)
   await expect(page.getByTestId('vm-key-1')).toBeVisible()
   // iPhone Safari requirements: inline, muted, no autoplay
@@ -43,6 +67,41 @@ test('loads the video, the AI-written steps and the honest labels', async ({ pag
   await expect(video).toHaveAttribute('preload', 'metadata')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   expect(overflow).toBeLessThanOrEqual(1)
+})
+
+test('each step shows its tools, check point and the reviewer\'s verdict', async ({ page }) => {
+  await page.goto(DEMO)
+  const data = await loadSteps(page, FIRST)
+  for (const s of data.steps) {
+    const tools = page.getByTestId(`vm-tools-${s.index}`)
+    if (s.tools.ja.length) await expect(tools.locator('span')).toHaveText(s.tools.ja)
+    else await expect(tools).toHaveCount(0)
+    const check = page.getByTestId(`vm-check-${s.index}`)
+    if (s.check.ja) await expect(check).toContainText(s.check.ja)
+    else await expect(check).toHaveCount(0)
+    const badge = page.getByTestId(`vm-review-${s.index}`)
+    if (s.review === 'wrong') await expect(badge).toHaveText('当方の確認：誤り')
+    else if (s.review === 'partly') await expect(badge).toHaveText('当方の確認：一部正しい')
+    else await expect(badge).toHaveCount(0)
+  }
+})
+
+test('the observation notes are the model output per window and seek the video', async ({ page }) => {
+  await page.goto(DEMO)
+  const notes = await loadNotes(page, FIRST)
+  const list = page.getByTestId('vm-notes')
+  await expect(list.locator('li')).toHaveCount(notes.notes.length)
+  const k = Math.min(notes.notes.length, 5)
+  const note = notes.notes[k - 1]!
+  await expect(page.getByTestId(`vm-note-${k}`)).toContainText(note.text.ja)
+  await page.getByTestId(`vm-note-${k}`).click()
+  await expect(page.getByTestId(`vm-note-${k}`)).toHaveAttribute('aria-current', 'true')
+  await expect.poll(() => videoTime(page)).toBeGreaterThanOrEqual(note.start)
+  expect(await videoTime(page)).toBeLessThan(note.end)
+  const box = (await page.getByTestId(`vm-note-${k}`).boundingBox())!
+  expect(box.height).toBeGreaterThanOrEqual(44)
+  await page.goto(`${DEMO}?lang=en`)
+  await expect(page.getByTestId('vm-note-1')).toContainText(notes.notes[0]!.text.en)
 })
 
 test('tapping a step seeks the video; timeline, gallery and chart seek too', async ({ page }) => {
@@ -116,24 +175,32 @@ test('edit a step → marked as edited → Markdown export contains it; reset re
   await page.getByTestId('vm-edit-2').click()
   await page.getByTestId('vm-input-title-2').fill('# 手で直した *見出し*')
   await page.getByTestId('vm-input-instruction-2').fill('一行目\n[リンク](http://example.com) <b>太字</b>')
+  await page.getByTestId('vm-input-check-2').fill('カバーが *浮いていない* こと')
   await page.getByTestId('vm-edit-2').click()
   await expect(page.getByTestId('vm-title-2')).toHaveText('# 手で直した *見出し*')
   await expect(page.getByTestId('vm-edited-2')).toContainText('人が修正')
+  await expect(page.getByTestId('vm-check-2')).toContainText('カバーが *浮いていない* こと')
+  await expect(page.getByTestId('vm-review-2')).toHaveCount(0) // a corrected step no longer carries our verdict
   await expect(page.getByTestId('vm-edited-1')).toHaveCount(0)
 
   const { name, text } = await downloadMarkdown(page)
   expect(name).toBe(`manual-${FIRST}-ja.md`)
   expect(text.startsWith(`# `)).toBe(true)
-  expect(text).toContain('AIが動画から生成した下書き')
+  expect(text).toContain('AIが動画の画像だけを見て生成した下書き')
+  expect(text).toContain('音声・字幕は不使用')
   // user text is escaped: still exactly one H1 and one H2 per step
   expect(text.match(/^# /gm)).toHaveLength(1)
   expect(text.match(/^## /gm)).toHaveLength(data.steps.length)
   expect(text).toContain('## 手順 2: \\# 手で直した \\*見出し\\* *(人が修正)*')
   expect(text).toContain('一行目 \\[リンク\\]\\(http://example\\.com\\) \\<b\\>太字\\</b\\>')
   expect(text.match(/\*\(人が修正\)\*/g)).toHaveLength(1) // only the edited step is marked
+  expect(text).toContain('- **確認**: カバーが \\*浮いていない\\* こと')
+  const withTools = data.steps.filter((s) => s.tools.ja.length).length
+  expect((text.match(/^- \*\*道具・部品\*\*: /gm) ?? []).length).toBe(withTools)
+  if (data.review) expect(text).toContain(`${data.steps.length}手順のうち、正しい ${data.review.right}`)
   // keyframes are embedded, attribution is present
   expect(text.match(/^\[step-\d+\]: data:image\/webp;base64,[A-Za-z0-9+/=]{500,}$/gm)).toHaveLength(data.steps.length)
-  expect(text).toContain('Coffee Circle')
+  expect(text).toContain('LaptopMedia')
   expect(text).toContain('CC BY 3\\.0')
 
   await page.getByTestId('reset').click()
@@ -156,7 +223,8 @@ test('a single step can be restored; the export follows the UI language', async 
   const { name, text } = await downloadMarkdown(page)
   expect(name).toBe(`manual-${FIRST}-en.md`)
   expect(text).toContain('## Step 1: ')
-  expect(text).toContain('Review it before using it as a work instruction')
+  expect(text).toContain('Check it before using it as a work instruction')
+  expect(text).toContain('no audio, no subtitles')
   expect(text).not.toContain('Edited by a person')
 })
 
@@ -177,8 +245,10 @@ test('print / PDF uses the browser print dialog and a dedicated print layout', a
   const sheet = page.getByTestId('vm-print')
   await expect(sheet).toBeVisible()
   await expect(sheet.locator('h2')).toHaveCount(data.steps.length)
-  await expect(sheet).toContainText('AIが動画から生成した下書き')
-  await expect(sheet).toContainText('Coffee Circle')
+  await expect(sheet).toContainText('AIが動画の画像だけを見て生成した下書き')
+  await expect(sheet).toContainText('LaptopMedia')
+  const first = data.steps.find((s) => s.check.ja)
+  if (first) await expect(sheet).toContainText(first.check.ja)
   await expect(page.getByTestId('vm-video')).toBeHidden()
   await expect(page.getByRole('banner')).toBeHidden()
 })
@@ -224,7 +294,7 @@ test('screenshots for review', async ({ page }, info) => {
   await page.setViewportSize({ width: w, height: h })
   for (const lang of ['ja', 'en']) {
     await page.goto(`${DEMO}?lang=${lang}`)
-    await page.getByTestId('vm-step-go-3').click()
+    await page.getByTestId('vm-step-go-2').click()
     await page.waitForLoadState('networkidle')
     await page.waitForTimeout(800)
     await page.screenshot({ path: `../outputs/video-manual/shot-${info.project.name}-${lang}-${w}x${h}.png`, fullPage: true })

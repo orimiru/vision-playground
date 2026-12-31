@@ -1,41 +1,68 @@
 {
   "title": "Video to Manual",
-  "tagline": "AI splits a work video into steps and drafts an illustrated procedure.",
+  "tagline": "AI watches a work video with no captions and no sound, and drafts the procedure.",
   "howToUse": [
-    "Play the video: the step on screen lights up in the list.",
+    "Play the video: the step on screen lights up in the list. The video has no captions and no sound.",
     "Tap a step or the timeline to jump to that moment.",
-    "Use “Edit” to fix a title or instruction. Edited steps are marked “Edited by a person”.",
+    "Use “Edit” to fix a title, instruction or check point. Edited steps are marked “Edited by a person”.",
+    "Under “What the AI saw” you can read the notes the AI took every few seconds, unedited.",
     "Take the result with you with “Save as Markdown” or “Print / PDF”."
   ],
   "howItWorks": [
-    { "title": "Find where the picture changes", "body": "Two frames per second are turned into numbers describing what they look like, using the DINOv2 image model. Places where those numbers change a lot become candidate step boundaries." },
-    { "title": "Pick one frame per step", "body": "From each segment, a frame that is typical for the segment and not blurred is chosen automatically." },
-    { "title": "AI writes the text", "body": "A vision-language model (Qwen3-VL) looks at frames from each segment and writes a title and a one-sentence instruction in Japanese and English. Everything up to here is computed in advance." },
-    { "title": "A person checks and finishes", "body": "You correct the text in the browser and export it. The AI drafts; a person who knows the job finishes." }
+    {
+      "title": "Watch a few seconds at a time",
+      "body": "The video is cut into windows of about four seconds. For each one, a vision-language model (Qwen3.5) is shown five frames and notes in one sentence what the hands are doing. No audio is used and there are no captions."
+    },
+    {
+      "title": "Group the notes into steps",
+      "body": "The model reads the whole list of notes and groups windows that continue the same operation into steps. Windows where the hands are idle join the step before."
+    },
+    {
+      "title": "Write each step",
+      "body": "For each step the model is shown up to eight frames that look different from each other and writes a title, an instruction, the tools and parts used, and a check point. The same model then translates into Japanese. Everything up to here is computed in advance."
+    },
+    {
+      "title": "A person checks and finishes",
+      "body": "The AI's draft contains mistakes. Someone who knows the job corrects it in the browser and exports the manual."
+    }
   ],
   "useCases": [
-    { "industry": "New-hire training", "body": "Film an experienced worker once and get a draft of an illustrated procedure. Less time spent writing, less variation between trainers." },
-    { "industry": "Skill transfer", "body": "Capture hard-to-verbalise expert routines as video linked to steps, before people retire or move on." },
-    { "industry": "Standard work documents", "body": "Transcribe procedures that differ from site to site as a starting point for standard work sheets." },
-    { "industry": "Process improvement", "body": "Time per step at a glance: a way to spot slow steps and differences between workers." }
+    {
+      "industry": "Assembly and maintenance manuals",
+      "body": "Film an experienced worker once and get a first draft of an illustrated procedure. You start by correcting instead of writing from nothing."
+    },
+    {
+      "industry": "Onboarding and skill transfer",
+      "body": "Capture hard-to-verbalise expert routines as video linked to steps, before people retire or move on."
+    },
+    {
+      "industry": "Lab and inspection SOPs",
+      "body": "Even footage without narration or captions can be turned into a written flow as the starting point of a standard operating procedure."
+    },
+    {
+      "industry": "Process improvement",
+      "body": "Time per step at a glance: a way to spot slow steps and differences between workers."
+    }
   ],
   "tech": [
-    "Pre-processing: the video is converted to constant-frame-rate H.264 (640 px wide, no audio); analysis and playback use the same frames. All times are seconds from the start of that video.",
-    "Features: 2 frames per second through DINOv2 ViT-B/14; CLS token and mean patch token concatenated and L2-normalised.",
-    "Boundaries: the change signal is the cosine distance between the mean feature of the 1.5 s before and after each instant; local maxima above median + 2 × MAD become boundaries. Minimum 3 s, maximum 20 s, at most 10 steps; an over-long segment is split at its strongest point (dashed in the chart).",
-    "Keyframe: ignoring 15 % at both ends of a segment and frames unlike the segment's mean, the frame with the highest Laplacian variance (sharpness) is chosen.",
-    "Text: Qwen3-VL-8B (language model quantised to 4 bits) sees up to 6 evenly spaced frames per segment and returns English and Japanese titles and instructions as JSON. Decoding is greedy, so results are reproducible. The Japanese is written by the same model.",
+    "Input: the audio track is removed and the video is converted to constant-frame-rate H.264. Only the parts of the source that show hands-on work are joined, and where the source had text or graphics overlaid (spec labels and the like) that region is blurred. The model sees the same frames as the published video (1024 px wide for the model, 640 px for playback).",
+    "Features: 2 frames per second through DINOv2 ViT-B/14, used to find camera cuts, fine-tune step boundaries, choose which frames the model is shown (the ones that differ most from each other) and pick the keyframe.",
+    "Observation: for each window of about 4 s, five frames go to Qwen3.5-9B (language model quantised to 8 bits), which returns the action, the objects handled, what changed, and whether work is being done, as JSON. Windows are processed independently.",
+    "Steps: from the whole list of notes (text only) the model decides in which window each step starts. Only the start positions are used, so overlaps or gaps in its reply cannot break the result, and windows without work are merged into the previous step. A boundary then moves to the strongest picture change within 1.5 s.",
+    "Writing: up to eight frames per step; the model writes title, instruction, tools and parts, and a check point in English, then translates the whole manual into Japanese in one pass. Decoding is greedy, so results are reproducible. No text is corrected by hand.",
+    "Evaluation: for every sample a person wrote a reference procedure from frames of the video and compared it with each generated step: right / partly right / wrong. “Our check” on the page shows those counts (it is not model output).",
     "Browser: the current step is derived from the playback position. Edits stay on this device; the Markdown export is a single file with keyframes embedded as data URIs, and PDF uses a print layout."
   ],
   "limits": [
-    "Titles and instructions are an AI-generated draft and contain mistakes and omissions. Have someone who knows the job review and correct them before using them as a work instruction.",
-    "The AI sees only a few still frames per segment and no audio. It cannot know how much force to use, why the order matters, or cautions that are not on screen. If captions in the video are legible it uses them.",
-    "Boundaries follow changes in appearance. A long take from one angle is split coarsely; an edited video tends to be split at its cuts.",
-    "The Japanese text is written by the same AI and can contain unnatural wording or wrong terms.",
+    "The text is an AI-generated draft and contains mistakes. As the “Our check” counts show, some steps are wrong and some only partly right. Have someone who knows the job review and correct it before using it as a work instruction.",
+    "The AI sees about one still frame per second and no audio. It misses or confuses quick actions (a screw coming out in an instant), small parts and transparent labware. It cannot know how much force to use, why the order matters, or cautions that are not on screen.",
+    "The AI often does not know the proper name of a part and describes its look (“green circuit board”). Replacing that with your shop-floor terms is a job for a person.",
+    "Check points are inferred from the last frames of a step; they are not necessarily the inspection items that matter.",
+    "The Japanese is the same AI's translation of its English and can contain unnatural wording.",
     "The videos are fixed samples. Your own video cannot be analysed here (analysis needs a GPU ahead of time)."
   ],
   "ui": {
-    "videoLabel": "Work video (no audio)",
+    "videoLabel": "Work video (no audio, no captions)",
     "credit": "Video",
     "taskTitle": "Task name given by the AI",
     "steps": "Steps",
@@ -44,7 +71,7 @@
     "stepsCount": "Steps",
     "totalTime": "Total time",
     "nowPlaying": "Now playing",
-    "aiNote": "Titles and instructions are an AI-generated draft. Check them before use.",
+    "aiNote": "AI-generated draft. Review and correct before use.",
     "edit": "Edit",
     "done": "Done",
     "restore": "Restore AI text",
@@ -55,12 +82,12 @@
     "timePerStep": "Time per step",
     "gallery": "Keyframes",
     "galleryItem": "Jump to the keyframe of step {{n}}",
-    "signalTitle": "How the AI split the video",
-    "signalBody": "The higher the line, the more the picture changes around that moment. Peaks above the threshold become boundaries.",
+    "signalTitle": "Step boundaries and picture change",
+    "signalBody": "Red lines are the step boundaries the AI chose. The blue line shows how much the picture changes; a boundary is nudged to a nearby peak.",
     "signalChange": "Change in the picture",
     "signalMotion": "Amount of motion",
-    "signalThreshold": "Threshold",
-    "signalBoundary": "Boundary",
+    "signalThreshold": "Change reference",
+    "signalBoundary": "Step boundary",
     "signalForced": "Split because too long",
     "signalLabel": "Chart of change in the picture. Tap to move the video",
     "export": "Export as a manual",
@@ -68,8 +95,18 @@
     "exportPrint": "Print / PDF",
     "exportHint": "The Markdown file is a single file with the pictures embedded (some viewers do not show embedded pictures). For PDF, choose “Save as PDF” in the print dialog. The export uses the language of this page.",
     "exportFailed": "Export failed. Check your connection and try again.",
-    "manualNotice": "The text of this manual is a draft generated by AI from a video. Review it before using it as a work instruction.",
+    "manualNotice": "The text of this manual is a draft generated by AI from the video frames alone (no audio, no subtitles). Check it before using it as a work instruction.",
     "manualSource": "Source video",
-    "manualTime": "Time"
+    "manualTime": "Time",
+    "inputsNote": "No audio and no subtitles are used. Every sentence was written by the AI from the video frames alone.",
+    "quality": "Our check: of {{total}} steps, {{right}} right, {{partly}} partly right, {{wrong}} wrong. Treat it as a first draft.",
+    "qualityNone": "This text has not been checked against a reference yet. Treat it as a first draft.",
+    "reviewPartly": "Our check: partly right",
+    "reviewWrong": "Our check: wrong",
+    "tools": "Tools and parts",
+    "check": "Check",
+    "checkField": "Check point (leave empty to remove)",
+    "notesTitle": "What the AI saw (observation notes)",
+    "notesBody": "The AI split the video into {{windows}} windows and wrote one sentence per window after looking at {{n}} frames. This is its output as it came (the Japanese is the same AI's translation). Tap a note to jump there."
   }
 }

@@ -1,56 +1,43 @@
 [
   {
-    "id": "syphon-coffee",
-    "title": { "ja": "サイフォンでコーヒーを淹れる", "en": "Brewing syphon coffee" },
-    "file": "syphon-coffee.webm",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/How_to_brew_Coffee_using_the_laws_of_physics_-_with_the_Hario_Syphon_Technica.webm",
-    "sha1": "a648ea67d879483f3b2a26569fde870ddefd57ea",
-    "clip": [0.0, null],
-    "fps": 25,
-    "assetLicense": "CC BY 3.0 (video and frames © Coffee Circle, resized and re-encoded; generated text and analysis data: CC0 1.0)",
+    "id": "laptop-service",
+    "title": { "ja": "ノートPCの分解", "en": "Laptop teardown" },
+    "file": "laptop-service.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/How_to_open_HP_ProBook_440_G11_-_disassembly_and_upgrade_options.webm",
+    "sha1": "7b4ea19b8e06eb0312568bc137b0a95da7d195ef",
+    "clips": [[9.0, 42.5], [60.0, 73.3], [78.7, 80.2], [84.0, 97.0], [99.5, 104.5]],
+    "fps": 30,
+    "masks": [
+      { "box": [1560, 900, 900, 220], "from": 66.0, "to": 80.5 },
+      { "box": [1040, 1300, 1240, 280], "from": 97.5, "to": 105.0 },
+      { "box": [2200, 1400, 1640, 760], "from": 97.5, "to": 105.0 }
+    ],
+    "assetLicense": "CC BY 3.0 (video and frames © LaptopMedia; excerpts joined, on-screen graphics blurred, resized and re-encoded; generated text and analysis data: CC0 1.0)",
     "source": {
       "origin": "public-image",
-      "description": "Video \"How to brew Coffee using the laws of physics - with the Hario Syphon Technica\" by Coffee Circle (Wikimedia Commons; resized, re-encoded, audio removed)",
-      "url": "https://commons.wikimedia.org/wiki/File:How_to_brew_Coffee_using_the_laws_of_physics_-_with_the_Hario_Syphon_Technica.webm",
-      "author": "Coffee Circle",
+      "description": "Video \"How to open HP ProBook 440 G11 - disassembly and upgrade options\" by LaptopMedia (via Wikimedia Commons; five excerpts joined, on-screen spec graphics blurred, resized, re-encoded, audio removed)",
+      "url": "https://commons.wikimedia.org/wiki/File:How_to_open_HP_ProBook_440_G11_-_disassembly_and_upgrade_options.webm",
+      "author": "LaptopMedia",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     }
   },
   {
-    "id": "slicing-steak",
-    "title": { "ja": "炒め物用に肉を切る", "en": "Slicing steak for stir-fry" },
-    "file": "slicing-steak.webm",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Knife_Skills-_Slicing_Steak_For_Stir_Fry.webm",
-    "sha1": "da336dbe6a1daea20e610c125b228ad8ffa804cf",
-    "clip": [0.0, null],
-    "fps": 30,
-    "assetLicense": "CC BY 3.0 (video and frames © Serious Eats, resized and re-encoded; generated text and analysis data: CC0 1.0)",
+    "id": "gel-loading",
+    "title": { "ja": "ラボ作業（電気泳動の準備）", "en": "Lab work (gel setup)" },
+    "file": "gel-loading.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Agarose_Gel_Electrophoresis_-_Assembling_the_Rig_and_Loading-Running_the_Gel.webm",
+    "sha1": "66c2c5dc4ffe22dce2bbe472b9957420ccbe354e",
+    "clips": [[12.6, 41.5], [75.0, 98.0], [131.5, 150.0], [271.5, 290.0]],
+    "fps": 15,
+    "assetLicense": "CC BY 3.0 (video and frames © The Community College Consortium for Bioscience Credentials; excerpts joined, resized and re-encoded; generated text and analysis data: CC0 1.0)",
     "source": {
       "origin": "public-image",
-      "description": "Video \"Knife Skills: Slicing Steak For Stir Fry\" by Serious Eats (Wikimedia Commons; resized, re-encoded, audio removed)",
-      "url": "https://commons.wikimedia.org/wiki/File:Knife_Skills-_Slicing_Steak_For_Stir_Fry.webm",
-      "author": "Serious Eats",
+      "description": "Video \"Electrophoresis: Assembling The Rig & Loading/Running The Gel\" by The Community College Consortium for Bioscience Credentials / Forsyth Tech (via Wikimedia Commons; four excerpts joined, resized, re-encoded, audio removed)",
+      "url": "https://commons.wikimedia.org/wiki/File:Agarose_Gel_Electrophoresis_-_Assembling_the_Rig_and_Loading-Running_the_Gel.webm",
+      "author": "The Community College Consortium for Bioscience Credentials",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
-    }
-  },
-  {
-    "id": "chip-polishing",
-    "title": { "ja": "CPUチップを取り出して研磨する", "en": "Exposing a CPU die" },
-    "file": "chip-polishing.webm",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/How-to_expose_flip_chip_CPU_dies.webm",
-    "sha1": "01c8ffbeed4e369fbe4d24bd1832634a907ea5c4",
-    "clip": [2.5, 74.5],
-    "fps": 30,
-    "assetLicense": "CC0 1.0 (video as published by its author, excerpt, resized and re-encoded; generated text and analysis data: CC0 1.0)",
-    "source": {
-      "origin": "public-image",
-      "description": "Video \"How-to expose flip chip CPU dies\" by Fritzchens Fritz (Wikimedia Commons; excerpt 0:02.5–1:14.5, resized, re-encoded, audio removed)",
-      "url": "https://commons.wikimedia.org/wiki/File:How-to_expose_flip_chip_CPU_dies.webm",
-      "author": "Fritzchens Fritz",
-      "license": "CC0 1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   }
 ]

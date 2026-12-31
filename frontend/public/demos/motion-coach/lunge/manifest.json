@@ -1,0 +1,129 @@
+{
+ "schemaVersion": 1,
+ "demoId": "motion-coach",
+ "sampleId": "lunge",
+ "title": {
+  "ja": "ランジ（横から）",
+  "en": "Lunges (side view)"
+ },
+ "inferenceMode": "precomputed",
+ "source": {
+  "origin": "public-image",
+  "description": "U.S. Army “Strength Training Circuit: Forward Lunge” (2018), 9 s excerpt (43.35–52.75 s), cropped to 4:3 and scaled to 960×720; face blurred, shirt wordmark removed",
+  "url": "https://commons.wikimedia.org/wiki/File:Strength_Training_Circuit-_Forward_Lunge.webm",
+  "author": "U.S. Army (channel “Army Combat Fitness Test”; U.S. federal government work)",
+  "license": "Public domain (PD-USGov-Military-Army)",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Army"
+ },
+ "models": [
+  {
+   "name": "ViTPose+ Huge",
+   "role": "2-D body keypoints (17 points, COCO layout) for every frame of the sample clip — computed in advance",
+   "revision": "9f36d7aec1800d23e97f10c2e74393aee92aa53f",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/usyd-community/vitpose-plus-huge"
+  },
+  {
+   "name": "RT-DETR R50vd (COCO + Objects365)",
+   "role": "finds the person's bounding box for the keypoint model — computed in advance",
+   "revision": "457857cec8ac28ddede40ecee9eed2beca321af8",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/PekingU/rtdetr_r50vd_coco_o365"
+  },
+  {
+   "name": "MediaPipe Pose Landmarker (lite, float16, v1)",
+   "role": "live-camera mode only: runs in the visitor's browser — not run by this pipeline, not used for the sample analysis",
+   "revision": "float16/1 (2023-04-27)",
+   "license": "Apache-2.0",
+   "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker"
+  }
+ ],
+ "generation": {
+  "pipeline": "motion-coach",
+  "pipelineVersion": "2",
+  "generatedAt": "2026-12-30T16:05:40+00:00",
+  "configHash": "8cc317606e2d61a3",
+  "dataKind": "model-output",
+  "device": "cuda",
+  "durationSec": 48.24,
+  "peakVramMb": 1932.0
+ },
+ "conventions": {
+  "imageOrigin": "top-left",
+  "imageWidth": 960,
+  "imageHeight": 720,
+  "notes": {
+   "pose": "Model output: 17 COCO keypoints per frame from ViTPose+ Huge on the person box found by RT-DETR, then a 5-frame score-weighted moving average on x/y. 2-D image coordinates, no depth. Left/right are the person's own.",
+   "derived": "Angles, repetitions, tempo, range of motion and posture shares are not stored: the browser computes them from the keypoints (interactive analysis).",
+   "faceBlur": "The face is pixelated and blurred in the published clip and poster, using a disc placed from the head keypoints of every frame. The yellow wordmark printed on the shirt and shorts is painted out (colour-keyed inpainting between shoulders and knees). Pose estimation ran on the unedited frames."
+  }
+ },
+ "assets": {
+  "video": {
+   "path": "clip.mp4",
+   "kind": "video",
+   "description": "H.264 yuv420p, no audio, faststart; face blurred, clothing wordmark removed",
+   "bytes": 1060607
+  },
+  "poster": {
+   "path": "poster.webp",
+   "kind": "image",
+   "description": "frame 45 of the clip, face blurred",
+   "bytes": 11162
+  },
+  "thumbnail": {
+   "path": "thumb.webp",
+   "kind": "image",
+   "bytes": 2616
+  },
+  "pose": {
+   "path": "pose.bin",
+   "kind": "binary",
+   "dtype": "int16",
+   "shape": [
+    282,
+    17,
+    3
+   ],
+   "description": "int16 [frame, keypoint, (x, y, score)]; x, y in 1/8 px of the clip, score in 1/1000",
+   "bytes": 28764
+  }
+ },
+ "license": {
+  "assets": "Public domain (U.S. federal government work); excerpt cropped, face blurred and the wordmark on the clothing removed",
+  "notes": "The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement. The person shown is not identified; the face is blurred and the wordmark on the clothing was removed."
+ },
+ "data": {
+  "exercise": "lunge",
+  "view": "side",
+  "fps": 30.0,
+  "frameCount": 282,
+  "durationSec": 9.4,
+  "posterFrame": 45,
+  "keypoints": [
+   "nose",
+   "left_eye",
+   "right_eye",
+   "left_ear",
+   "right_ear",
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "coordScale": 8,
+  "scoreScale": 1000,
+  "faceBlurred": true,
+  "wordmarkRemoved": true,
+  "meanBodyScore": 0.861,
+  "lowScoreShare": 0.0006
+ }
+}

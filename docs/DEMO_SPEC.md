@@ -25,7 +25,7 @@ The ten demos, their ids and priorities:
 | 06 | `paper-to-excel` | Paper to Excel | P1 | precomputed + interactive |
 | 07 | `find-anything` | Find Anything | P2 | precomputed + interactive (+ on-device text encoder if feasible) |
 | 08 | `product-studio` | Product Studio | P2 | precomputed + interactive |
-| 09 | `motion-coach` | Motion Coach | P1 | on-device |
+| 09 | `motion-coach` | Motion Coach | P1 | precomputed + interactive (+ on-device live camera) |
 | 10 | `image-to-3d` | Image to 3D | P2 | precomputed + interactive |
 | — | `cad-agent` | AI-built CAD Parts | P2 | precomputed + interactive |
 
