@@ -11,6 +11,9 @@ const metadata: DemoMetadata = {
   sampleOrder: ['laptop-service', 'gel-loading'],
   hasSamples: true,
   status: 'beta', // generated step text is draft quality (see docs/demos/video-manual.md)
+  // Held back from the published site until footage that gives a presentable result is ready
+  // (owner's decision, 2026-12-31; docs/TASKS.md P1-13). Delete this line to publish it again.
+  unlisted: true,
   supportedDevices: ['mobile', 'desktop'],
   version: '2.0.0',
 }

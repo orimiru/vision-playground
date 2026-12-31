@@ -18,6 +18,8 @@ export const demos: DemoMetadata[] = Object.entries(metaModules)
     if (meta.id !== idFromPath(path)) throw new Error(`demo id "${meta.id}" must match its folder (${path})`)
     return meta
   })
+  // Unlisted demos are not published: no card and no page (the build also drops their files).
+  .filter((meta) => !meta.unlisted)
   .sort((a, b) => a.order - b.order)
 
 const loaders = new Map(Object.entries(demoModules).map(([path, load]) => [idFromPath(path), load]))

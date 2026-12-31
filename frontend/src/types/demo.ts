@@ -21,6 +21,8 @@ export interface DemoMetadata {
   /** True when public/demos/<id>/samples.json exists (pipeline-generated). */
   hasSamples: boolean
   status: DemoStatus
+  /** True keeps the demo out of the published site: no card, no page, and its files under public/demos/<id>/ are left out of the build. The code and pipeline stay in the repo. */
+  unlisted?: boolean
   supportedDevices: Array<'mobile' | 'desktop'>
   version: string
 }

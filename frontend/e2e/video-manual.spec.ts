@@ -2,6 +2,11 @@ import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
 const DEMO = './playground/video-manual'
+
+// The demo is held back from the published site (`unlisted: true` in its metadata), so its
+// page does not exist in the build. These tests run again as soon as that line is removed.
+const UNLISTED = /^\s*unlisted:\s*true\b/m.test(await readFile(new URL('../src/demos/video-manual/metadata.ts', import.meta.url), 'utf8'))
+test.skip(UNLISTED, 'video-manual is unlisted')
 const FIRST = 'laptop-service'
 const SECOND = 'gel-loading'
 

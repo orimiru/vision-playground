@@ -64,6 +64,16 @@ test('unknown URLs and unknown demos show the not-found page', async ({ page }) 
   await expect(page.getByRole('heading', { level: 1, name: 'Orimiru' })).toBeVisible()
 })
 
+test('a demo held back from the site has no card, no page and no files', async ({ page }) => {
+  await page.goto('./playground')
+  await expect(page.locator('a[href$="/playground/count-anything"]').first()).toBeVisible()
+  await expect(page.locator('a[href*="video-manual"]')).toHaveCount(0)
+  await page.goto('./playground/video-manual')
+  await expect(page.getByTestId('not-found')).toBeVisible()
+  const samples = await page.request.get(new URL('./demos/video-manual/samples.json', new URL('/vision-playground/', page.url())).href)
+  expect(samples.status()).toBe(404)
+})
+
 test('contact and About point to the developer, and never name an employer', async ({ page }) => {
   await page.goto('./contact')
   await expect(page.getByTestId('no-contact')).toHaveCount(0)
