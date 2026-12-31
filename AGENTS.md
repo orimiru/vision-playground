@@ -42,7 +42,8 @@ Primary audience: non-engineers at networking events, on an iPhone. Success = th
    Pages, or make the repo public without an explicit instruction from the owner.**
    Develop on the `dev` branch (owner's rule, 2026-12-29): `main` is what the live site is
    deployed from, so new work is committed to `dev` and reaches `main` only when the owner
-   says so.
+   says so. Since 2026-12-31 a push to `main` is published automatically once CI
+   passes — never commit unfinished work to `main`.
 9. **Contacts**: only what is set in `frontend/src/config/site.ts`. Never invent addresses.
 10. Do not report something as working unless it was actually run and checked.
 11. **No hardware in public material** (owner's rule, 2026-12-30): do not name the GPU model
