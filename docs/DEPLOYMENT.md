@@ -1,16 +1,18 @@
 # Deployment (GitHub Pages)
 
 **Live at <https://orimiru.github.io/vision-playground/>** (first deployed 2026-12-29 by
-the owner). Each further push and each deploy still needs the owner's explicit instruction
-(`AGENTS.md`, rule 8). To redeploy: Actions → "Deploy to GitHub Pages" → Run workflow.
+the owner). **Deployment is automatic since 2026-12-31 (owner's decision): a push to `main`
+runs CI, and when CI passes the site is published.** A push to `main` is therefore a
+publication and still needs the owner's explicit instruction (`AGENTS.md`, rule 8). To
+redeploy by hand: Actions → "Deploy to GitHub Pages" → Run workflow.
 
 ## How it will work
 
 `.github/workflows/deploy.yml` builds the frontend with the Pages subpath and publishes
 `frontend/dist` through the official Pages actions. The build writes one `<route>.html`
 per page (`frontend/vite.config.ts`), so deep links such as `/playground/count-anything`
-answer 200; `404.html` remains the fallback for unknown paths. It is `workflow_dispatch`-only until
-the owner decides to deploy on push. `.github/workflows/ci.yml` runs lint, typecheck and
+answer 200; `404.html` remains the fallback for unknown paths. It starts when the CI workflow
+finishes successfully for a push to `main` (`workflow_run`), or by hand. `.github/workflows/ci.yml` runs lint, typecheck and
 unit tests. CI never runs model inference: all AI assets are committed under
 `frontend/public/demos/`.
 
