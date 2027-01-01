@@ -43,7 +43,7 @@
   "tech": [
     "Cut-out: BiRefNet_HR (MIT licence) at 2048 px produces the alpha matte. It was chosen after comparing BiRefNet, BiRefNet_HR-matting and a ViTMatte refinement on the same photos.",
     "Edges: the matte boundary is pulled in by about one pixel, and only semi-transparent edge pixels get a re-estimated foreground colour (Blur Fusion). Opaque pixels are the photo's own pixels.",
-    "Delivery: the cut-out is a WebP with transparency (about 40–220 KB each), roughly 7–13× smaller than PNG.",
+    "Delivery: the cut-out is a WebP with transparency (about 60–220 KB each), roughly 7–13× smaller than PNG.",
     "Compositing: Canvas 2D. Every background is drawn procedurally — no stock photos. The shadow is a down-scaled silhouette blurred in JavaScript and scaled back up (no CSS filters, which Safari's canvas lacks).",
     "Export: the scene is redrawn at 1600 px on the long side and saved as PNG or WebP. Browsers that cannot encode WebP are offered PNG only.",
     "Your own photo (On-device AI): U²-Netp (4.6 MB, Apache-2.0) runs in your browser on ONNX Runtime Web (WebAssembly, one thread, in a Web Worker). The photo is reduced to at most 1024 px, the model sees it at 320 × 320, and the same clean-up as for the samples (edge choke, island removal, edge colour repair) is applied in JavaScript. Runtime and model (about 19 MB) are downloaded only after you tap the button and are then kept on the device."

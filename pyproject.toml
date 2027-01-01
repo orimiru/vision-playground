@@ -1,7 +1,7 @@
 [project]
 name = "orimiru-pipelines"
 version = "0.1.0"
-description = "Offline inference pipelines for the Orimiru vision playground (single local RTX 5080)."
+description = "Offline inference pipelines for the Orimiru vision playground (one GPU, offline)."
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "numpy",
@@ -26,7 +26,7 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["pipelines/common/orimiru_common"]
 
-# RTX 5080 (Blackwell, sm_120) needs CUDA >= 12.8 builds. The installed driver branch
+# The project GPU (sm_120) needs CUDA >= 12.8 builds. The installed driver branch
 # (580) is the baseline for CUDA 13.0, so the cu130 wheels are used. See docs/GPU_GUIDE.md.
 [[tool.uv.index]]
 name = "pytorch-cu130"

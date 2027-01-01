@@ -1,4 +1,4 @@
-# Demo 02 — Spot the Difference (`change-detection`)
+# Spot the Difference (`change-detection`)
 
 Two photos of the same scene → what was added, removed, moved or changed.
 Modes: `precomputed` (registration, change maps, kinds) + `interactive` (threshold,
@@ -115,7 +115,7 @@ and its area ≤ 6× the key box. Item = one change (a moved object is one item,
 ## Published assets (`frontend/public/demos/change-detection/`, 1.07 MB total)
 
 Per sample (≈ 200–350 KB): `before.webp`, `after.webp` (unaligned), `after_aligned.webp`
-(1024×768, q88), `valid.png`, `diff_rgb.png`, `diff_feature.png` (512×384 8-bit grey),
+(1024×768; q88, the aligned after-photo q80), `valid.png`, `diff_rgb.png`, `diff_feature.png` (512×384 8-bit grey),
 `matches.json` (160 match pairs + inlier flag), `truth.json`, `thumb.webp`, `manifest.json`
 (regions of both methods at the defaults, homography, registration stats, metrics).
 `valid.png` is exported but the page does not read it (uncovered pixels are already black

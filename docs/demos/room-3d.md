@@ -3,7 +3,7 @@
 A hand-held walk around a scene (a few hundred photos with measured depth and tracked camera
 positions) becomes a 3D Gaussian-splat model; the visitor follows the camera's route, looks
 around, compares any source photo with the 3D from the same spot, or spins the whole model
-from above. Fitting is precomputed on the local GPU; the browser loads ~2.5 MB per scene
+from above. Fitting is precomputed; the browser loads 2.6–4.0 MB per scene
 and renders it with its own WebGL2 splat renderer (plain three.js, no extra library).
 
 **What this is — and is not.** It is a real multi-view reconstruction: every Gaussian is
@@ -182,7 +182,7 @@ screenshots `shot_<project>_*.png` at 390×844 and 1440×900 in Chromium and Web
   splats, obvious in the overview from the short sides; floor edges are ragged. This is why
   the demo is `beta` and `office` is not first. Strictly applying "drop scenes with obvious
   floaters" would remove it and leave one scene — left for the lead/owner to decide.
-- Both: sharpness is limited by the 640×480 hand-held source; text on books is not readable.
+- All three: sharpness is limited by the 640×480 hand-held source; text on books is not readable.
 - Three settings were tried for the clean-up thresholds; tightening them (σ ≤ 8 cm, needle
   ratio 4) removed the floor and chair legs and was reverted.
 

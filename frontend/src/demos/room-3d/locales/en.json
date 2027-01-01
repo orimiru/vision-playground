@@ -10,7 +10,7 @@
   "howItWorks": [
     { "title": "Walk and shoot", "body": "The source is public footage from a hand-held camera that also measures distance (colour + depth, the same kind of sensor as the LiDAR in recent phones), walking around the scene for one to two minutes. The least blurry video frames are picked." },
     { "title": "Line up where each photo was taken", "body": "Using the camera's position and direction for every photo, all photos are placed in one shared space. In this data the positions come from a tracking system at the capture site (motion capture); they were not estimated from the photos." },
-    { "title": "Fill the space with coloured blobs", "body": "Starting from the measured depth, about 150,000 soft, semi-transparent blobs (3D Gaussians) are adjusted on a GPU for a few minutes — position, size, colour — until the scene looks like the photo from every camera position (3D Gaussian Splatting)." },
+    { "title": "Fill the space with coloured blobs", "body": "Starting from the measured depth, about 150,000–240,000 soft, semi-transparent blobs (3D Gaussians) are adjusted on a GPU for a few minutes — position, size, colour — until the scene looks like the photo from every camera position (3D Gaussian Splatting)." },
     { "title": "Keep only what was measured well", "body": "Distant background that appears in only a few photos has no reliable shape, so only the region measured by enough photos is kept. Everything else is left empty (black)." },
     { "title": "Draw it in the browser", "body": "The data is packed into 17 bytes per blob (about 3 MB). Your device loads it and, whenever the viewpoint changes, re-sorts the blobs from far to near and draws them. All the looking around runs on your device." }
   ],
@@ -21,10 +21,10 @@
     { "industry": "Insurance and damage assessment", "body": "Record damage together with its surroundings in 3D and share it with staff who cannot visit." }
   ],
   "tech": [
-    "Input: hand-held sequences of the TUM RGB-D benchmark (CC BY 4.0): 640×480 colour, structured-light depth, camera poses from motion capture. From 2,000–3,000 frames, the sharpest frame (variance of the Laplacian) of each of 280 equal windows is kept; every 8th is used for evaluation only.",
+    "Input: hand-held sequences of the TUM RGB-D benchmark (CC BY 4.0): 640×480 colour, structured-light depth, camera poses from motion capture. From 2,000–3,000 frames, the sharpest frame (variance of the Laplacian) of each equal window is kept (280 windows; 450 for the walk around a room); every 8th is used for evaluation only.",
     "Reconstruction: 3D Gaussian Splatting (gsplat 1.5.3, Apache-2.0), initialised from back-projected depth, MCMC densification with the count capped at 200,000. Loss: L1 + D-SSIM + depth L1, with per-photo exposure correction. No pretrained model is used (per-scene optimisation).",
-    "Clean-up: the model is limited to the largest connected set of 4 cm voxels whose depth was measured in at least 6 % of the photos; Gaussians outside it, larger than 12 cm, or needle-shaped are removed during fitting.",
-    "On a single consumer GPU (16 GB): about 3–4 minutes per scene, about 2 GB of VRAM.",
+    "Clean-up: the model is limited to the largest connected set of 4 cm voxels whose depth was measured in at least 6 % of the photos (0.8 % for the walk around a room); Gaussians outside it, larger than 12 cm, or needle-shaped are removed during fitting.",
+    "On a single consumer GPU (16 GB): about 3–5 minutes per scene, about 2–3 GB of VRAM.",
     "Delivery: 17 bytes per Gaussian — position 16 bit ×3, log-size 8 bit ×3, rotation 8 bit ×4, colour and opacity 8 bit ×4. No spherical harmonics: one fixed colour per Gaussian.",
     "Display: a splat renderer written on plain Three.js (WebGL2). Gaussians sit in data textures and are composited back to front after a 16-bit counting sort. No extra library.",
     "Dimensions are in metres (from the depth sensor and the motion capture). Each sample shows the median depth error at the photos that were held out."

@@ -1,4 +1,4 @@
-# Demo 06 — Paper to Excel
+# Paper to Excel
 
 Photo of a paper form → editable table → Excel / CSV / JSON, with every cell linked to the
 place on the photo it was read from. Inference modes: **precomputed** (OCR ran offline) +

@@ -1,5 +1,12 @@
 # Development
 
+## The project GPU (local setting)
+
+The name of the one GPU the pipelines may use is not in the repository. Write part of the
+device name on one line into `gpu.local` at the repo root (git-ignored), or set
+`ORIMIRU_ALLOWED_GPU`. Without it no GPU job starts. `make gpu-status` shows which detected
+device is allowed.
+
 ## Machine (audited 2026-12-28)
 
 | | |

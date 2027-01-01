@@ -62,9 +62,23 @@ def test_lock_released_on_exception():
     assert gpu.read_holder() is None
 
 
-def test_only_rtx_5080_is_selected():
-    other = gpu.GpuInfo(0, "GPU-a", "NVIDIA RTX A6000", 48000, 0)
-    mine = gpu.GpuInfo(1, "GPU-b", "NVIDIA GeForce RTX 5080", 16303, 900)
+@pytest.fixture(autouse=True)
+def _allowed_gpu(monkeypatch):
+    monkeypatch.setenv(gpu.ALLOWED_GPU_ENV, "Example GPU")
+
+
+def test_no_gpu_is_used_when_the_allowed_one_is_not_configured(monkeypatch, tmp_path):
+    monkeypatch.delenv(gpu.ALLOWED_GPU_ENV)
+    monkeypatch.setattr(gpu, "ALLOWED_GPU_FILE", tmp_path / "gpu.local")
+    with pytest.raises(gpu.GpuUnavailable, match="not configured"):
+        gpu.select_gpu([gpu.GpuInfo(0, "GPU-b", "Example GPU 16G", 16303, 0)])
+    (tmp_path / "gpu.local").write_text("Example GPU\n")
+    assert gpu.select_gpu([gpu.GpuInfo(0, "GPU-b", "Example GPU 16G", 16303, 0)]).uuid == "GPU-b"
+
+
+def test_only_the_configured_gpu_is_selected():
+    other = gpu.GpuInfo(0, "GPU-a", "Other GPU 48G", 48000, 0)
+    mine = gpu.GpuInfo(1, "GPU-b", "Example GPU 16G", 16303, 900)
     assert gpu.select_gpu([other, mine]) is mine
     assert mine.free_mb == 15403
     with pytest.raises(gpu.GpuUnavailable):
@@ -72,11 +86,11 @@ def test_only_rtx_5080_is_selected():
 
 
 def test_gpu_job_refuses_when_vram_is_taken(monkeypatch):
-    monkeypatch.setattr(gpu, "query_gpus", lambda: [gpu.GpuInfo(0, "GPU-b", "NVIDIA GeForce RTX 5080", 16303, 15000)])
+    monkeypatch.setattr(gpu, "query_gpus", lambda: [gpu.GpuInfo(0, "GPU-b", "Example GPU 16G", 16303, 15000)])
     monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
     with pytest.raises(gpu.GpuUnavailable, match="MiB free"), gpu.gpu_job("t", need_free_mb=4000):
         pass
     assert gpu.read_holder() is None
-    monkeypatch.setattr(gpu, "query_gpus", lambda: [gpu.GpuInfo(0, "GPU-b", "NVIDIA GeForce RTX 5080", 16303, 500)])
+    monkeypatch.setattr(gpu, "query_gpus", lambda: [gpu.GpuInfo(0, "GPU-b", "Example GPU 16G", 16303, 500)])
     with gpu.gpu_job("t", need_free_mb=4000) as g:
         assert os.environ["CUDA_VISIBLE_DEVICES"] == "GPU-b" and g.free_mb > 4000

@@ -296,7 +296,7 @@ def main() -> dict:
     robot.set_dof_max_efforts([FINGER_MAX_FORCE] * 2, dof_indices=fin_idx)
     # Real arm controllers compensate gravity internally; modelled here by switching gravity off
     # for the robot's own links (objects, of course, keep it). Stiff, critically damped
-    # acceleration drives plus a velocity feed-forward: the arm trails the plan by up to ≈ 0.1 rad in
+    # acceleration drives plus a velocity feed-forward: the arm trails the plan by up to ≈ 0.05 rad (measured: 0.046) in
     # the fastest swings and has converged again before every grasp and release (it waits there).
     robot.set_link_enabled_gravities([False])
     robot.set_dof_gains([ARM_STIFFNESS] * 7, [ARM_DAMPING] * 7, dof_indices=arm_idx)
