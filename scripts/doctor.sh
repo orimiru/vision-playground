@@ -10,12 +10,14 @@ echo "toolchain"
 command -v uv >/dev/null && ok "$(uv --version)" || bad "uv missing — https://docs.astral.sh/uv/"
 [[ -d .venv ]] && ok "python env .venv ($(.venv/bin/python --version 2>&1))" || bad ".venv missing — run: make setup"
 [[ -d frontend/node_modules ]] && ok "frontend/node_modules" || bad "npm deps missing — run: make setup"
-echo "gpu (only the RTX 5080 may be used)"
+echo "gpu (only the one named in gpu.local may be used)"
+ALLOWED="${ORIMIRU_ALLOWED_GPU:-$(cat gpu.local 2>/dev/null || true)}"
 if SMI=$(nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version --format=csv,noheader 2>&1); then
   while IFS= read -r line; do
-    [[ "$line" == *"RTX 5080"* ]] && ok "$line" || warn "ignored (not the RTX 5080): $line"
+    [[ -n "$ALLOWED" && "$line" == *"$ALLOWED"* ]] && ok "$line" || warn "ignored (not the project GPU): $line"
   done <<<"$SMI"
-  [[ "$SMI" == *"RTX 5080"* ]] || bad "RTX 5080 not detected"
+  [[ -n "$ALLOWED" ]] || bad "the project GPU is not configured (gpu.local, see docs/DEVELOPMENT.md)"
+  [[ -z "$ALLOWED" || "$SMI" == *"$ALLOWED"* ]] || bad "the project GPU was not detected"
 else
   bad "nvidia-smi: $(head -1 <<<"$SMI") — if 'Driver/library version mismatch': reboot (driver was upgraded without one)"
 fi

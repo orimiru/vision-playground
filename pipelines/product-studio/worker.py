@@ -4,7 +4,7 @@
         --image photo.png --models birefnet-hr-matting --out-dir work/ --stats work/stats.json
 
 It is started by pipeline.py from inside `make infer` (which holds the machine-wide GPU lock
-and pins CUDA_VISIBLE_DEVICES to the RTX 5080); do not start it by hand on the GPU.
+and pins CUDA_VISIBLE_DEVICES to the project GPU); do not start it by hand on the GPU.
 
 For every requested model key it writes `<out-dir>/alpha-<key>.png` (8-bit, same size as the
 input, 255 = product) and records load/inference time and the peak VRAM torch allocated in
@@ -122,8 +122,9 @@ def main() -> None:
     if not torch.cuda.is_available():
         raise SystemExit("worker: CUDA is not available (run through `make infer`)")
     name = torch.cuda.get_device_name(0)
-    if "RTX 5080" not in name:
-        raise SystemExit(f"worker: refusing to run on '{name}' (only the RTX 5080 is allowed)")
+    allowed = os.environ.get("ORIMIRU_ALLOWED_GPU", "")  # set by the runner's GPU lock
+    if not allowed or allowed not in name:
+        raise SystemExit(f"worker: refusing to run on '{name}' (only the project GPU is allowed; run through `make infer`)")
     device = "cuda"
     image = Image.open(args.image).convert("RGB")
     out_dir = Path(args.out_dir)

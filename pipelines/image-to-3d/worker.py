@@ -186,8 +186,9 @@ def generate(image_path: Path, out_dir: Path, seed: int, matting_side: int) -> N
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is not available in the worker environment")
     gpu_name = torch.cuda.get_device_name(0)
-    if "RTX 5080" not in gpu_name:
-        raise RuntimeError(f"refusing to run on '{gpu_name}' (only the RTX 5080 is allowed)")
+    allowed = os.environ.get("ORIMIRU_ALLOWED_GPU", "")  # set by the runner's GPU lock
+    if not allowed or allowed not in gpu_name:
+        raise RuntimeError(f"refusing to run on '{gpu_name}' (only the project GPU is allowed; run through `make infer`)")
     t_all = time.perf_counter()
     timing: dict[str, float] = {}
     mon = VramMonitor()

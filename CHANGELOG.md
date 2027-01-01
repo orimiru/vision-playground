@@ -6,6 +6,8 @@ Completed changes, newest first. (State → `docs/STATUS.md`, open work → `doc
 
 ### 2026-12-29 — First impressions, on `dev`
 
+- Stale statements corrected against the code and the published data: Robot RL (4,096 scene copies), Room 3D (per-sample counts, windows and timings), Empty Room (how the candidate is chosen), Image to 3D (generation time), Product Studio (cut-out sizes); model registry rows for count-anything, motion-coach, image-to-3d and room-3d; stale `Demo NN` numbers dropped from demo doc headings.
+- The name of the allowed GPU is no longer in the repository: it is read from the git-ignored `gpu.local` (or `ORIMIRU_ALLOWED_GPU`); without it no GPU job starts (rule 11).
 - `anomaly-inspect`: "Try it with your own photos" (On-device AI) — register 2–8 good photos, check another, heat map of areas that differ; reproducible int8 export script; `PhotoInput` gains an optional `multiple`.
 - The shared on-device badge hint no longer reads as if AI were running before the visitor starts it.
 - `paper-to-excel`: "Try it with your own photo" (On-device AI) — in-browser OCR with PP-OCRv5 mobile models, TypeScript ports of page detection, rectification, lighting normalisation and ruled-grid detection, manual four-corner fallback, text-line list fallback, doubtful-reading warning.

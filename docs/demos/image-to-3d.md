@@ -1,7 +1,7 @@
 # Image to 3D
 
 One photo in, a textured 3D mesh out; the visitor rotates it in the browser.
-Inference is precomputed on the local GPU; the browser only loads a ~1 MB GLB.
+Inference is precomputed; the browser only loads a ~1 MB GLB.
 
 ## Model choice and licence readings (read on 2026-12-28)
 
@@ -71,7 +71,7 @@ loads; the matting model and the texture bake differ from upstream by design.
 - BiRefNet's checkpoint is stored in fp16; it is cast to fp32 for inference.
 - The worker is started by `pipeline.py` via `uv run --frozen --project …` and inherits
   `CUDA_VISIBLE_DEVICES` (GPU UUID) and the driver-workaround `LD_LIBRARY_PATH` from
-  `make infer`. It refuses to run on a device whose name does not match `ALLOWED_GPU_SUBSTRING` (`gpu.py`).
+  `make infer`. It refuses to run on a device whose name does not match the local setting (`gpu.local`, see `gpu.py`).
 
 ## Pipeline (`pipelines/image-to-3d/`)
 
@@ -106,7 +106,7 @@ loads; the matting model and the texture bake differ from upstream by design.
 ### Conventions (also in each manifest's `conventions.notes`)
 
 - `model.glb`: glTF 2.0 binary, **no extensions** (no Draco/meshopt/KTX2 → no decoder
-  files to host). One mesh: POSITION, NORMAL, TEXCOORD_0 (float32), uint16 indices, one
+  files to host). One mesh: POSITION, NORMAL, TEXCOORD_0 (float32), uint16 or uint32 indices, one
   embedded JPEG base-colour texture (1024²), metallic 0 / roughness 0.85, double-sided.
 - Right-handed, **y up**. Centred on the bbox centre; **longest bbox side = 1.0**. Not
   metric — a single photo carries no scale.

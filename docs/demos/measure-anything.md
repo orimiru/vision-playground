@@ -1,4 +1,4 @@
-# Demo 05 — Measure Anything
+# Measure Anything
 
 Tap two points on a picture and get the real-world distance (also multi-point path length
 and polygon area). Two measurement modes; a sample is one or the other and the UI adapts
@@ -9,7 +9,7 @@ from `manifest.data.mode`.
 | Idea | marker of known size on a plane → homography | measured depth + intrinsics → 3-D points |
 | Samples | `planar-desk`, `planar-floor` (rendered, exact ground truth) | `rgbd-cabinet`, `rgbd-office` (TUM RGB-D frames) |
 | Measures | points **on the reference plane** only | any two pixels that have a depth reading |
-| Learned model | none (`dataKind: classical-cv`) | none — sensor depth, unit-converted (`classical-cv`) |
+| Learned model | none (`dataKind: classical-cv`) | none — sensor depth, unit-converted (`sensor-measurement`) |
 | Accuracy shown | yes, against ground truth | no — the dataset has no object dimensions |
 
 No monocular depth estimation is used anywhere in this demo. `depthKind` in the manifest

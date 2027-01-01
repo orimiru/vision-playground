@@ -19,7 +19,7 @@
     },
     {
       "title": "Many robots practise at once",
-      "body": "Inside NVIDIA Isaac Sim's physics simulation, thousands of copies of the same robot move at the same time. At first they only move at random."
+      "body": "Inside NVIDIA Isaac Sim's physics simulation, 4,096 copies of the same scene run at the same time. At first they only move at random."
     },
     {
       "title": "Strengthen what scored well (reinforcement learning)",

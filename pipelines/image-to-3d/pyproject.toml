@@ -1,6 +1,6 @@
 # Isolated environment for the Image to 3D worker (worker.py). Kept apart from the root env
 # so the 3D stack (spconv, xatlas, trimesh, ...) never constrains the other pipelines.
-# torch comes from the cu130 index like the root project (RTX 5080 needs CUDA >= 12.8 builds).
+# torch comes from the cu130 index like the root project (the project GPU needs CUDA >= 12.8 builds).
 [project]
 name = "orimiru-image-to-3d-worker"
 version = "0.1.0"

@@ -1,7 +1,7 @@
 # Isolated environment for the Room 3D worker (worker.py): gsplat (Apache-2.0) and the CUDA
 # compiler it needs to build its rasteriser once. Kept apart from the root env so that none
 # of this constrains the other pipelines. torch comes from the cu130 index like the root
-# project (RTX 5080 needs CUDA >= 12.8 builds).
+# project (the project GPU needs CUDA >= 12.8 builds).
 [project]
 name = "orimiru-room-3d-worker"
 version = "0.1.0"

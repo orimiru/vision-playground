@@ -1,4 +1,4 @@
-# Demo 15 — Load Rate
+# Load Rate
 
 "How full is it?" Depth cameras above a truck bed, roll cage or pallet measure the height of
 the load over the floor; the fill rate is that volume divided by the usable space. Every

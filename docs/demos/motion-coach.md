@@ -1,4 +1,4 @@
-# Demo 09 — Motion Coach
+# Motion Coach
 
 Two clearly separated modes (`inferenceModes: ['precomputed', 'interactive', 'on-device']`):
 

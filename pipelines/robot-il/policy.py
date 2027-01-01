@@ -7,7 +7,7 @@ smooth and less sensitive to single bad predictions; at run time overlapping pre
 averaged ("temporal ensembling").
 
 Network (written for this demo, trained from scratch — no pretrained weights):
-4-stage residual CNN with GroupNorm → spatial soft-argmax (image coordinates of 64 learned
+Residual CNN (stem + 6 residual blocks) with GroupNorm → spatial soft-argmax (image coordinates of 64 learned
 feature points) → concatenated with the hand state → MLP → CHUNK × 5 numbers.
 """
 

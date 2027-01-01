@@ -1,4 +1,4 @@
-# Demo 16 — Inspection that learns from good products only (`anomaly-inspect`)
+# Inspection that learns from good products only (`anomaly-inspect`)
 
 Photos of good products only → a memory of what "good" looks like → every test photo gets
 a heat map of what is unlike that memory, a score, and a good/defect verdict.

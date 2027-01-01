@@ -21,7 +21,8 @@ from pathlib import Path
 
 from .paths import REPO_ROOT, state_dir
 
-ALLOWED_GPU_SUBSTRING = "RTX 5080"
+ALLOWED_GPU_ENV = "ORIMIRU_ALLOWED_GPU"
+ALLOWED_GPU_FILE = REPO_ROOT / "gpu.local"  # git-ignored (*.local): one line, part of the device name
 VRAM_TARGET_MB = 14_000
 
 
@@ -97,12 +98,28 @@ def query_gpus() -> list[GpuInfo]:
     return gpus
 
 
+def allowed_gpu_substring() -> str:
+    """Part of the name of the one GPU this project may use.
+
+    It is a local setting, not in the repository (AGENTS.md rule 11): the environment variable
+    ORIMIRU_ALLOWED_GPU, else the git-ignored file `gpu.local` at the repo root. Without either,
+    no GPU is used at all.
+    """
+    name = os.environ.get(ALLOWED_GPU_ENV, "").strip()
+    if not name and ALLOWED_GPU_FILE.is_file():
+        name = ALLOWED_GPU_FILE.read_text().strip()
+    if not name:
+        raise GpuUnavailable(f"the allowed GPU is not configured: write part of its name into {ALLOWED_GPU_FILE.name} or set {ALLOWED_GPU_ENV}")
+    return name
+
+
 def select_gpu(gpus: list[GpuInfo] | None = None) -> GpuInfo:
-    """Only the RTX 5080 may be used; any other detected GPU is ignored on purpose."""
+    """Only the configured project GPU may be used; any other detected GPU is ignored on purpose."""
+    wanted = allowed_gpu_substring()
     gpus = query_gpus() if gpus is None else gpus
-    allowed = [g for g in gpus if ALLOWED_GPU_SUBSTRING in g.name]
+    allowed = [g for g in gpus if wanted in g.name]
     if not allowed:
-        raise GpuUnavailable(f"no {ALLOWED_GPU_SUBSTRING} found (saw: {[g.name for g in gpus] or 'none'})")
+        raise GpuUnavailable(f"the project GPU was not found (saw: {[g.name for g in gpus] or 'none'})")
     return allowed[0]
 
 
@@ -172,6 +189,7 @@ def gpu_job(task: str, *, need_free_mb: int = 4_000, timeout_sec: float | None =
                 "Another program is using VRAM; it will not be stopped automatically."
             )
         os.environ["CUDA_VISIBLE_DEVICES"] = gpu.uuid
+        os.environ[ALLOWED_GPU_ENV] = allowed_gpu_substring()  # worker processes re-check the device name
         yield gpu
 
 
@@ -194,7 +212,8 @@ def status() -> dict:
     out: dict = {"lock": read_holder() or "free", "userspaceOverride": os.environ.get("ORIMIRU_NVIDIA_USERSPACE")}
     try:
         gpus = query_gpus()
-        out["gpus"] = [g.__dict__ | {"free_mb": g.free_mb, "allowed": ALLOWED_GPU_SUBSTRING in g.name} for g in gpus]
+        wanted = allowed_gpu_substring()
+        out["gpus"] = [g.__dict__ | {"free_mb": g.free_mb, "allowed": wanted in g.name} for g in gpus]
     except GpuUnavailable as e:
         out["error"] = str(e)
     return out

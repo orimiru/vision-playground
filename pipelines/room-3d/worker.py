@@ -52,7 +52,7 @@ def ensure_toolkit() -> None:
     os.environ["CUDA_HOME"] = str(CUDA_HOME)
     os.environ["PATH"] = f"{CUDA_HOME / 'bin'}:{Path(sys.executable).parent}:{os.environ['PATH']}"
     os.environ.setdefault("TORCH_EXTENSIONS_DIR", str(REPO_ROOT / "data" / "intermediate" / "room-3d" / "torch_extensions"))
-    os.environ.setdefault("TORCH_CUDA_ARCH_LIST", "12.0")  # RTX 5080 (sm_120)
+    os.environ.setdefault("TORCH_CUDA_ARCH_LIST", "12.0")  # the project GPU's architecture (sm_120)
     os.environ.setdefault("MAX_JOBS", "12")
 
 
